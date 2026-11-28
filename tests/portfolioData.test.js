@@ -291,10 +291,10 @@ test('preserves earlier portfolio experience records and historical project iden
 })
 
 test('keeps the original credential inventory and clean resume route', () => {
-  assert.equal(certifications.length, 29)
+  assert.equal(certifications.length, 32)
   assert.equal(recognitions.length, 2)
-  assert.equal(certifications.length + recognitions.length, 31)
-  assert.equal(certifications.filter((credential) => credential.image).length, 15)
+  assert.equal(certifications.length + recognitions.length, 34)
+  assert.equal(certifications.filter((credential) => credential.image).length, 18)
   assert.equal(certifications.filter((credential) => credential.title === 'Claude 101').length, 1)
   assert.equal(resumeUrl, '/charlie-james-abejo-resume.pdf')
 })
@@ -309,6 +309,9 @@ test('publishes the corrected Rooche dates and authentic Anthropic certificates'
     .filter((credential) => credential.issuer === 'Anthropic' && credential.image)
     .map((credential) => credential.title)
   assert.deepEqual(uploadedAnthropicTitles, [
+    'Building Effective Human-Agent Teams',
+    'AI Fluency for Small Businesses',
+    'AI Fluency for Students',
     'Claude Platform 101',
     'Claude Code 101',
     'Introduction to Claude Cowork',

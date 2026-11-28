@@ -78,7 +78,7 @@ export const proofPoints = [
   // Owner-supplied inventory; public GitHub activity is a separate live measure.
   { value: '70+', label: 'Custom builds', numericValue: 70, suffix: '+' },
   { value: 'Hands-on', label: 'Development' },
-  { value: '31', label: 'Credentials and recognitions', numericValue: 31, suffix: '' },
+  { value: '34', label: 'Credentials and recognitions', numericValue: 34, suffix: '' },
   { value: '9', label: 'Playable creative-code experiments', numericValue: 9, suffix: '' },
 ]
 
@@ -937,6 +937,36 @@ export const education = {
 }
 
 export const certifications = [
+  {
+    title: 'Building Effective Human-Agent Teams',
+    issuer: 'Anthropic',
+    kind: 'Certificate of completion',
+    issued: 'Nov 2026',
+    credentialId: '18a07138c14a5b34aafdd580be5dba1b',
+    category: 'AI & Anthropic',
+    image: '/certificates/human-agent-teams.webp',
+    thumb: '/certificates/human-agent-teams-thumb.webp',
+  },
+  {
+    title: 'AI Fluency for Small Businesses',
+    issuer: 'Anthropic',
+    kind: 'Certificate of completion',
+    issued: 'Nov 2026',
+    credentialId: 'a15ba31937442398fb30a1f24658b929',
+    category: 'AI & Anthropic',
+    image: '/certificates/ai-fluency-small-businesses.webp',
+    thumb: '/certificates/ai-fluency-small-businesses-thumb.webp',
+  },
+  {
+    title: 'AI Fluency for Students',
+    issuer: 'Anthropic',
+    kind: 'Certificate of completion',
+    issued: 'Nov 2026',
+    credentialId: '716121df256d8961e48faebaae0f5fd4',
+    category: 'AI & Anthropic',
+    image: '/certificates/ai-fluency-students.webp',
+    thumb: '/certificates/ai-fluency-students-thumb.webp',
+  },
   {
     title: 'Claude Platform 101',
     issuer: 'Anthropic',
