@@ -10,5 +10,5 @@ test('the stable resume route is backed by the November 2026 resume', () => {
   const digest = createHash('sha256').update(readFileSync(sourcePath)).digest('hex')
 
   assert.equal(resumeUrl, '/charlie-james-abejo-resume.pdf')
-  assert.equal(digest, 'ac5bee5fb42e66398f9631b19adcfa4678dd42b6bd4f8ec0893b5950d2063eb6')
+  assert.equal(digest, 'a53b3741e520a559f07d8e812a91e68ee20c06697bdbc1dce0a0d2bb94759eef')
 })

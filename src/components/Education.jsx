@@ -8,6 +8,8 @@ import './education.css'
 
 // Keep long credential lists compact until the visitor expands them.
 const MOBILE_VISIBLE_RECORDS = 4
+// The certificate gallery shows two rows first; the rest open on request.
+const GALLERY_VISIBLE = 6
 
 const aiTotal = certifications.filter(isAiCredential).length
 const technicalTotal = certifications.length - aiTotal
@@ -112,6 +114,8 @@ function CredentialToolbar({ query, category, onQueryChange, onCategoryChange, m
 const Education = () => {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
+  const [showAllCertificates, setShowAllCertificates] = useState(false)
+  const visibleCertificates = showAllCertificates ? certificateImages : certificateImages.slice(0, GALLERY_VISIBLE)
   const filtering = query.trim() !== '' || category !== 'all'
   const matches = filterCredentials(certifications, { query, category })
   const aiMatches = matches.filter(isAiCredential)
@@ -174,8 +178,8 @@ const Education = () => {
         </div>
       </ScrollReveal>
 
-      <div className="certificate-gallery">
-        {certificateImages.map((credential, index) => (
+      <div id="certificate-gallery" className="certificate-gallery">
+        {visibleCertificates.map((credential, index) => (
           <ScrollReveal key={credential.title} delay={(index % 5) * 50} variant="up">
             <a
               className="certificate-image-card"
@@ -207,6 +211,20 @@ const Education = () => {
           </ScrollReveal>
         ))}
       </div>
+      {certificateImages.length > GALLERY_VISIBLE && (
+        <div className="certificate-gallery-more">
+          <button
+            type="button"
+            className="credential-more"
+            aria-expanded={showAllCertificates}
+            aria-controls="certificate-gallery"
+            onClick={() => setShowAllCertificates((current) => !current)}
+          >
+            {showAllCertificates ? 'Show fewer certificates' : `Show all ${certificateImages.length} certificates`}
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       <CredentialToolbar
         query={query}

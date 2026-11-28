@@ -56,12 +56,19 @@ test('projects expose search and label the initial AutoFlow concept preview', as
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false } })
   try {
     const { default: Projects } = await server.ssrLoadModule('/src/components/Projects.jsx')
-    const html = renderToStaticMarkup(createElement(Projects))
+    // The full /projects view lists every case study, including AutoFlow.
+    const html = renderToStaticMarkup(createElement(Projects, { comparisonEnabled: true }))
     assert.match(html, /type="search"/)
     assert.match(html, /src="\/projects\/autoflow\/home\.webp"/)
     assert.match(html, /alt="AutoFlow AI Pro promotional concept preview showing its automation dashboard\."/)
     assert.match(html, /Promotional concept preview/)
     assert.match(html, /In development · Planned integrations/)
+
+    // The homepage leads with six case studies and offers the rest on request.
+    const home = renderToStaticMarkup(createElement(Projects))
+    const homeCards = home.split('id="featured-case-studies"')[1].split('</section>')[0]
+    assert.equal((homeCards.match(/<article\b/g) || []).length, 6)
+    assert.match(home, /Show all \d+ case studies/)
   } finally {
     await server.close()
   }

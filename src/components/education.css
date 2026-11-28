@@ -90,3 +90,5 @@
 @media (prefers-reduced-motion: reduce) {
   #education .credential-filters button { transition: none; }
 }
+
+#education .certificate-gallery-more { display: flex; justify-content: center; margin: 4px 0 28px; }

@@ -58,6 +58,8 @@ function writeProjectFilters({ query, category, technology }) {
   window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
 }
 
+const HOMEPAGE_FEATURED = 6
+
 function projectMatches(item, { query, category, technology }) {
   const searchText = [
     item.title,
@@ -197,11 +199,15 @@ const Projects = ({ mediaEnabled = true, comparisonEnabled = false }) => {
   const [initialFilters] = useState(readProjectFilters)
   const [query, setQuery] = useState(initialFilters.query)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [featuredOpen, setFeaturedOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState(initialFilters.category)
   const [activeTechnology, setActiveTechnology] = useState(initialFilters.technology)
   const activeFilters = { query, category: activeCategory, technology: activeTechnology }
   const visibleFeatured = featuredProjects.filter((item) => projectMatches(item, activeFilters))
   const visibleArchive = projectArchive.filter((item) => projectMatches(item, activeFilters))
+  // On the homepage, lead with six case studies; the /projects page and any active filter show every match.
+  const featuredCollapsible = !comparisonEnabled && !query.trim() && activeCategory === 'All' && !activeTechnology && visibleFeatured.length > HOMEPAGE_FEATURED
+  const shownFeatured = featuredCollapsible && !featuredOpen ? visibleFeatured.slice(0, HOMEPAGE_FEATURED) : visibleFeatured
   const shownArchive = archiveOpen || query.trim() || activeCategory !== 'All' || activeTechnology ? visibleArchive : visibleArchive.slice(0, 3)
   useEffect(() => {
     const syncFromLocation = () => {
@@ -302,9 +308,14 @@ const Projects = ({ mediaEnabled = true, comparisonEnabled = false }) => {
         )}
 
         {visibleFeatured.length > 0 && (
-          <section className="project-discovery-grid" aria-label="Featured project case studies">
-            {visibleFeatured.map((item, index) => <ProjectCard key={item.id} project={item} index={index} mediaEnabled={mediaEnabled} />)}
+          <section id="featured-case-studies" className="project-discovery-grid" aria-label="Featured project case studies">
+            {shownFeatured.map((item, index) => <ProjectCard key={item.id} project={item} index={index} mediaEnabled={mediaEnabled} />)}
           </section>
+        )}
+        {featuredCollapsible && (
+          <button type="button" className="project-archive-toggle" aria-expanded={featuredOpen} aria-controls="featured-case-studies" onClick={() => setFeaturedOpen((value) => !value)}>
+            {featuredOpen ? 'Show fewer case studies' : `Show all ${visibleFeatured.length} case studies`} <ArrowUpRight size={17} aria-hidden="true" />
+          </button>
         )}
 
         {visibleArchive.length > 0 && (
