@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { findPost, formatPostDate, readingMinutes } from '../data/blogPosts'
 import { profile, voiceCallFlow } from '../data/portfolioData'
+import { oneRideStory } from '../data/oneRideStory'
 import './route-pages.css'
 import './blog.css'
 
@@ -27,10 +28,28 @@ function CallFlow() {
   )
 }
 
+function Screens() {
+  return (
+    <figure className="blog-screens">
+      <div>
+        {oneRideStory.walkthrough.map((screen) => (
+          <div key={screen.id} className="blog-screen">
+            <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async" />
+            <strong>{screen.title}</strong>
+            <span>{screen.detail}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>Official Google Play screenshots of the OneRide customer app.</figcaption>
+    </figure>
+  )
+}
+
 function Block({ block }) {
   if (block.type === 'h2') return <h2>{block.text}</h2>
   if (block.type === 'list') return <ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>
   if (block.type === 'callFlow') return <CallFlow />
+  if (block.type === 'screens') return <Screens />
   return <p>{block.text}</p>
 }
 

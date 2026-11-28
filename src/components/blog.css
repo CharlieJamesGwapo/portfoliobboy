@@ -38,7 +38,15 @@
 .blog-links .button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--theme-line, var(--line-light)); border-radius: 999px; background: var(--theme-surface, transparent); color: var(--theme-text, var(--ink)); }
 .blog-links .button:hover { border-color: var(--theme-accent, var(--mint-deep)); }
 
+.blog-screens { margin: 8px 0 26px; }
+.blog-screens > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.blog-screen { display: grid; gap: 6px; align-content: start; font-size: .86rem; line-height: 1.5; }
+.blog-screen img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--theme-line, var(--line-light)); margin-bottom: 6px; }
+.blog-screen span { color: var(--theme-muted, var(--slate)); }
+.blog-screens figcaption { margin-top: 14px; color: var(--theme-muted, var(--slate)); font-size: .78rem; }
+
 @media (max-width: 640px) {
+  .blog-screens > div { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
   .blog-callflow li { grid-template-columns: minmax(0, 1fr); }
   .blog-callflow li > * { grid-column: 1 !important; grid-row: auto !important; }
 }

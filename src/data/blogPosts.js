@@ -4,6 +4,69 @@
 
 export const blogPosts = [
   {
+    slug: 'building-oneride-balingasag',
+    title: 'Building OneRide: rides, deliveries and local stores in one app for Balingasag',
+    description: 'How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.',
+    published: '2026-11-29',
+    tags: ['Mobile', 'React Native', 'Go', 'Real-time tracking'],
+    relatedCaseStudy: '/projects/oneride',
+    blocks: [
+      { type: 'p', text: 'OneRide is a transport and errands service for Balingasag, a town in Misamis Oriental. Its customer app is live on Google Play. I started building it in April 2026, and my work connects the mobile apps with the API, the web clients and the administrative tools behind them. This post explains how the pieces fit together.' },
+
+      { type: 'h2', text: 'One app instead of four' },
+      { type: 'p', text: 'Passengers, riders, families and local stores need transport, parcel delivery, scheduled pickups and local shopping. OneRide puts all of that into one service:' },
+      { type: 'list', items: [
+        'Pasundo: book a motorcycle ride.',
+        'Pasugo: send a parcel or have something delivered.',
+        'Pasabay: share a ride.',
+        'Local-store orders: browse nearby stores and order for delivery.',
+      ] },
+      { type: 'p', text: 'Each service has the same basic needs: an address on a map, a fare, a rider, a trip that changes state, and a record the customer can come back to. That shared shape is what makes it practical to run them as one platform.' },
+
+      { type: 'h2', text: 'What the customer sees' },
+      { type: 'p', text: 'These are the official screenshots from the Google Play listing. They show the customer app, not a simulated live trip.' },
+      { type: 'screens' },
+
+      { type: 'h2', text: 'The architecture' },
+      { type: 'list', items: [
+        'React Native and Expo for the customer and rider apps.',
+        'React and TypeScript for the web and administrative clients.',
+        'A Go and Gin API as the single backend for every client.',
+        'PostgreSQL with GORM for the data layer.',
+        'OTP and JWT for sign-in and authentication.',
+        'Maps for addresses and routes, and WebSockets for live rider tracking.',
+      ] },
+      { type: 'p', text: 'Every client, from the customer app to the admin dashboard, talks to the same API. That keeps the business rules for bookings, fares and orders in one place instead of copying them into each app.' },
+
+      { type: 'h2', text: 'Keeping live tracking tied to the trip' },
+      { type: 'p', text: 'The hardest part of a service like this is that rides, deliveries, scheduled pickups and store orders all run through customer, rider, store and admin workflows at once. Live tracking and distance-based fares have to stay connected to the trip they belong to.' },
+      { type: 'p', text: 'Rider locations travel over WebSockets, so the customer’s map updates while the trip is in progress, without the app repeatedly asking the server for new positions. Fares are estimated from distance before the customer books, and bookings can also be scheduled ahead or set to recur.' },
+
+      { type: 'h2', text: 'Everything around the trip' },
+      { type: 'p', text: 'A trip is only one part of running the service. The platform also covers:' },
+      { type: 'list', items: [
+        'Multiple payment methods.',
+        'Ratings after a trip or order.',
+        'An SOS feature for safety.',
+        'Rider and store operations, plus dashboards for the people running the service day to day.',
+      ] },
+
+      { type: 'h2', text: 'What I would tell another team' },
+      { type: 'list', items: [
+        'If several services share the same shape (a map, a fare, a rider and a status), build that shape once and let each service add only what is different.',
+        'Put one API in front of every client, so the mobile apps and the admin tools can never disagree about the rules.',
+        'Treat live tracking as part of the trip lifecycle, not a separate feature bolted on top.',
+        'The operations side (rider, store and admin tools) is as much of the product as the customer app.',
+      ] },
+      { type: 'p', text: 'The public website currently describes OneRide as being in beta testing in Balingasag. You can install the customer app from Google Play or read the full case study on this site.' },
+    ],
+    links: [
+      { label: 'Get OneRide on Google Play', href: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en', external: true },
+      { label: 'Read the OneRide case study', href: '/projects/oneride' },
+      { label: 'Visit the OneRide website', href: 'https://landing-oneride.vercel.app/', external: true },
+    ],
+  },
+  {
     slug: 'building-alex-ai-voice-agent',
     title: 'How I built Alex, an AI voice agent that answers real phone calls',
     description: 'The architecture behind Alex and the Hasti callback demo: Twilio SIP, LiveKit Agents and GPT-Live, a restart-safe call queue, consent-aware intake and a durable handoff to the CRM.',

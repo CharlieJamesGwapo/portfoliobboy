@@ -40,6 +40,10 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(article, /<h1>How I built Alex/)
     assert.match(article, /200 OK/)
     assert.match(article, /href="\/projects\/alex-hasti"/)
+    const oneride = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-oneride-balingasag' }))
+    assert.match(oneride, /<h1>Building OneRide/)
+    assert.equal((oneride.match(/src="\/projects\/oneride\/official-screen-0\d\.webp"/g) || []).length, 3)
+    assert.match(oneride, /href="\/projects\/oneride"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
