@@ -48,6 +48,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(zalio, /<h1>Building the Zalio CRM/)
     assert.match(zalio, /src="\/projects\/zalio\.webp"/)
     assert.match(zalio, /href="\/projects\/zalio-crm"/)
+    const superDeal = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'modernising-super-deal-lending-platform' }))
+    assert.match(superDeal, /<h1>Modernising a regulated lending platform/)
+    assert.match(superDeal, /href="\/projects\/fintech-lending"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()

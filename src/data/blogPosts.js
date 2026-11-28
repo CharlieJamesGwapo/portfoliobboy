@@ -4,6 +4,63 @@
 
 export const blogPosts = [
   {
+    slug: 'modernising-super-deal-lending-platform',
+    title: 'Modernising a regulated lending platform at Super Deal',
+    description: 'Two years on an Australian fintech lending platform: building lending web and mobile apps, moving Go and Node.js services to .NET, and automating partner feeds, webhooks and reconciliation on AWS Lambda.',
+    published: '2026-11-29',
+    tags: ['Fintech', '.NET', 'AWS Lambda', 'Migration'],
+    relatedCaseStudy: '/projects/fintech-lending',
+    blocks: [
+      { type: 'p', text: 'From January 2024 to December 2025 I worked remotely as a full-stack developer for Super Deal, an Australian fintech lending platform. The work had two sides: building the lending web and mobile applications customers use, and helping modernise the services behind them as part of a major data and platform migration. The source code is private, so this post focuses on the shape of the work rather than its internals.' },
+
+      { type: 'h2', text: 'Building the lending applications' },
+      { type: 'p', text: 'I developed lending web and mobile applications, with Vue.js interfaces that talk to Node.js and C#/.NET services through REST APIs.' },
+
+      { type: 'h2', text: 'Moving services to .NET' },
+      { type: 'p', text: 'The platform had services written in Go and Node.js. Part of the migration was standardising those services on .NET. I developed C#/.NET microservices as part of that work.' },
+      { type: 'p', text: 'A migration like this is not only a rewrite. The work crossed boundaries between services and with partner systems, so it had to account for every interface involved: JSON-RPC, WebSockets, webhooks, partner feeds and even email parsing.' },
+
+      { type: 'h2', text: 'Automating partner and banking workflows' },
+      { type: 'p', text: 'A lending platform exchanges a lot of data with banks and partners. I built AWS Lambda workflows for those third-party integrations:' },
+      { type: 'list', items: [
+        'Processing partner data feeds.',
+        'Webhooks for banking and loan events.',
+        'Event-driven integrations between services.',
+        'Reconciliation and reporting automation, so records on both sides can be checked against each other.',
+      ] },
+
+      { type: 'h2', text: 'Making the platform safer to change' },
+      { type: 'p', text: 'In a regulated product, how you ship matters as much as what you ship. Alongside the migration, the delivery standardised how services behave and how changes reach production:' },
+      { type: 'list', items: [
+        'Standardised logging and error handling across services.',
+        'Automated tests.',
+        'Staged deployments through CI/CD.',
+        'Rollback support, so a bad release can be undone quickly.',
+      ] },
+
+      { type: 'h2', text: 'The stack' },
+      { type: 'list', items: [
+        'Vue.js interfaces for the lending applications.',
+        'C#/.NET services, alongside the Go and Node.js services being migrated.',
+        'AWS Lambda for integration and automation workflows.',
+        'PostgreSQL, REST APIs, JSON-RPC and WebSockets.',
+      ] },
+
+      { type: 'h2', text: 'What I would tell another team' },
+      { type: 'list', items: [
+        'Standardise logging and error handling early in a migration. It is much easier to compare an old service with its replacement when both report problems the same way.',
+        'List every interface a service touches, including the unglamorous ones like partner feeds and email parsing, before you move it.',
+        'Automate reconciliation. When money is involved, a scheduled check that both sides agree is worth more than a manual audit.',
+        'Ship in stages with a rollback ready. In finance, being able to undo a release quickly is part of the feature.',
+      ] },
+      { type: 'p', text: 'You can read a summary of this work in the fintech lending case study on this site.' },
+    ],
+    links: [
+      { label: 'Read the fintech lending case study', href: '/projects/fintech-lending' },
+      { label: 'See my experience', href: '/#experience' },
+    ],
+  },
+  {
     slug: 'building-zalio-crm',
     title: 'Building the Zalio CRM: one inbox for every gym lead',
     description: 'How the Zalio CRM module joins SMS, WhatsApp, email, web forms, phone calls and AI voice enquiries into one lead record, with response-time alerts, duplicate handling, bookings and retention workflows.',
