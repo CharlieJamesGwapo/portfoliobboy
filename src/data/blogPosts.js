@@ -4,6 +4,71 @@
 
 export const blogPosts = [
   {
+    slug: 'building-omji-internet-billing',
+    title: 'Building OMJI: internet access and billing for cafes, hotspots and small ISPs',
+    description: 'How the OMJI billing system handles prepaid sessions, vouchers, per-station usage and reports, and how it talks to MikroTik routers across branches through a WireGuard hub without exposing them to the internet.',
+    published: '2026-11-29',
+    tags: ['Billing', 'MikroTik', 'WireGuard', 'Node.js'],
+    relatedCaseStudy: '/projects/omji-billing',
+    blocks: [
+      { type: 'p', text: 'OMJI is an internet access and billing system for internet cafes, hotspots and small internet service providers. I built it as OMJI’s founding engineer, with the main build running from April to June 2026. This post covers what it does and how it connects a web app to the network equipment in each branch.' },
+
+      { type: 'image', src: '/projects/omji-billing/showcase.webp', alt: 'Promotional concept preview of the OMJI Internet Access & Billing System', caption: 'Promotional concept with illustrative data, not a production screenshot.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'An internet operator has to manage customer sessions, prepaid vouchers, billing, the stations or PCs people use, and reports on all of it. OMJI brings those into one system that the staff at the counter can run from a browser or a tablet.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Time-based billing: prepaid sessions with per-minute charging, backed by a usage ledger.',
+        'Vouchers: batches of printable voucher codes for walk-in customers.',
+        'Station management: usage and revenue tracked per PC.',
+        'Plan changes and billing operations for subscribers.',
+        'Reports: daily and weekly revenue, peak hours and top users.',
+        'Role-based access with per-account permissions, including a dedicated accounting role.',
+      ] },
+
+      { type: 'h2', text: 'Talking to the routers' },
+      { type: 'p', text: 'The billing system has to control real network access, not just record it. OMJI connects to MikroTik routers through the RouterOS API, which powers the captive portal and authenticates customers when they start a session.' },
+      { type: 'p', text: 'A small Go agent runs on the client PCs to support per-station tracking.' },
+
+      { type: 'h2', text: 'Reaching many branches safely' },
+      { type: 'p', text: 'An operator with several branches has routers in different places, on different connections. Opening each router’s management API to the internet would be the easy fix and a serious security risk.' },
+      { type: 'p', text: 'Instead, OMJI uses a VPN hub written in Go. Each branch router connects out to the hub over WireGuard, and the backend reaches the routers through a relay on the hub secured with mutual TLS. The routers’ management ports are never exposed publicly, and every branch joins the same hub.' },
+
+      { type: 'h2', text: 'Shipping it repeatably' },
+      { type: 'p', text: 'Small operators do not have a DevOps team, so deployment has to be simple and predictable:' },
+      { type: 'list', items: [
+        'The whole stack runs with Docker Compose.',
+        'Database changes ship as SQL migrations written to be safe on a live database, and the backend applies pending migrations on start-up before it serves any traffic.',
+        'The web admin is joined by a cross-platform mobile app built with Expo.',
+      ] },
+
+      { type: 'h2', text: 'The stack' },
+      { type: 'list', items: [
+        'Node.js and TypeScript for the backend services.',
+        'Go for the PC agent and the WireGuard VPN hub.',
+        'MikroTik RouterOS API for captive portal and access control.',
+        'WireGuard and mutual TLS for multi-branch connectivity.',
+        'A SQL database with versioned migrations, deployed with Docker Compose.',
+      ] },
+
+      { type: 'h2', text: 'What I would tell another team' },
+      { type: 'list', items: [
+        'Bill from a usage ledger, not from a running total, so every charge can be traced back to the session that caused it.',
+        'Never expose network equipment just to manage it. Have devices connect out to a hub you control.',
+        'Make migrations safe to re-run and apply them before serving traffic, so a deploy cannot leave the app and the database out of step.',
+        'Give finance staff their own role with only the permissions they need.',
+      ] },
+      { type: 'p', text: 'You can visit the public OMJI website or read the case study on this site.' },
+    ],
+    links: [
+      { label: 'Visit omji-net.com', href: 'https://www.omji-net.com/', external: true },
+      { label: 'Read the OMJI billing case study', href: '/projects/omji-billing' },
+      { label: 'Read: Building OneRide', href: '/blog/building-oneride-balingasag' },
+    ],
+  },
+  {
     slug: 'modernising-super-deal-lending-platform',
     title: 'Modernising a regulated lending platform at Super Deal',
     description: 'Two years on an Australian fintech lending platform: building lending web and mobile apps, moving Go and Node.js services to .NET, and automating partner feeds, webhooks and reconciliation on AWS Lambda.',

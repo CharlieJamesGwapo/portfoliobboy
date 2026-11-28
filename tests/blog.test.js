@@ -51,6 +51,10 @@ test('blog pages render the post list, the article and the real call timeline', 
     const superDeal = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'modernising-super-deal-lending-platform' }))
     assert.match(superDeal, /<h1>Modernising a regulated lending platform/)
     assert.match(superDeal, /href="\/projects\/fintech-lending"/)
+    const omji = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-omji-internet-billing' }))
+    assert.match(omji, /<h1>Building OMJI/)
+    assert.match(omji, /src="\/projects\/omji-billing\/showcase\.webp"/)
+    assert.match(omji, /href="\/projects\/omji-billing"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
