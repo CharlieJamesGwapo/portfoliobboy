@@ -49,7 +49,7 @@ The full project collection lives inside the collapsed `#full-project-archive` d
 - `/projects` — complete project explorer with URL-persisted search/category/technology filters.
 - `/projects/:slug` — twenty case studies with architecture, engineering challenges, contribution, outcomes, and clearly labelled authentic or concept media.
 - `/lab` — all nine original games behind an explicit launch control.
-- `/charlie-james-abejo-resume.pdf` — the supplied updated resume, copied without rewriting it.
+- `/charlie-james-abejo-resume.pdf` — the November 2026 resume (with photo and 32 certificates), copied without rewriting it.
 
 Project data is separated into `independentProducts.js`, `selectedCaseStudies.js`, and `caseStudies.js`. AgentForge is described as a CLI; its GUI artwork is a concept. ContextPilot's proposed voice experience and AutoFlow's planned integrations are clearly distinguished from current features. Missing private app screenshots use honest explanatory diagrams rather than invented screens.
 
