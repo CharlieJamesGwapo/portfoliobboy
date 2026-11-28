@@ -24,6 +24,7 @@ const moreNavigation = [
   { label: 'Voice demo', href: '#voice-demo', activeId: 'voice-demo' },
   { label: 'Automations', href: '#automations', activeId: 'automations' },
   { label: 'Interactive Lab', href: '/lab', activeId: 'lab-route', route: true },
+  { label: 'Blog', href: '/blog', activeId: 'blog-route', route: true },
   { label: 'Resume PDF', href: resumeUrl, activeId: 'resume', download: 'charlie-james-abejo-resume.pdf' },
 ]
 
@@ -34,7 +35,7 @@ const mobileNavigation = [
   { label: 'Home', href: '/', activeId: 'home', route: true },
   ...['Voice demo'].map(byLabel),
   { label: 'Services', href: '#services', activeId: 'services' },
-  ...['Featured work', 'Projects', 'GitHub activity', 'About', 'Experience', 'AI & Automation', 'Automations', 'Skills', 'Credentials', 'Interactive Lab', 'Contact', 'Resume PDF'].map(byLabel),
+  ...['Featured work', 'Projects', 'GitHub activity', 'About', 'Experience', 'AI & Automation', 'Automations', 'Skills', 'Credentials', 'Interactive Lab', 'Blog', 'Contact', 'Resume PDF'].map(byLabel),
 ]
 
 const navigationTargets = [...primaryNavigation, ...moreNavigation]
@@ -48,6 +49,7 @@ const routeActiveId = () => {
   const pathname = normalizedPathname()
   if (pathname === '/projects' || pathname.startsWith('/projects/')) return 'projects-route'
   if (pathname === '/lab') return 'lab-route'
+  if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'blog-route'
   return null
 }
 

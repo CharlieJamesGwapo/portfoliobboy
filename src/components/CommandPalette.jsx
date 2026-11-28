@@ -190,6 +190,14 @@ export default function CommandPalette({ open, onClose }) {
         run: () => navigatePortfolio('/lab'),
       },
       {
+        id: 'blog',
+        label: 'Read the engineering blog',
+        hint: 'How the systems work',
+        keywords: ['blog', 'posts', 'articles', 'writing', 'notes'],
+        icon: FileText,
+        run: () => navigatePortfolio('/blog'),
+      },
+      {
         id: 'music',
         label: 'Open the music player',
         hint: 'Optional background audio',

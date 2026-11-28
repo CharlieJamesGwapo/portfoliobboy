@@ -47,7 +47,7 @@ function verifiedAssetPlugin() {
       // before React loads, rather than the generic SPA fallback document.
       server.middlewares.use((request, response, next) => {
         const pathname = request.url?.split('?')[0] || '/'
-        if (!/^\/(?:projects(?:\/[a-z0-9-]+)?|lab)\/?$/.test(pathname)) return next()
+        if (!/^\/(?:projects(?:\/[a-z0-9-]+)?|blog(?:\/[a-z0-9-]+)?|lab)\/?$/.test(pathname)) return next()
         const file = resolve(server.config.root, server.config.build.outDir, pathname.replace(/^\//, ''), 'index.html')
         if (!existsSync(file)) return next()
         response.setHeader('Content-Type', 'text/html; charset=utf-8')

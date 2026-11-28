@@ -1,0 +1,44 @@
+.blog-list { display: grid; gap: 22px; padding-bottom: 96px; }
+.blog-card { border: 1px solid var(--theme-line, var(--line-light)); border-radius: 22px; padding: clamp(22px, 3.5vw, 36px); background: var(--theme-surface, #fff); }
+.blog-card h2 { margin: 10px 0 12px; font-size: clamp(1.45rem, 2.6vw, 2.05rem); line-height: 1.2; letter-spacing: -.03em; }
+.blog-card h2 a { color: var(--theme-text, var(--ink)); text-decoration: none; }
+.blog-card h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.blog-card > p:not(.blog-meta) { color: var(--theme-muted, var(--slate)); line-height: 1.75; max-width: 760px; }
+.blog-meta { color: var(--theme-muted, var(--slate)); font-size: .84rem; }
+.blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; padding: 0; list-style: none; }
+.blog-tags li { border: 1px solid var(--theme-line, var(--line-light)); border-radius: 999px; padding: 4px 12px; font-size: .76rem; color: var(--theme-muted, var(--slate)); }
+.blog-read { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; color: var(--theme-accent, var(--mint-deep)); }
+.blog-post-header > .text-link { color: var(--theme-accent, var(--mint-deep)); }
+.blog-body > h2, .blog-post-header h1 { color: var(--theme-text, var(--ink)); }
+
+.blog-post-header { max-width: 800px; padding-block: 24px 36px; }
+.blog-post-header > .text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; margin-bottom: 24px; font-size: .85rem; }
+.blog-post-header .eyebrow { color: var(--theme-accent, var(--mint-deep)); margin-bottom: 14px; }
+.blog-post-header h1 { font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.08; letter-spacing: -.045em; margin-bottom: 18px; }
+
+.blog-body { max-width: 800px; padding-bottom: 110px; font-size: 1.04rem; line-height: 1.8; }
+.blog-body > p { margin: 0 0 20px; color: var(--theme-text, var(--ink)); }
+.blog-body > h2 { margin: 46px 0 14px; font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.25; letter-spacing: -.03em; }
+.blog-body > ul { margin: 0 0 22px; padding-left: 22px; list-style: disc; }
+.blog-body > ul li { margin-bottom: 10px; }
+.blog-body > ul li::marker { color: var(--theme-accent, var(--mint-deep)); }
+
+.blog-callflow { background: var(--theme-surface, transparent); margin: 8px 0 26px; border: 1px solid var(--theme-line, var(--line-light)); border-radius: 18px; padding: 20px; }
+.blog-callflow ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.blog-callflow li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; font-size: .9rem; line-height: 1.5; }
+.blog-callflow li > :not(.blog-callflow-time) { grid-column: 2; }
+.blog-callflow-time { grid-row: span 3; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--theme-accent, var(--mint-deep)); font-size: .82rem; padding-top: 2px; }
+.blog-callflow-route { color: var(--theme-muted, var(--slate)); font-size: .8rem; }
+.blog-callflow-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--theme-line, var(--line-light)); }
+.blog-callflow-stats dt { color: var(--theme-muted, var(--slate)); font-size: .76rem; }
+.blog-callflow-stats dd { margin: 2px 0 0; font-weight: 700; font-size: 1.1rem; }
+.blog-callflow figcaption { margin-top: 14px; color: var(--theme-muted, var(--slate)); font-size: .78rem; }
+
+.blog-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.blog-links .button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--theme-line, var(--line-light)); border-radius: 999px; background: var(--theme-surface, transparent); color: var(--theme-text, var(--ink)); }
+.blog-links .button:hover { border-color: var(--theme-accent, var(--mint-deep)); }
+
+@media (max-width: 640px) {
+  .blog-callflow li { grid-template-columns: minmax(0, 1fr); }
+  .blog-callflow li > * { grid-column: 1 !important; grid-row: auto !important; }
+}

@@ -5,6 +5,7 @@ import { portfolioAnalyticsEnabled } from '../lib/portfolioAnalytics'
 const resources = [
   { label: 'Project archive', href: '/projects' },
   { label: 'Interactive lab', href: '/lab' },
+  { label: 'Engineering blog', href: '/blog' },
   { label: 'Voice demo', href: '/#voice-demo' },
   { label: 'Contact', href: '/#contact' },
 ]

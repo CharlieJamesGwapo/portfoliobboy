@@ -1,4 +1,5 @@
 import { featuredProjects, profile } from './portfolioData.js'
+import { blogPosts } from './blogPosts.js'
 
 export const siteOrigin = 'https://portfoliobboy.vercel.app'
 export const caseStudySlug = projectId => ({ 'one-ride-balingasag': 'oneride', 'bboy-assistant': 'bboy' }[projectId] || projectId)
@@ -15,6 +16,8 @@ export const routeMetadata = [
   { pathname: '/projects/alex-hasti', title: 'Alex / Hasti — AI voice engineering | Charlie Abejo', description: 'Voice runtime, callback experience, LiveKit Agents, Twilio SIP, consent-aware intake, and durable CRM handoff.', projectTitle: 'Alex / Hasti' },
   { pathname: '/projects/zalio-crm', title: 'Zalio CRM — Engineering case study | Charlie Abejo', description: 'Lead inbox, forms, omnichannel conversations, retention workflows, calling, and calendar booking in the Zalio CRM module.', projectTitle: 'Zalio CRM' },
   ...caseEntries,
+  { pathname: '/blog', title: 'Engineering notes | Charlie Abejo', description: 'Write-ups on the AI voice agents, CRMs and apps Charlie Abejo builds: architecture, trade-offs and lessons from shipping them.' },
+  ...blogPosts.map(post => ({ pathname: `/blog/${post.slug}`, title: `${post.title} | Charlie Abejo`, description: post.description, articleTitle: post.title, published: post.published })),
 ]
 export function getRouteMetadata(pathname) {
   return routeMetadata.find(route => route.pathname === pathname) || {
@@ -22,6 +25,7 @@ export function getRouteMetadata(pathname) {
   }
 }
 export function routeStructuredData(metadata) {
+  if (metadata.articleTitle) return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: metadata.articleTitle, description: metadata.description, datePublished: metadata.published, url: siteOrigin + metadata.pathname, author: { '@type': 'Person', name: profile.name, url: siteOrigin } }
   if (!metadata.projectTitle) return null
   return { '@context': 'https://schema.org', '@type': 'CreativeWork', name: metadata.projectTitle, description: metadata.description, url: siteOrigin + metadata.pathname, author: { '@type': 'Person', name: profile.name, url: siteOrigin } }
 }

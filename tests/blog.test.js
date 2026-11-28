@@ -1,0 +1,47 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+import { blogPosts, findPost, readingMinutes } from '../src/data/blogPosts.js'
+import { getRouteMetadata, routeStructuredData } from '../src/data/routeMetadata.js'
+
+test('every blog post has unique slugs, required fields and a route', () => {
+  assert.ok(blogPosts.length >= 1)
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, blogPosts.length)
+  for (const post of blogPosts) {
+    assert.match(post.slug, /^[a-z0-9-]+$/)
+    assert.match(post.published, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(post.title && post.description && post.blocks.length && post.tags.length)
+    assert.ok(readingMinutes(post) >= 1)
+    const metadata = getRouteMetadata(`/blog/${post.slug}`)
+    assert.ok(!metadata.noindex)
+    assert.equal(routeStructuredData(metadata)['@type'], 'BlogPosting')
+  }
+  assert.ok(!getRouteMetadata('/blog').noindex)
+  assert.equal(findPost('no-such-post'), null)
+})
+
+test('Vercel rewrites serve the prerendered blog pages', () => {
+  const { rewrites } = JSON.parse(readFileSync('vercel.json', 'utf8'))
+  assert.ok(rewrites.some((rule) => rule.source === '/blog' && rule.destination === '/blog/index.html'))
+  assert.ok(rewrites.some((rule) => rule.source === '/blog/:slug' && rule.destination === '/blog/:slug/index.html'))
+})
+
+test('blog pages render the post list, the article and the real call timeline', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false } })
+  try {
+    const { default: BlogPage } = await server.ssrLoadModule('/src/components/BlogPage.jsx')
+    const { default: BlogPostPage } = await server.ssrLoadModule('/src/components/BlogPostPage.jsx')
+    const list = renderToStaticMarkup(createElement(BlogPage))
+    for (const post of blogPosts) assert.ok(list.includes(`href="/blog/${post.slug}"`))
+    const article = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-alex-ai-voice-agent' }))
+    assert.match(article, /<h1>How I built Alex/)
+    assert.match(article, /200 OK/)
+    assert.match(article, /href="\/projects\/alex-hasti"/)
+    assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
+  } finally {
+    await server.close()
+  }
+})

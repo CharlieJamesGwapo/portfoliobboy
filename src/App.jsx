@@ -29,6 +29,8 @@ const warmMusicPlayer = prefetchProps('music', loadMusicPlayer)
 const LabPage = lazy(() => import('./components/LabPage'))
 const ProjectsPage = lazy(() => import('./components/ProjectsPage'))
 const CaseStudyPage = lazy(() => import('./components/CaseStudyPage'))
+const BlogPage = lazy(() => import('./components/BlogPage'))
+const BlogPostPage = lazy(() => import('./components/BlogPostPage'))
 
 function RouteFocus({ pathname, hash }) {
   const focusedPath = useRef(null)
@@ -58,6 +60,7 @@ function App() {
   const route = usePortfolioRoute()
   const isHome = route.pathname === '/'
   const caseMatch = route.pathname.match(/^\/projects\/([^/]+)$/)
+  const postMatch = route.pathname.match(/^\/blog\/([^/]+)$/)
   const [showTop, setShowTop] = useState(false)
   const [musicOpen, setMusicOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -294,6 +297,8 @@ function App() {
           {route.pathname === '/lab' ? <LabPage />
             : route.pathname === '/projects' ? <ProjectsPage />
               : caseMatch ? <CaseStudyPage slug={caseMatch[1]} />
+              : route.pathname === '/blog' ? <BlogPage />
+              : postMatch ? <BlogPostPage slug={postMatch[1]} />
                 : <section className="page-container route-not-found"><h1>Page not found.</h1><p>Explore the portfolio or browse the project collection.</p><a className="button button-primary" href="/">Back to the portfolio</a></section>}
           <RouteFocus pathname={route.pathname} hash={route.hash} />
         </Suspense>}

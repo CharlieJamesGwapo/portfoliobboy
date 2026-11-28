@@ -27,6 +27,14 @@
     {
       "source": "/lab",
       "destination": "/lab/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
     }
   ],
   "headers": [
