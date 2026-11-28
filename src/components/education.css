@@ -92,3 +92,6 @@
 }
 
 #education .certificate-gallery-more { display: flex; justify-content: center; margin: 4px 0 28px; }
+#education .credential-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; width: fit-content; color: var(--theme-accent, var(--mint-deep)); font-size: .74rem; font-weight: 650; text-decoration: none; }
+#education .credential-verify:hover { text-decoration: underline; }
+#education .credential-verify:focus-visible { outline: 2px solid var(--theme-accent, var(--mint-deep)); outline-offset: 2px; border-radius: 4px; }

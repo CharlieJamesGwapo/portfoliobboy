@@ -41,3 +41,14 @@ test('matches credential IDs and combines search with category', () => {
 test('returns nothing for an unmatched search', () => {
   assert.deepEqual(filterCredentials(certifications, { query: 'zzzz-no-such-credential' }), [])
 })
+
+test('links Anthropic credential IDs to their public verification pages', async () => {
+  const { credentialVerifyUrl } = await import('../src/lib/credentialFilter.js')
+  const academy = certifications.find((credential) => credential.credentialId === '716121df256d8961e48faebaae0f5fd4')
+  const skilljar = certifications.find((credential) => credential.credentialId === 'xy5k5u4b47qi')
+  assert.equal(credentialVerifyUrl(academy), 'https://academy.claude.com/verify/716121df256d8961e48faebaae0f5fd4')
+  assert.equal(credentialVerifyUrl(skilljar), 'https://verify.skilljar.com/c/xy5k5u4b47qi')
+  assert.ok(certifications.filter(isAiCredential).filter((credential) => credential.credentialId).every(credentialVerifyUrl))
+  assert.equal(credentialVerifyUrl({ issuer: 'Codemy', credentialId: 'abc123abc123' }), null)
+  assert.equal(credentialVerifyUrl({ issuer: 'Anthropic' }), null)
+})

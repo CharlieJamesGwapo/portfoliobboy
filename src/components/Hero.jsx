@@ -15,7 +15,7 @@ const Hero = () => (
       <div className="hero-copy hero-editorial">
         <div className="availability-pill hero-enter hero-enter-1">
           <span className="status-dot" aria-hidden="true" />
-          Available for remote AI, full-stack, and backend opportunities
+          Open to Lead & Senior full-stack and AI engineering roles · Remote · Full-time or part-time
         </div>
 
         <div className="hero-identity hero-profile-intro hero-enter hero-enter-2">

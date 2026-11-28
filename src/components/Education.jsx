@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Award, BadgeCheck, ChevronDown, Eye, GraduationCap, Search } from 'lucide-react'
+import { ArrowUpRight, Award, BadgeCheck, ChevronDown, Eye, GraduationCap, Search } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
 import SectionHeading from './SectionHeading'
 import { certifications, education, recognitions } from '../data/portfolioData'
-import { credentialCategories, filterCredentials, isAiCredential } from '../lib/credentialFilter'
+import { credentialCategories, credentialVerifyUrl, filterCredentials, isAiCredential } from '../lib/credentialFilter'
 import './education.css'
 
 // Keep long credential lists compact until the visitor expands them.
@@ -21,6 +21,7 @@ function CredentialRecord({ credential, extra = false }) {
     : credential.expires
       ? `Expires ${credential.expires}`
       : credential.kind
+  const verifyUrl = credentialVerifyUrl(credential)
 
   return (
     <li className={`credential-record ${extra ? 'is-extra' : ''}`}>
@@ -30,6 +31,11 @@ function CredentialRecord({ credential, extra = false }) {
         <small>{credential.issuer}{credential.issued ? ` · Issued ${credential.issued}` : ''}</small>
         <small className={credential.expired ? 'credential-expired' : ''}>{status}</small>
         {credential.credentialId && <code>Credential ID {credential.credentialId}</code>}
+        {verifyUrl && (
+          <a className="credential-verify" href={verifyUrl} target="_blank" rel="noreferrer" aria-label={`Verify ${credential.title} certificate (opens in a new tab)`}>
+            Verify certificate <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        )}
       </span>
     </li>
   )
@@ -174,7 +180,7 @@ const Education = () => {
             <p className="eyebrow">Authentic certificate gallery · {String(certificateImages.length).padStart(2, '0')}</p>
             <h3>Uploaded completion records</h3>
           </div>
-          <p>Original certificate images supplied for this portfolio. Open any image to inspect the full record.</p>
+          <p>{certificateImages.length} Claude Academy completion badges from Anthropic. Open any image to inspect it, or use the Verify links below to confirm each one on Anthropic's site.</p>
         </div>
       </ScrollReveal>
 
