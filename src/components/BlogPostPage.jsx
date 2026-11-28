@@ -50,6 +50,7 @@ function Block({ block }) {
   if (block.type === 'list') return <ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>
   if (block.type === 'callFlow') return <CallFlow />
   if (block.type === 'screens') return <Screens />
+  if (block.type === 'image') return <figure className="blog-figure"><img src={block.src} alt={block.alt} loading="lazy" decoding="async" /><figcaption>{block.caption}</figcaption></figure>
   return <p>{block.text}</p>
 }
 

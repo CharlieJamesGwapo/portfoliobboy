@@ -4,6 +4,63 @@
 
 export const blogPosts = [
   {
+    slug: 'building-zalio-crm',
+    title: 'Building the Zalio CRM: one inbox for every gym lead',
+    description: 'How the Zalio CRM module joins SMS, WhatsApp, email, web forms, phone calls and AI voice enquiries into one lead record, with response-time alerts, duplicate handling, bookings and retention workflows.',
+    published: '2026-11-29',
+    tags: ['CRM', 'Next.js', 'Realtime', 'Integrations'],
+    relatedCaseStudy: '/projects/zalio-crm',
+    blocks: [
+      { type: 'p', text: 'Zalio is a modular operations platform for gyms, covering CRM, member retention, campaigns, memberships and analytics. I was the lead engineer on its CRM module, with more than 2,000 commits. This post covers what that module does and the engineering problems behind it.' },
+
+      { type: 'image', src: '/projects/zalio.webp', alt: 'Zalio public product website', caption: 'The public Zalio product website. The CRM itself is private, so its interface is not shown here.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'Gym teams handle enquiries, follow up with leads, book appointments and try to keep members from leaving. Those enquiries arrive by SMS, WhatsApp, email, web forms and phone calls. When each channel lives in a different tool, it is easy for a lead to wait too long for a reply, or to be contacted twice by two people who did not know about each other.' },
+
+      { type: 'h2', text: 'One inbox for every channel' },
+      { type: 'p', text: 'The centre of the module is an omnichannel inbox. SMS, WhatsApp and email conversations sit side by side, attached to the lead they belong to, and the inbox updates in real time so the whole team sees new messages as they arrive.' },
+      { type: 'p', text: 'On top of that sit response-time SLA alerts: if a lead has waited longer than the team’s target for a reply, the CRM flags it, so slow responses get noticed before the lead goes cold.' },
+
+      { type: 'h2', text: 'Keeping one record per person' },
+      { type: 'p', text: 'The same person can message on WhatsApp, fill in a form and then call. Without care, that becomes three leads. The CRM deduplicates incoming leads and gives the team a merge workflow for combining records that belong to the same person.' },
+      { type: 'p', text: 'Web forms come in through webhooks, and webhook providers can deliver the same submission more than once. The form webhooks are replay-safe, so a repeated delivery does not create a duplicate lead. Form submissions are also connected to Meta conversion events, so ad performance can be measured against real enquiries.' },
+
+      { type: 'h2', text: 'Calls, bookings and the AI voice agent' },
+      { type: 'list', items: [
+        'Browser calling through Twilio, so staff can call a lead straight from the CRM.',
+        'Google Calendar bookings, so an appointment can be made from the same screen as the conversation.',
+        'Consent-safe intake of enquiries from Alex, the AI voice agent, so phone enquiries land in the same inbox as every other lead.',
+      ] },
+      { type: 'p', text: 'I wrote about how Alex itself works in a separate post.' },
+
+      { type: 'h2', text: 'Retention, not just leads' },
+      { type: 'p', text: 'A gym’s CRM does not stop at signing someone up. The module includes a form builder, campaigns, and retention and reactivation workflows for following up with existing and former members.' },
+
+      { type: 'h2', text: 'The stack' },
+      { type: 'list', items: [
+        'Next.js 16 and React 19 for the CRM application.',
+        'PostgreSQL for lead, conversation and booking data.',
+        'Twilio for calling, and Google Calendar for bookings.',
+        'Playwright for end-to-end tests of the workflows.',
+      ] },
+
+      { type: 'h2', text: 'What I would tell another team' },
+      { type: 'list', items: [
+        'Model the person first and the channel second. Every message, call, form and booking should hang off one lead record.',
+        'Assume webhooks will be delivered more than once, and make every handler safe to replay.',
+        'Detect duplicates automatically, and give the team a simple way to merge records.',
+        'Measure response time inside the tool the team already uses, so a slow reply is visible while it can still be fixed.',
+      ] },
+      { type: 'p', text: 'The CRM source code is private, but you can take the public Zalio product tour or read the full case study on this site.' },
+    ],
+    links: [
+      { label: 'Take the Zalio product tour', href: 'https://zalio.ai/', external: true },
+      { label: 'Read the Zalio CRM case study', href: '/projects/zalio-crm' },
+      { label: 'Read: How I built Alex', href: '/blog/building-alex-ai-voice-agent' },
+    ],
+  },
+  {
     slug: 'building-oneride-balingasag',
     title: 'Building OneRide: rides, deliveries and local stores in one app for Balingasag',
     description: 'How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.',

@@ -44,6 +44,10 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(oneride, /<h1>Building OneRide/)
     assert.equal((oneride.match(/src="\/projects\/oneride\/official-screen-0\d\.webp"/g) || []).length, 3)
     assert.match(oneride, /href="\/projects\/oneride"/)
+    const zalio = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-zalio-crm' }))
+    assert.match(zalio, /<h1>Building the Zalio CRM/)
+    assert.match(zalio, /src="\/projects\/zalio\.webp"/)
+    assert.match(zalio, /href="\/projects\/zalio-crm"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
