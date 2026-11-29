@@ -4,6 +4,51 @@
 
 export const blogPosts = [
   {
+    slug: 'building-massage-booking-app',
+    title: 'Building a native Android app for booking massage services',
+    description: 'How I built a native Android app for discovering and booking massage services with Java, Kotlin and Firebase, and why appointment booking is a different problem from live ride booking.',
+    published: '2026-11-29',
+    tags: ['Android', 'Kotlin', 'Java', 'Firebase'],
+    relatedCaseStudy: '/projects/mobile-booking',
+    blocks: [
+      { type: 'p', text: 'From May to September 2021 I built a native Android app for discovering and booking massage services. It is the earliest of the booking apps on this site, and the one that set the patterns I reused in Jolly Ride and later in OneRide. The source code is private, so this post covers the design.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Discovering massage services.',
+        'Scheduling and booking an appointment.',
+        'Messaging inside the app.',
+        'Sign-in, with booking data kept in sync in real time.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'Native Android interfaces, built with Java and Kotlin tooling.',
+        'Firebase for authentication, messaging and real-time data.',
+      ] },
+      { type: 'p', text: 'Firebase covered the parts every booking app needs but that are not the product itself: accounts, live data and messaging. That left the work on the Android side, in the screens and flows people use to find a service and book it.' },
+
+      { type: 'h2', text: 'Appointments are not rides' },
+      { type: 'p', text: 'Booking a massage and booking a ride look alike, but they stress different things. A ride is about the next few minutes: where the driver is and when they arrive. An appointment is about a slot in the future: picking a service, choosing a time that works, and being sure the booking is held.' },
+      { type: 'p', text: 'So the flows here centre on scheduling rather than live tracking. Real-time data still matters, because a booking made or changed on one side should show up on the other without a refresh, and messaging lets the customer and the provider sort out details without leaving the app.' },
+
+      { type: 'h2', text: 'What carried forward' },
+      { type: 'p', text: 'The next project, Jolly Ride, moved the same ideas to React Native so one codebase could serve both iOS and Android. Scheduling, live status and in-app messaging carried over almost unchanged; what changed was the platform and the focus on live trips.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Decide whether a booking is about a future slot or the next few minutes; the flows follow from that.',
+        'Let a hosted backend handle accounts, real-time data and messaging, and spend the effort on the booking flows.',
+        'The patterns from a first booking app carry into the next ones.',
+      ] },
+      { type: 'p', text: 'There is no public listing to link to, but the mobile booking case study covers this app alongside Jolly Ride.' },
+    ],
+    links: [
+      { label: 'Read the mobile booking case study', href: '/projects/mobile-booking' },
+      { label: 'Read: Building Jolly Ride', href: '/blog/building-jolly-ride-app' },
+    ],
+  },
+  {
     slug: 'building-jolly-ride-app',
     title: 'Building Jolly Ride: designing a ride-booking app around its states',
     description: 'How I built the Jolly Ride booking app for iOS and Android with React Native and Supabase, why the screens were designed around trip states, and what moving from native Android to one cross-platform codebase changed.',
