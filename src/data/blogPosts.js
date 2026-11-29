@@ -4,6 +4,52 @@
 
 export const blogPosts = [
   {
+    slug: 'building-librewry-bistro-pos',
+    title: 'Building the Librewry Bistro POS: a simple café system done well',
+    description: 'How I built a role-aware café point-of-sale system for orders, inventory and sales reporting with PHP and MySQL, and why a deliberately simple stack was the right call.',
+    published: '2026-11-29',
+    tags: ['PHP', 'MySQL', 'Point of sale', 'RBAC'],
+    blocks: [
+      { type: 'p', text: 'From August to December 2022 I built the point-of-sale system for Librewry Bistro, a café, as a full-stack developer. It handles orders, inventory and sales reporting, with separate access for staff and administrators. It was my first point-of-sale system, and the source code is private, so this post covers the design.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Order management for day-to-day café service.',
+        'Inventory tracking that follows the orders.',
+        'Sales analytics for reviewing the business.',
+        'Role-based access, so staff and administrators see what their job needs.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'PHP on the server.',
+        'MySQL for orders, inventory and sales data.',
+        'JavaScript, HTML and CSS for the interface.',
+      ] },
+
+      { type: 'h2', text: 'Why keep it simple' },
+      { type: 'p', text: 'I chose a straightforward PHP and MySQL deployment model on purpose. A café needs a system that works every shift and that someone can maintain without a specialist. PHP and MySQL run on almost any hosting, are widely understood, and have few moving parts to break.' },
+      { type: 'p', text: 'The effort went into the workflows instead: taking an order quickly at the counter, keeping stock in step with what is sold, and turning the day’s sales into numbers the owner can use.' },
+
+      { type: 'h2', text: 'Roles from the start' },
+      { type: 'p', text: 'Even in a small café, not everyone should be able to do everything. The system separates staff accounts from administrator accounts, so each person gets the access their job needs. Building role-based access in from the beginning was much simpler than adding it after the system was in use.' },
+
+      { type: 'h2', text: 'What came next' },
+      { type: 'p', text: 'Half a year later I built a second point-of-sale system, for Filtra Coffee, with a Go backend, PostgreSQL, Docker and payments as part of the same workflow. The stack grew, but the lesson from Librewry stayed: design around the shift staff actually work, from the first order to the closing report.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Pick the simplest stack the business can run and maintain.',
+        'Spend the effort on the daily workflow, not the technology.',
+        'Build roles in from day one.',
+      ] },
+    ],
+    links: [
+      { label: 'Read: Building the Filtra Coffee POS', href: '/blog/building-filtra-coffee-pos' },
+      { label: 'See my experience', href: '/#experience' },
+    ],
+  },
+  {
     slug: 'building-moist-alumni-tracking-system',
     title: 'Building the MOIST Alumni Tracking System: roles, audit trails and OTP for sensitive records',
     description: 'How I built a Laravel and MySQL platform for alumni registration, profiles and administrative reporting, with role-based access, audit trails and one-time codes over SMS and email for sensitive account actions.',

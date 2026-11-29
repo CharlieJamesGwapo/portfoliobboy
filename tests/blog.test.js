@@ -74,6 +74,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     const moist = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-moist-alumni-tracking-system' }))
     assert.match(moist, /<h1>Building the MOIST Alumni Tracking System/)
     assert.match(moist, /href="\/projects\/moist-alumni"/)
+    const librewry = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-librewry-bistro-pos' }))
+    assert.match(librewry, /<h1>Building the Librewry Bistro POS/)
+    assert.match(librewry, /href="\/blog\/building-filtra-coffee-pos"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
