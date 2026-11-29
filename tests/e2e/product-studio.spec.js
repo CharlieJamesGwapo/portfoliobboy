@@ -7,7 +7,6 @@ const publicStudioLinks = {
   'Open the GymFactories layout designer': 'https://gymfactories.com/designer',
   'Explore the Zalio product tour': 'https://zalio.ai/',
   'Open G2 POS System': 'https://g2possystem.vercel.app/landing',
-  'Open Study Pulse': 'https://study-pulse-ten.vercel.app/',
   'Open E-Cycle Hub': 'https://ecyclehub.vercel.app/',
 }
 

@@ -165,7 +165,6 @@ export const PROJECTS = [
     description:
       'Study management application helping students track their learning progress, organize study sessions, and monitor performance.',
     technologies: ['React', 'Tailwind CSS', 'JavaScript'],
-    liveUrl: 'https://study-pulse-ten.vercel.app/',
   },
   {
     title: 'Fintech Loan Platform',
