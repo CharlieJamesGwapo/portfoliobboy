@@ -4,6 +4,57 @@
 
 export const blogPosts = [
   {
+    slug: 'building-filtra-coffee-pos',
+    title: 'Building the Filtra Coffee POS: one workflow from checkout to reporting',
+    description: 'How I built a point-of-sale system that store staff used every day for sales, payments, inventory and reporting, with a Go backend, Next.js and Vue interfaces, PostgreSQL and Docker, and what changed from my first café POS.',
+    published: '2026-11-29',
+    tags: ['Go', 'PostgreSQL', 'Docker', 'Point of sale'],
+    relatedCaseStudy: '/projects/filtra-pos',
+    blocks: [
+      { type: 'p', text: 'From June to December 2023 I built the point-of-sale system for Filtra Coffee as a full-stack developer. It went into production, and store staff used it every day for sales, payments, stock control and reporting. The client’s source code is private, so this post covers the design rather than the code.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'A coffee shop’s day touches four things at once: the sale at the counter, the payment, the stock that sale uses up, and the numbers someone reviews at the end of the day. If those live in separate tools, staff end up re-entering the same information and the reports stop matching what actually happened.' },
+      { type: 'p', text: 'So the goal was one operational workflow, not four separate features.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Checkout: the daily sales flow at the counter.',
+        'Payments, recorded as part of the same sale.',
+        'Inventory tracking, so stock levels follow what is sold.',
+        'Sales reporting for reviewing the business.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'A Go API as the backend for every module.',
+        'Web interfaces built with Next.js and Vue.',
+        'PostgreSQL for sales, payments, inventory and reporting data.',
+        'Docker for deployment.',
+      ] },
+      { type: 'p', text: 'Keeping all four modules behind one API and one database is what makes them a single workflow. A sale, its payment and the stock change are written to the same place, and the reports read from that same data instead of from a separate copy.' },
+
+      { type: 'h2', text: 'Why containers' },
+      { type: 'p', text: 'I containerized the application so it could be deployed and maintained the same way every time. For a system staff rely on during opening hours, a setup that can be rebuilt from a known definition is easier to update and easier to recover than one configured by hand on a single machine.' },
+
+      { type: 'h2', text: 'What changed from my first café POS' },
+      { type: 'p', text: 'Filtra was my second point-of-sale system. The first, for Librewry Bistro in late 2022, was a PHP and MySQL application for orders, inventory and sales reporting, with role-based access for staff and administrators and a deliberately simple deployment.' },
+      { type: 'p', text: 'For Filtra I moved to a Go backend, PostgreSQL and Docker, and added payments as a module of the same workflow. The core lesson carried over from the first project: design around the shift staff actually work, from first sale to closing report, rather than around separate screens.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Treat sales, payments, stock and reports as one workflow with one source of data.',
+        'Put every module behind the same API so they cannot drift apart.',
+        'Containerize anything people depend on during opening hours, so deploys are repeatable.',
+      ] },
+      { type: 'p', text: 'The Filtra case study has the architecture summary and stack.' },
+    ],
+    links: [
+      { label: 'Read the Filtra case study', href: '/projects/filtra-pos' },
+      { label: 'Read: Building OMJI internet billing', href: '/blog/building-omji-internet-billing' },
+    ],
+  },
+  {
     slug: 'rooche-digital-client-dashboards',
     title: 'Three practices from building client dashboards at Rooche Digital',
     description: 'What I relied on while building dashboards and backend services for Rooche Digital clients: contract-first FastAPI services, row-level security with Supabase and Firebase, and preview deploys with pytest quality gates.',
