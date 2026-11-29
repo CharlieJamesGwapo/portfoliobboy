@@ -158,7 +158,6 @@ export const PROJECTS = [
     description:
       'CSS utility and reflection tool for developers. Interactive interface for exploring and generating CSS styles efficiently.',
     technologies: ['React', 'CSS3', 'JavaScript'],
-    liveUrl: 'https://reflecticss.vercel.app/',
   },
   {
     title: 'Study Pulse',

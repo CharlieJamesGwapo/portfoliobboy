@@ -88,7 +88,6 @@ export const liveProjectCards = [
 
 export const secondaryProjectLinks = [
   { id: 'g2pos', label: 'Open G2 POS System', href: 'https://g2possystem.vercel.app/landing' },
-  { id: 'reflecticss', label: 'Open ReflectiCSS', href: 'https://reflecticss.vercel.app/' },
   { id: 'study-pulse', label: 'Open Study Pulse', href: 'https://study-pulse-ten.vercel.app/' },
   { id: 'ecycle-hub', label: 'Open E-Cycle Hub', href: 'https://ecyclehub.vercel.app/' },
 ]

@@ -39,7 +39,6 @@ test('publishes only the verified public actions in the product studio', async (
     'https://gymfactories.com/designer',
     'https://zalio.ai/',
     'https://g2possystem.vercel.app/landing',
-    'https://reflecticss.vercel.app/',
     'https://study-pulse-ten.vercel.app/',
     'https://ecyclehub.vercel.app/',
   ]
@@ -48,6 +47,9 @@ test('publishes only the verified public actions in the product studio', async (
     const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('&', '&amp;')
     assert.match(markup, new RegExp(escapedUrl))
   })
+  for (const offline of ['reflecticss.vercel.app', 'momentum-strength.vercel.app', 'health-dev-three.vercel.app']) {
+    assert.doesNotMatch(markup, new RegExp(offline.replaceAll('.', '\\.')), `${offline} is offline and must not be linked`)
+  }
   assert.match(markup, /App preview · official store screenshots/i)
   assert.match(markup, /Systems view/i)
   assert.doesNotMatch(markup, /internal authenticated CRM demo/i)

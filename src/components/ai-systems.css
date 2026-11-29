@@ -125,3 +125,4 @@
   .momentum-index article > p { line-height: 1.6; }
 }
 @media (prefers-reduced-motion: reduce) { .ai-capability-grid { scroll-behavior: auto; } .momentum-toggle { transition: none; } }
+.momentum-preview.is-offline { cursor: default; }

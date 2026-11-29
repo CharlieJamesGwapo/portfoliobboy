@@ -78,9 +78,9 @@ body .desktop-nav { gap: clamp(14px, 1.5vw, 24px); }
 body .hero-project-panel { min-height: 640px; }
 @media (max-width: 767px) { body .hero-project-panel { min-height: 600px; } }
 html[data-theme='dark'] .momentum-card-meta > p, html[data-theme='dark'] .momentum-demo-link { color: #72e1c3; }
-html[data-theme='dark'] .momentum-private-note, html[data-theme='dark'] .system-status-private { color: #c2d1ce; }
+html[data-theme='dark'] .momentum-private-note, html[data-theme='dark'] .system-status-private, html[data-theme='dark'] .system-status-offline { color: #c2d1ce; }
 html[data-theme='light'] .momentum-card-meta > p, html[data-theme='light'] .momentum-demo-link { color: #086653; }
-html[data-theme='light'] .momentum-private-note, html[data-theme='light'] .system-status-private { color: #435e5a; }
+html[data-theme='light'] .momentum-private-note, html[data-theme='light'] .system-status-private, html[data-theme='light'] .system-status-offline { color: #435e5a; }
 body .momentum-card-meta > p, body .system-status, body .momentum-private-note, body .momentum-demo-link, body .momentum-stack span, body .ai-capability-stack span { font-size: 14px; }
 body .momentum-summary, body .momentum-details p, body .ai-capability p, body .ai-capability li { font-size: 16px; line-height: 1.7; }
 body .momentum-details summary { font-size: 15px; padding-block: 12px; }

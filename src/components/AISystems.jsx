@@ -58,7 +58,11 @@ export const MomentumSystems = ({ mediaEnabled = true }) => {
       <div id="momentum-grid" className="momentum-grid">
         {visibleSystems.map((system) => (
           <article key={system.id} className={`momentum-card ${system.image ? 'has-image' : 'is-engineering'}`}>
-            {system.image ? (
+            {system.image && !system.url ? (
+              <div className="momentum-preview is-offline">
+                {mediaEnabled && <img src={system.image} alt={system.imageAlt} width="1440" height="900" loading="lazy" decoding="async" />}
+              </div>
+            ) : system.image ? (
               <a className="momentum-preview" href={system.url} target="_blank" rel="noreferrer" aria-label={`Explore live — ${system.title} (opens in a new tab)`}>
                 {mediaEnabled && <img src={system.image} alt={system.imageAlt} width="1440" height="900" loading="lazy" decoding="async" />}
                 <span><ArrowUpRight size={18} aria-hidden="true" /> Explore live</span>
@@ -74,7 +78,7 @@ export const MomentumSystems = ({ mediaEnabled = true }) => {
               <h3>{system.title}</h3>
               <p className="momentum-summary">{system.summary}</p>
               <details className="momentum-details"><summary>Explore engineering scope <span aria-hidden="true">+</span></summary><p>{system.contribution}</p><div className="momentum-stack">{system.stack.map((item) => <span key={item}>{item}</span>)}</div></details>
-              {system.url ? <a className="momentum-demo-link" href={system.url} target="_blank" rel="noreferrer">{system.linkLabel ?? (system.statusTone === 'prototype' ? 'Explore the prototype' : 'Explore live product')}<ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only"> — {system.title} (opens in a new tab)</span></a> : <span className="momentum-private-note"><LockKeyhole size={13} aria-hidden="true" /> Private client system</span>}
+              {system.url ? <a className="momentum-demo-link" href={system.url} target="_blank" rel="noreferrer">{system.linkLabel ?? (system.statusTone === 'prototype' ? 'Explore the prototype' : 'Explore live product')}<ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only"> — {system.title} (opens in a new tab)</span></a> : system.statusTone === 'offline' ? <span className="momentum-private-note">Live demo currently unavailable</span> : <span className="momentum-private-note"><LockKeyhole size={13} aria-hidden="true" /> Private client system</span>}
             </div>
           </article>
         ))}
