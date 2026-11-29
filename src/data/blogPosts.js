@@ -4,6 +4,53 @@
 
 export const blogPosts = [
   {
+    slug: 'building-jolly-ride-app',
+    title: 'Building Jolly Ride: designing a ride-booking app around its states',
+    description: 'How I built the Jolly Ride booking app for iOS and Android with React Native and Supabase, why the screens were designed around trip states, and what moving from native Android to one cross-platform codebase changed.',
+    published: '2026-11-29',
+    tags: ['React Native', 'Supabase', 'iOS', 'Android'],
+    relatedCaseStudy: '/projects/mobile-booking',
+    blocks: [
+      { type: 'p', text: 'From October 2021 to February 2022 I built Jolly Ride, a ride-booking app for iOS and Android, as its mobile developer. It came right after a native Android booking app for massage services. This post covers how it was put together and what I learned designing it.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Ride booking and scheduling.',
+        'Live trip updates while a ride is active.',
+        'Messaging within the app.',
+        'Sign-in and account data.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'React Native and JavaScript, from one codebase for iOS and Android.',
+        'Supabase for authentication and live application data.',
+      ] },
+      { type: 'p', text: 'Supabase gave the app sign-in and a Postgres database with real-time updates, without a separate backend to build first. When shipping to two platforms, that let the effort go into the booking flows themselves.' },
+
+      { type: 'h2', text: 'Design around states, not screens' },
+      { type: 'p', text: 'A ride-booking app is mostly a set of states: no ride yet, a ride scheduled for later, a ride in progress, a conversation with the other side. The same screen has to look and behave differently in each of them, and the user should always be able to tell which one they are in.' },
+      { type: 'p', text: 'So I designed the mobile-first states for active trips, scheduling and messaging before the individual screens. With live data underneath, a status change on one side shows up on the other without the user having to refresh.' },
+
+      { type: 'h2', text: 'From native Android to one codebase' },
+      { type: 'p', text: 'Just before Jolly Ride, from May to September 2021, I built a massage-booking app natively for Android with Java and Kotlin, using Firebase for authentication, messaging and real-time data. That app reached Android users only.' },
+      { type: 'p', text: 'Jolly Ride had to reach both iOS and Android. React Native let one JavaScript codebase cover both, while the booking ideas carried over: scheduling, live status and messaging work the same whether the booking is for a massage or a ride.' },
+      { type: 'p', text: 'Those ideas came back later in OneRide, a much larger ride, delivery and local-store service I wrote about separately.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'List the states a booking can be in before designing screens.',
+        'Use a hosted backend with real-time data when the product, not the server, is the hard part.',
+        'Booking patterns carry across domains: scheduling, live status and messaging.',
+      ] },
+      { type: 'p', text: 'The source code is private and there is no public listing to link to, but the mobile booking case study covers Jolly Ride alongside the massage-booking app.' },
+    ],
+    links: [
+      { label: 'Read the mobile booking case study', href: '/projects/mobile-booking' },
+      { label: 'Read: Building OneRide', href: '/blog/building-oneride-balingasag' },
+    ],
+  },
+  {
     slug: 'building-ecycle-hub',
     title: 'Building E-Cycle Hub: keeping e-waste collection status live with Go, WebSockets and webhooks',
     description: 'How E-Cycle Hub connects e-waste registration, pickup scheduling and collection status through a Go API on Neon serverless Postgres, with WebSockets and webhooks keeping every client up to date.',

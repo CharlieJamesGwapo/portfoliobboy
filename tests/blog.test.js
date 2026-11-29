@@ -63,6 +63,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     const ecycle = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-ecycle-hub' }))
     assert.match(ecycle, /<h1>Building E-Cycle Hub/)
     assert.match(ecycle, /href="https:\/\/ecyclehub\.vercel\.app\/"/)
+    const jolly = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-jolly-ride-app' }))
+    assert.match(jolly, /<h1>Building Jolly Ride/)
+    assert.match(jolly, /href="\/projects\/mobile-booking"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
