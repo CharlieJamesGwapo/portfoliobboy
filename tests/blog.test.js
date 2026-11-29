@@ -55,6 +55,8 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(omji, /<h1>Building OMJI/)
     assert.match(omji, /src="\/projects\/omji-billing\/showcase\.webp"/)
     assert.match(omji, /href="\/projects\/omji-billing"/)
+    const rooche = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'rooche-digital-client-dashboards' }))
+    assert.match(rooche, /<h1>Three practices from building client dashboards at Rooche Digital/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()

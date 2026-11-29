@@ -4,6 +4,53 @@
 
 export const blogPosts = [
   {
+    slug: 'rooche-digital-client-dashboards',
+    title: 'Three practices from building client dashboards at Rooche Digital',
+    description: 'What I relied on while building dashboards and backend services for Rooche Digital clients: contract-first FastAPI services, row-level security with Supabase and Firebase, and preview deploys with pytest quality gates.',
+    published: '2026-11-29',
+    tags: ['FastAPI', 'Supabase', 'CI/CD', 'Dashboards'],
+    blocks: [
+      { type: 'p', text: 'From January to March 2026 I worked remotely as a full-stack developer at Rooche Digital Company, building client dashboards, web applications and the backend services behind them, plus internal tooling. The work spanned Python and JavaScript stacks: FastAPI and Node.js on the backend, and React, Next.js and Angular on the front end. The client projects are private, so instead of a case study, this post is about three practices that carried across all of them.' },
+
+      { type: 'h2', text: '1. Write the API contract first' },
+      { type: 'p', text: 'I built the backend services as FastAPI microservices, with Pydantic models validating every request and response. FastAPI turns those models into an OpenAPI description of each REST endpoint, so the documentation is generated from the same code that does the validation and cannot quietly drift away from it.' },
+      { type: 'p', text: 'That matters most when the front end and the backend are built in parallel. The front end can work against the documented contract before the endpoint is finished, and a request that does not match the contract is rejected with a clear error instead of failing somewhere deeper. I also built GraphQL endpoints alongside the REST APIs.' },
+
+      { type: 'h2', text: '2. Put access rules in the database' },
+      { type: 'p', text: 'The dashboards were multi-user. I integrated Firebase and Supabase for authentication, and used row-level security so the database itself decides which rows each user may read or change.' },
+      { type: 'p', text: 'With row-level security, a forgotten check in one API route cannot leak another customer’s data, because the rule lives below every route. The same setup gave the dashboards real-time sync between users, and I added WebSocket and webhook integrations so dashboards updated live when data changed elsewhere.' },
+
+      { type: 'h2', text: '3. Let every change prove itself before it merges' },
+      { type: 'p', text: 'I maintained CI/CD pipelines across GitLab, Buddy and Bitbucket. Each followed the same idea:' },
+      { type: 'list', items: [
+        'Preview deployments, so changes could be checked in a real environment before release.',
+        'pytest quality gates, so a change that broke the tests could not be merged.',
+      ] },
+      { type: 'p', text: 'Preview deploys also open review up to people who do not read code: they open a link instead of a diff.' },
+
+      { type: 'h2', text: 'The stack' },
+      { type: 'list', items: [
+        'Python with FastAPI, Pydantic and pytest, plus Node.js services.',
+        'React, Next.js and Angular dashboards.',
+        'PostgreSQL, Firebase and Supabase.',
+        'REST with OpenAPI, GraphQL, WebSockets and webhooks.',
+        'Docker, with CI/CD on GitLab, Buddy and Bitbucket.',
+      ] },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Generate API documentation from the code that validates requests, so the two cannot disagree.',
+        'Enforce data access in the database, not only in the API.',
+        'Give every change a preview link and a test gate before it can merge.',
+      ] },
+      { type: 'p', text: 'You can see this role alongside the rest of my work in the experience section of this site.' },
+    ],
+    links: [
+      { label: 'See my experience', href: '/#experience' },
+      { label: 'Read: Building the Zalio CRM', href: '/blog/building-zalio-crm' },
+    ],
+  },
+  {
     slug: 'building-omji-internet-billing',
     title: 'Building OMJI: internet access and billing for cafes, hotspots and small ISPs',
     description: 'How the OMJI billing system handles prepaid sessions, vouchers, per-station usage and reports, and how it talks to MikroTik routers across branches through a WireGuard hub without exposing them to the internet.',
