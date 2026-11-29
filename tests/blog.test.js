@@ -77,6 +77,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     const librewry = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-librewry-bistro-pos' }))
     assert.match(librewry, /<h1>Building the Librewry Bistro POS/)
     assert.match(librewry, /href="\/blog\/building-filtra-coffee-pos"/)
+    const idealink = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-idealink-student-feedback' }))
+    assert.match(idealink, /<h1>Building IdeaLink/)
+    assert.match(idealink, /src="\/projects\/idealink\/showcase\.webp"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()

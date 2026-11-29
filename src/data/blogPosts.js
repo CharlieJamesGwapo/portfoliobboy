@@ -4,6 +4,61 @@
 
 export const blogPosts = [
   {
+    slug: 'building-idealink-student-feedback',
+    title: 'Building IdeaLink: student feedback that reaches the right office',
+    description: 'How IdeaLink routes student feedback at Andres Soriano Colleges of Bislig to the Admin, Registrar and Finance offices, with weekly submission limits, audit records, reports and email notifications, on React, Go and PostgreSQL.',
+    published: '2026-11-29',
+    tags: ['Go', 'React', 'PostgreSQL', 'Moderation'],
+    relatedCaseStudy: '/projects/idealink',
+    blocks: [
+      { type: 'p', text: 'IdeaLink is a student feedback platform for Andres Soriano Colleges of Bislig (ASCB) in Bislig City, Surigao del Sur. Students submit feedback, and each administrative office reviews what concerns it. It is live at ascb-idealink.vercel.app. This post covers how it is designed.' },
+
+      { type: 'image', src: '/projects/idealink/showcase.webp', alt: 'Actual website screenshot of the IdeaLink student feedback platform.', caption: 'Actual website screenshot of IdeaLink.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'A single feedback inbox for a whole school does not work well. A question about fees belongs to Finance, a records issue belongs to the Registrar, and general matters belong to administration. If everything lands in one place, someone has to sort it by hand, and feedback waits.' },
+      { type: 'p', text: 'There is also the opposite risk: an open form can be flooded, which buries the feedback that matters.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Students submit feedback, within a weekly limit.',
+        'Office-specific moderation for the Admin, Registrar and Finance offices, each with its own portal.',
+        'An audit trail of moderation actions.',
+        'Reports on feedback.',
+        'Email notifications.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'React 19, TypeScript and Vite on the front end.',
+        'A Go API built with Gin.',
+        'PostgreSQL for feedback, moderation and audit data.',
+        'JWT authentication for office accounts.',
+        'Email over SMTP through Brevo.',
+        'The front end on Vercel, the API on Railway, and GitHub Actions for automation.',
+      ] },
+
+      { type: 'h2', text: 'Route by office, not by inbox' },
+      { type: 'p', text: 'The core design decision is that moderation belongs to offices. Admin, Registrar and Finance each have their own view, so staff in one office work on their own queue instead of searching a shared one.' },
+
+      { type: 'h2', text: 'Limits, audit and follow-up' },
+      { type: 'p', text: 'A weekly limit per student keeps the volume manageable and encourages students to put their main concern in one well-written submission rather than many small ones.' },
+      { type: 'p', text: 'The audit trail records moderation actions, so the school can see what happened to a piece of feedback and who handled it. Reports turn the feedback into something leadership can review, and email notifications mean nobody has to keep the dashboard open to know something needs attention.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Send feedback to the office that owns it instead of a shared inbox.',
+        'Limit submissions so the important ones are not buried.',
+        'Record every moderation action, and notify people instead of making them check.',
+      ] },
+      { type: 'p', text: 'The site is live, and the case study has the architecture summary and stack.' },
+    ],
+    links: [
+      { label: 'Open IdeaLink', href: 'https://ascb-idealink.vercel.app/', external: true },
+      { label: 'Read the IdeaLink case study', href: '/projects/idealink' },
+    ],
+  },
+  {
     slug: 'building-librewry-bistro-pos',
     title: 'Building the Librewry Bistro POS: a simple café system done well',
     description: 'How I built a role-aware café point-of-sale system for orders, inventory and sales reporting with PHP and MySQL, and why a deliberately simple stack was the right call.',
