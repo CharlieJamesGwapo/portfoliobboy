@@ -4,6 +4,58 @@
 
 export const blogPosts = [
   {
+    slug: 'building-moist-alumni-tracking-system',
+    title: 'Building the MOIST Alumni Tracking System: roles, audit trails and OTP for sensitive records',
+    description: 'How I built a Laravel and MySQL platform for alumni registration, profiles and administrative reporting, with role-based access, audit trails and one-time codes over SMS and email for sensitive account actions.',
+    published: '2026-11-29',
+    tags: ['Laravel', 'MySQL', 'RBAC', 'OTP / 2FA'],
+    relatedCaseStudy: '/projects/moist-alumni',
+    blocks: [
+      { type: 'p', text: 'From January to August 2025 I built the alumni online tracking system for Misamis Oriental Institute of Science and Technology (MOIST) in Balingasag, the institution where I studied information technology. It is a records platform for alumni registration, profile management and administrative reporting. The source code is private, so this post covers the design.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'Alumni records hold personal information, and they are only useful if they can be trusted. The institution needed one maintainable system where alumni could register and keep their own profiles up to date, and where administrators could work with verified records and produce reports, instead of scattered lists.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Alumni registration and profile updates.',
+        'An administrative dashboard for managing records.',
+        'Reporting and analytics on alumni data.',
+        'One-time-code verification for sensitive account actions.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'A Laravel (PHP) application with JavaScript on the front end.',
+        'MySQL as a relational data model for alumni records and reporting.',
+        'Role-based access control for administrative work.',
+        'An audit trail of administrative actions.',
+        'One-time codes delivered over SMS and email.',
+      ] },
+
+      { type: 'h2', text: 'Three layers of trust' },
+      { type: 'p', text: 'Most of the engineering went into making the records trustworthy, and it comes down to three questions.' },
+      { type: 'p', text: 'Who may do this? Role-based access control decides what each account can see and change. An alumnus manages their own profile; administrative actions belong to administrative roles.' },
+      { type: 'p', text: 'Is it really them? For sensitive account actions, the system sends a one-time code by SMS or email and requires it before going ahead. A stolen or guessed password alone is not enough to make those changes.' },
+      { type: 'p', text: 'Who did what? Administrative workflows are auditable, so changes to records leave a trail. When a record looks wrong, there is a way to see how it got that way.' },
+
+      { type: 'h2', text: 'Why a relational model' },
+      { type: 'p', text: 'Alumni records relate to each other in many ways, and administrative reports cut across them. Keeping everything in one MySQL schema means reports come straight from the same records alumni and administrators edit, and the structure stays easy to maintain as needs change.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Decide who may act with roles, confirm it is really them with a one-time code, and record what they did with an audit trail.',
+        'Keep records and reporting in one relational model, so the reports match the data.',
+        'For personal records, trust is the feature; everything else is built on it.',
+      ] },
+      { type: 'p', text: 'The case study has the architecture summary and stack.' },
+    ],
+    links: [
+      { label: 'Read the MOIST Alumni case study', href: '/projects/moist-alumni' },
+      { label: 'Read: Modernising the Super Deal lending platform', href: '/blog/modernising-super-deal-lending-platform' },
+    ],
+  },
+  {
     slug: 'building-my-portfolio-website',
     title: 'From a first portfolio to this one: treating a personal site like a product',
     description: 'What my 2021 portfolio taught me, and how this site is built now: a React and Vite single-page app with prerendered metadata for every route, automated tests, scheduled health checks and a bot-protected contact form.',

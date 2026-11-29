@@ -71,6 +71,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(massage, /href="\/blog\/building-jolly-ride-app"/)
     const portfolio = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-my-portfolio-website' }))
     assert.match(portfolio, /<h1>From a first portfolio to this one/)
+    const moist = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-moist-alumni-tracking-system' }))
+    assert.match(moist, /<h1>Building the MOIST Alumni Tracking System/)
+    assert.match(moist, /href="\/projects\/moist-alumni"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
