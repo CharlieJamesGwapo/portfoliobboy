@@ -4,6 +4,63 @@
 
 export const blogPosts = [
   {
+    slug: 'building-zero-to-hero-dev',
+    title: 'Building ZERO → HERO DEV: a coding curriculum that runs in the browser with no account',
+    description: 'How ZERO → HERO DEV runs Python exercises in the browser with Pyodide and Web Workers, keeps progress local with JSON backups, organises its curriculum in MDX, and offers AI learning guides that make no model calls.',
+    published: '2026-11-29',
+    tags: ['Next.js', 'Pyodide', 'Web Workers', 'MDX'],
+    relatedCaseStudy: '/projects/zero-to-hero-dev',
+    blocks: [
+      { type: 'p', text: 'ZERO → HERO DEV is a free learning platform that takes someone from their first line of code to building and shipping software. It is live at zerotoherodev.vercel.app, needs no account, and lets learners run code in the browser. This post covers the design decisions behind it.' },
+
+      { type: 'image', src: '/projects/zero-to-hero-dev/showcase.webp', alt: 'Actual website screenshot of ZERO → HERO DEV.', caption: 'Actual website screenshot of ZERO → HERO DEV.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'Beginners lose momentum before they write any code. Installing a language, configuring an editor and creating yet another account are all reasons to stop. Many courses also teach a framework before explaining what a program actually does.' },
+      { type: 'p', text: 'So the goals were: run code with no setup, ask for no account, and teach ideas in an order where each step has a reason.' },
+
+      { type: 'h2', text: 'What it includes' },
+      { type: 'list', items: [
+        '8 learning paths, including a 12-level web development path from foundations to architecture.',
+        'Programming exercises in JavaScript, TypeScript and Python, plus an HTML and CSS workshop.',
+        '5 project briefs that grow in scope, from a personal portfolio to an authentication app.',
+        'Progress saved in the browser, with JSON backups.',
+        'AI learning guides and a prompt builder that make no model calls.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'Next.js 16 and React 19 with TypeScript.',
+        'Tailwind CSS 4 for styling.',
+        'MDX for the curriculum, so lessons are written as content with components inside them.',
+        'Pyodide running in Web Workers for in-browser Python.',
+        'Node.js tests.',
+      ] },
+
+      { type: 'h2', text: 'Running Python without a server' },
+      { type: 'p', text: 'Pyodide is the Python interpreter compiled to WebAssembly, so Python code runs inside the learner’s own browser. There is no execution server to pay for, secure or scale, and a learner’s code never leaves their machine.' },
+      { type: 'p', text: 'It runs inside a Web Worker rather than on the page itself. That keeps the interface responsive while code runs, and it means a learner’s infinite loop does not freeze the lesson they are reading.' },
+
+      { type: 'h2', text: 'Progress without accounts' },
+      { type: 'p', text: 'Progress is stored locally in the browser. That removes the sign-up step entirely, and there are no learner accounts to store. The trade-off is that browser storage can be cleared, so learners can export their progress as a JSON backup and restore it later or on another device.' },
+
+      { type: 'h2', text: 'AI guides that do not call a model' },
+      { type: 'p', text: 'The platform includes AI learning guides and a prompt builder, and neither calls a model from the platform. That keeps the site free to run, needs no API keys, and keeps the focus on the learner understanding the code rather than having it written for them.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Remove setup and sign-up, the two places beginners most often quit.',
+        'Run untrusted learner code in the browser, in a worker, not on your server.',
+        'Local progress plus an export is a fair trade for not needing accounts.',
+      ] },
+      { type: 'p', text: 'The platform is live, and the case study has the full stack.' },
+    ],
+    links: [
+      { label: 'Open ZERO → HERO DEV', href: 'https://zerotoherodev.vercel.app/', external: true },
+      { label: 'Read the ZERO → HERO DEV case study', href: '/projects/zero-to-hero-dev' },
+    ],
+  },
+  {
     slug: 'building-idealink-student-feedback',
     title: 'Building IdeaLink: student feedback that reaches the right office',
     description: 'How IdeaLink routes student feedback at Andres Soriano Colleges of Bislig to the Admin, Registrar and Finance offices, with weekly submission limits, audit records, reports and email notifications, on React, Go and PostgreSQL.',

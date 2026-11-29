@@ -80,6 +80,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     const idealink = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-idealink-student-feedback' }))
     assert.match(idealink, /<h1>Building IdeaLink/)
     assert.match(idealink, /src="\/projects\/idealink\/showcase\.webp"/)
+    const zeroToHero = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-zero-to-hero-dev' }))
+    assert.match(zeroToHero, /<h1>Building ZERO → HERO DEV/)
+    assert.match(zeroToHero, /src="\/projects\/zero-to-hero-dev\/showcase\.webp"/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
