@@ -4,6 +4,56 @@
 
 export const blogPosts = [
   {
+    slug: 'building-ecycle-hub',
+    title: 'Building E-Cycle Hub: keeping e-waste collection status live with Go, WebSockets and webhooks',
+    description: 'How E-Cycle Hub connects e-waste registration, pickup scheduling and collection status through a Go API on Neon serverless Postgres, with WebSockets and webhooks keeping every client up to date.',
+    published: '2026-11-29',
+    tags: ['Go', 'WebSockets', 'Webhooks', 'Neon Postgres'],
+    relatedCaseStudy: '/projects/ecycle-hub',
+    blocks: [
+      { type: 'p', text: 'E-Cycle Hub is a web app for recycling electronic waste responsibly. I built it as a full-stack developer from March to July 2022, and it is live at ecyclehub.vercel.app. This post covers what it does and how it keeps collection status current for everyone involved.' },
+
+      { type: 'h2', text: 'The problem' },
+      { type: 'p', text: 'Old phones, chargers and appliances contain materials that should not end up in ordinary trash, but people rarely know where to take them. E-Cycle Hub gives them one place to learn about e-waste, find drop-off points, register what they are recycling and see the rewards they earn for it.' },
+      { type: 'p', text: 'Behind that is a coordination problem. A request starts with a user, moves through collection, and changes status along the way. The user and the people handling collection need to see the same status at the same time.' },
+
+      { type: 'h2', text: 'What it does' },
+      { type: 'list', items: [
+        'Accounts and registration of e-waste, with categorization by type.',
+        'Pickup scheduling and drop-off point information.',
+        'Live collection status for each request.',
+        'Rewards for recycling, plus guides on why e-waste matters.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'A Go backend exposing REST APIs.',
+        'Neon serverless Postgres as the database.',
+        'Responsive web interfaces built with Next.js and Vue.',
+        'WebSockets and webhooks for status updates.',
+      ] },
+
+      { type: 'h2', text: 'Keeping status live' },
+      { type: 'p', text: 'REST handles the ordinary actions: creating an account, registering items, scheduling a pickup. Status is different, because it changes on someone else’s side. If every screen had to keep asking the server whether anything had changed, users would either see stale status or the app would make a lot of wasted requests.' },
+      { type: 'p', text: 'So status updates are pushed instead. WebSockets carry changes to the clients that are open, and webhooks notify other systems when a collection’s status changes. The REST API stays the way to make a change; the push channels are how everyone else hears about it.' },
+
+      { type: 'h2', text: 'Why serverless Postgres' },
+      { type: 'p', text: 'Neon gives the Go API a standard PostgreSQL database without a database server to run and maintain. For a project-sized app, that kept the operational side small while keeping relational data for users, requests and their statuses.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Use REST for the actions people take, and push for the changes they need to hear about.',
+        'Give users and collectors one shared status instead of separate views of the same request.',
+        'Choose managed infrastructure when the project does not need you running a database.',
+      ] },
+      { type: 'p', text: 'The app is live, and the case study has the architecture summary and stack.' },
+    ],
+    links: [
+      { label: 'Open E-Cycle Hub', href: 'https://ecyclehub.vercel.app/', external: true },
+      { label: 'Read the E-Cycle Hub case study', href: '/projects/ecycle-hub' },
+    ],
+  },
+  {
     slug: 'building-filtra-coffee-pos',
     title: 'Building the Filtra Coffee POS: one workflow from checkout to reporting',
     description: 'How I built a point-of-sale system that store staff used every day for sales, payments, inventory and reporting, with a Go backend, Next.js and Vue interfaces, PostgreSQL and Docker, and what changed from my first café POS.',
