@@ -4,6 +4,65 @@
 
 export const blogPosts = [
   {
+    slug: 'building-freelancepath',
+    title: 'Building FreelancePath: a free, local-first workspace for aspiring freelancers',
+    description: 'How FreelancePath gives aspiring virtual assistants and freelancers lessons, career exploration, practice challenges and document generators with no account, database or paid API, using Next.js, localStorage and a PWA.',
+    published: '2026-11-29',
+    tags: ['Next.js', 'Local-first', 'PWA', 'Fuse.js'],
+    relatedCaseStudy: '/projects/freelancepath',
+    blocks: [
+      { type: 'p', text: 'FreelancePath is a free learning workspace for people who want to start working as virtual assistants or freelancers. It covers finding a direction, learning the basics, practising real tasks and building a first portfolio. It is live at freelancepath.vercel.app and needs no account. This post covers how it is designed.' },
+
+      { type: 'image', src: '/projects/freelancepath/showcase.webp', alt: 'Promotional concept preview for the FreelancePath learning workspace.', caption: 'Promotional concept with illustrative data, not a production screenshot.' },
+
+      { type: 'h2', text: 'Who it is for' },
+      { type: 'p', text: 'The people starting out as freelancers are often not developers, may be working from a phone, and cannot pay for a course. They also need protection from the opposite of a course: offers that promise easy money. FreelancePath is designed around those constraints. It is free, works without sign-up, and makes no promises of earnings or employment.' },
+
+      { type: 'h2', text: 'What it includes' },
+      { type: 'list', items: [
+        '38 lessons across 5 learning tracks.',
+        '16 freelance careers to explore, from general virtual assistant to web developer.',
+        '12 practice challenges and 3 capstones.',
+        '15 document generators, such as a resume, a proposal and a first work report.',
+        '21 curated resources.',
+        'A portfolio you can export, plus JSON backups of your progress.',
+      ] },
+
+      { type: 'h2', text: 'How it is built' },
+      { type: 'list', items: [
+        'Next.js and React with TypeScript.',
+        'Tailwind CSS, Radix components and Motion for the interface.',
+        'Fuse.js for search.',
+        'localStorage for everything the learner creates.',
+        'A progressive web app (PWA), hosted on Vercel.',
+        'Playwright end-to-end tests.',
+      ] },
+
+      { type: 'h2', text: 'No account, no database, no paid API' },
+      { type: 'p', text: 'The learner’s progress and workspace are stored in their own browser. There is no sign-up form between a visitor and the first lesson, no database of personal details to protect, and no running costs that would eventually force a paywall.' },
+      { type: 'p', text: 'The cost of local-first is that browser data can be lost. FreelancePath answers that in two ways: a JSON backup of the learner’s progress, and a portfolio they can export and print, so the work that matters can leave the browser.' },
+
+      { type: 'h2', text: 'Search and app-like delivery' },
+      { type: 'p', text: 'Fuse.js provides fuzzy search in the browser, so learners can find what they need without typing an exact match and without a search server. Shipping it as a progressive web app means it can be installed like an app, which suits learners working on a phone.' },
+
+      { type: 'h2', text: 'Honest by design' },
+      { type: 'p', text: 'A beginner’s portfolio has a problem: there are no clients yet. FreelancePath lets learners build one from labelled sample projects, so it shows real skill without pretending to be client work. The same principle runs through the rest of the site: practice tasks use fictional client briefs, and the guidance on finding work points to researching legitimate platforms.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Design for the learner’s real constraints: no budget, maybe only a phone, no technical background.',
+        'Local-first removes sign-up and running costs; exports and backups cover the risk.',
+        'Teach honesty along with skills: labelled samples, no earnings promises.',
+      ] },
+      { type: 'p', text: 'FreelancePath uses the same no-account approach as ZERO → HERO DEV, applied to a non-technical audience.' },
+    ],
+    links: [
+      { label: 'Open FreelancePath', href: 'https://freelancepath.vercel.app/', external: true },
+      { label: 'Read the FreelancePath case study', href: '/projects/freelancepath' },
+      { label: 'Read: Building ZERO → HERO DEV', href: '/blog/building-zero-to-hero-dev' },
+    ],
+  },
+  {
     slug: 'building-zero-to-hero-dev',
     title: 'Building ZERO → HERO DEV: a coding curriculum that runs in the browser with no account',
     description: 'How ZERO → HERO DEV runs Python exercises in the browser with Pyodide and Web Workers, keeps progress local with JSON backups, organises its curriculum in MDX, and offers AI learning guides that make no model calls.',

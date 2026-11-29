@@ -83,6 +83,9 @@ test('blog pages render the post list, the article and the real call timeline', 
     const zeroToHero = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-zero-to-hero-dev' }))
     assert.match(zeroToHero, /<h1>Building ZERO → HERO DEV/)
     assert.match(zeroToHero, /src="\/projects\/zero-to-hero-dev\/showcase\.webp"/)
+    const freelancepath = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-freelancepath' }))
+    assert.match(freelancepath, /<h1>Building FreelancePath/)
+    assert.match(freelancepath, /illustrative data, not a production screenshot/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
