@@ -4,6 +4,55 @@
 
 export const blogPosts = [
   {
+    slug: 'building-my-portfolio-website',
+    title: 'From a first portfolio to this one: treating a personal site like a product',
+    description: 'What my 2021 portfolio taught me, and how this site is built now: a React and Vite single-page app with prerendered metadata for every route, automated tests, scheduled health checks and a bot-protected contact form.',
+    published: '2026-11-29',
+    tags: ['React', 'Vite', 'SEO', 'Vercel'],
+    blocks: [
+      { type: 'p', text: 'My first portfolio went up between January and April 2021. The site you are reading now is its successor. This post covers both: what the first one set out to do, and how the current one is built and kept running.' },
+
+      { type: 'h2', text: 'The first version' },
+      { type: 'p', text: 'The 2021 site was a responsive portfolio built with React, Next.js and Tailwind CSS. It had three goals:' },
+      { type: 'list', items: [
+        'Responsive project and profile pages that work on a phone as well as a desktop.',
+        'Metadata and page structure so search engines could understand it.',
+        'Continuous deployment from GitHub to Vercel, so a push was a release.',
+      ] },
+      { type: 'p', text: 'Those three ideas are still the foundation. What changed is how far each one goes.' },
+
+      { type: 'h2', text: 'One app, a real page for every route' },
+      { type: 'p', text: 'The current site is a React single-page app built with Vite. A single-page app normally serves the same HTML for every address, which means search engines and link previews see the same title everywhere.' },
+      { type: 'p', text: 'To fix that, the build runs a prerender step after Vite. It reads one list of route metadata and writes a separate HTML file for each route, with its own title, description, social preview tags, canonical link and structured data, plus a sitemap. Every case study and every post on this blog gets its own page that way, while the interface itself still loads on demand in the browser.' },
+
+      { type: 'h2', text: 'Tests for a personal site' },
+      { type: 'p', text: 'It may seem like overkill, but the site has an automated test suite: Node tests for the data, routes, components and server code, Python tests for the generated resume, and Playwright end-to-end tests for the case studies and other pages. When I added this blog, the tests checked that every post has a route, metadata and a working page before anything went live.' },
+      { type: 'p', text: 'A portfolio is the one project every recruiter opens. A broken link there costs more than almost anywhere else.' },
+
+      { type: 'h2', text: 'Watching it after it ships' },
+      { type: 'p', text: 'Deployment is still continuous from GitHub to Vercel, as it was in 2021. What is new is what happens afterwards:' },
+      { type: 'list', items: [
+        'A GitHub Actions workflow checks the live site every five minutes, including whether the contact form, analytics and voice demo are configured, and can send an alert when something fails.',
+        'A weekly security workflow runs a dependency audit and the security test suites, and a separate read-only script can audit the deployed site’s security setup.',
+        'The contact form is protected against bots with Vercel BotID before a message is accepted.',
+      ] },
+
+      { type: 'h2', text: 'More than a list of projects' },
+      { type: 'p', text: 'The first site described projects. This one tries to show them: case study pages with architecture and trade-offs, a live AI voice demo, verify links for every Anthropic certificate, and now this blog. Each was added the same way, as a feature with its own data, route and tests.' },
+
+      { type: 'h2', text: 'The short version' },
+      { type: 'list', items: [
+        'Give every route its own HTML metadata, even in a single-page app.',
+        'Test a portfolio like a product; it is the one everyone opens.',
+        'Shipping is not the end: check the live site on a schedule.',
+      ] },
+    ],
+    links: [
+      { label: 'Back to the portfolio', href: '/' },
+      { label: 'See my experience', href: '/#experience' },
+    ],
+  },
+  {
     slug: 'building-massage-booking-app',
     title: 'Building a native Android app for booking massage services',
     description: 'How I built a native Android app for discovering and booking massage services with Java, Kotlin and Firebase, and why appointment booking is a different problem from live ride booking.',

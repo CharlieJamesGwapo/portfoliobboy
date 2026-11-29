@@ -69,6 +69,8 @@ test('blog pages render the post list, the article and the real call timeline', 
     const massage = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-massage-booking-app' }))
     assert.match(massage, /<h1>Building a native Android app for booking massage services/)
     assert.match(massage, /href="\/blog\/building-jolly-ride-app"/)
+    const portfolio = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-my-portfolio-website' }))
+    assert.match(portfolio, /<h1>From a first portfolio to this one/)
     assert.match(renderToStaticMarkup(createElement(BlogPostPage, { slug: 'missing' })), /Post not found/)
   } finally {
     await server.close()
