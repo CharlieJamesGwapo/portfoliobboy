@@ -41,9 +41,9 @@ test('shared query distinguishes absent and empty comparisons and normalizes dec
 
 test('share links contain only canonical project slugs and never arbitrary origins or visitor context', () => {
   const url = shortlist.shortlistShareUrl(['oneride', 'https://evil.test/path?email=private@test.com', 'bboy', '<script>', 'oneride', 'agentforge', 'easyappy'])
-  assert.equal(url, 'https://portfoliobboy.vercel.app/projects?compare=oneride,bboy,agentforge#project-shortlist')
-  assert.equal(shortlist.shortlistShareUrl([]), 'https://portfoliobboy.vercel.app/projects?compare=#project-shortlist')
-  assert.equal(shortlist.shortlistShareUrl({ origin: 'https://evil.test', search: '?email=private@test.com' }), 'https://portfoliobboy.vercel.app/projects?compare=#project-shortlist')
+  assert.equal(url, 'https://bboy.agency/projects?compare=oneride,bboy,agentforge#project-shortlist')
+  assert.equal(shortlist.shortlistShareUrl([]), 'https://bboy.agency/projects?compare=#project-shortlist')
+  assert.equal(shortlist.shortlistShareUrl({ origin: 'https://evil.test', search: '?email=private@test.com' }), 'https://bboy.agency/projects?compare=#project-shortlist')
 })
 
 test('selected study lookup returns published records in selection order', () => {
@@ -64,7 +64,7 @@ test('comparison document preserves actual project evidence, source caveats, and
     for (const evidence of [study.title, study.role, study.status, study.outcome, ...study.responsibilities, ...study.stack]) {
       assert.ok(document.message.includes(evidence), `Missing ${slug} evidence: ${evidence}`)
     }
-    assert.ok(document.message.includes(`https://portfoliobboy.vercel.app/projects/${slug}`))
+    assert.ok(document.message.includes(`https://bboy.agency/projects/${slug}`))
   }
   assert.match(document.message, /Live on Google Play · Client source code private/)
   assert.match(document.message, /In development · Planned integrations/)
@@ -82,7 +82,7 @@ test('enquiry is an editable discussion draft with complete selected evidence an
     for (const evidence of [study.title, study.role, study.status, study.outcome, ...study.responsibilities, ...study.stack]) {
       assert.ok(enquiry.message.includes(evidence), `Missing ${slug} enquiry evidence: ${evidence}`)
     }
-    assert.ok(enquiry.message.includes(`https://portfoliobboy.vercel.app/projects/${slug}`))
+    assert.ok(enquiry.message.includes(`https://bboy.agency/projects/${slug}`))
   }
   assert.doesNotMatch(enquiry.message, /private@test|<script>|sent successfully/i)
   assert.ok(enquiry.message.length < 4500)
@@ -112,7 +112,7 @@ test('every published case study can be exported without dropping string or arra
     const evidence = [study.title, study.role, study.status, study.outcome, ...responsibilities, ...study.stack]
     for (const result of [shortlist.buildShortlistDocument([study.slug]), shortlist.buildShortlistEnquiry([study.slug])]) {
       for (const value of evidence) assert.ok(result.message.includes(value), `Missing ${study.slug} evidence: ${value}`)
-      assert.ok(result.message.includes(`https://portfoliobboy.vercel.app/projects/${study.slug}`))
+      assert.ok(result.message.includes(`https://bboy.agency/projects/${study.slug}`))
     }
   }
 })

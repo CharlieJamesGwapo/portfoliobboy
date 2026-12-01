@@ -1,7 +1,7 @@
 import { resumeUrl } from '../data/portfolioData.js'
 
 export const roleStatusLabels = Object.freeze({ documented: 'Documented', partial: 'Partly documented', unverified: 'Needs confirmation' })
-const origin = 'https://portfoliobboy.vercel.app'
+const origin = 'https://bboy.agency'
 
 export function buildRecruiterSummary(result) {
   const requirements = result.requirements || []

@@ -17,7 +17,7 @@ test('built project comparison restores public evidence and downloads the select
   const file = await downloaded
   expect(file.suggestedFilename()).toBe('charlie-abejo-project-comparison.txt')
   const content = await readFile(await file.path(), 'utf8')
-  expect(content).toContain('https://portfoliobboy.vercel.app/projects/oneride')
+  expect(content).toContain('https://bboy.agency/projects/oneride')
   expect(content).toContain('In development · Planned integrations')
   expect(content).toContain('Private product module')
   await comparison.getByRole('link', { name: 'Read Zalio CRM case study', exact: true }).click()

@@ -6,7 +6,7 @@ for (const slug of projects) {
   test(`${slug} has accessible media, a live link and responsive case study`, async ({ page, request }) => {
     const response = await request.get(`/projects/${slug}`)
     expect(response.ok()).toBe(true)
-    expect(await response.text()).toContain(`https://portfoliobboy.vercel.app/projects/${slug}`)
+    expect(await response.text()).toContain(`https://bboy.agency/projects/${slug}`)
     await page.goto(`/projects/${slug}`)
     await expect(page.getByRole('article').getByRole('heading', { level: 1 })).toBeVisible()
     const media = page.locator(`img[src="/projects/${slug}/showcase.webp"]`)

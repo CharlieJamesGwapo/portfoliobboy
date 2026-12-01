@@ -1,7 +1,7 @@
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]))
 
 export function formatDocument({ eyebrow, subject, message, disclaimer }) {
-  return `${eyebrow}\n${subject}\n\n${message}\n\nPrepared with Alex · Charlie James Abejo\nhttps://portfoliobboy.vercel.app/\n${disclaimer}\n`
+  return `${eyebrow}\n${subject}\n\n${message}\n\nPrepared with Alex · Charlie James Abejo\nhttps://bboy.agency/\n${disclaimer}\n`
 }
 
 export function buildDocumentPrintHtml(document) {
@@ -20,7 +20,7 @@ export function buildDocumentPrintHtml(document) {
   button:focus-visible { outline: 3px solid #287a60; outline-offset: 3px; }
   pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   @media print { body { padding: 0; max-width: none; font-size: 11pt; } .toolbar { display: none; } }
-  </style></head><body><aside class="toolbar"><button type="button" id="print-document">Print / Save as PDF</button><p>Choose <strong>Save as PDF</strong> in your browser’s print destination. Nothing has been sent. You can close this tab when finished.</p></aside><header><p class="eyebrow">${escapeHtml(document.eyebrow)}</p><h1>${escapeHtml(document.subject)}</h1><p class="byline">Prepared with Alex · Charlie James Abejo</p></header><main><pre>${escapeHtml(document.message)}</pre></main><footer>${escapeHtml(document.disclaimer)}<br>https://portfoliobboy.vercel.app/</footer></body></html>`
+  </style></head><body><aside class="toolbar"><button type="button" id="print-document">Print / Save as PDF</button><p>Choose <strong>Save as PDF</strong> in your browser’s print destination. Nothing has been sent. You can close this tab when finished.</p></aside><header><p class="eyebrow">${escapeHtml(document.eyebrow)}</p><h1>${escapeHtml(document.subject)}</h1><p class="byline">Prepared with Alex · Charlie James Abejo</p></header><main><pre>${escapeHtml(document.message)}</pre></main><footer>${escapeHtml(document.disclaimer)}<br>https://bboy.agency/</footer></body></html>`
 }
 
 export function downloadDocument(document) {

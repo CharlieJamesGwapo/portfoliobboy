@@ -18,7 +18,7 @@ test('static case-study documents provide distinct metadata before JavaScript', 
     expect(response.ok()).toBe(true)
     const html = await response.text()
     expect(html).toMatch(new RegExp(`<title>[^<]*${title.replace('/', '\\/')}`))
-    expect(html).toContain(`href="https://portfoliobboy.vercel.app${path}"`)
+    expect(html).toContain(`href="https://bboy.agency${path}"`)
     expect(html).toContain('src="/theme-init.js"')
   }
 })

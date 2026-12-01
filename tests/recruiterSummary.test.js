@@ -10,13 +10,13 @@ test('recruiter report preserves displayed matches, qualifications and unknown r
   for (const row of result.requirements) {
     assert.ok(document.message.includes(row.requirement))
     assert.ok(document.message.includes(row.text))
-    for (const evidence of row.evidence) assert.ok(document.message.includes(`https://portfoliobboy.vercel.app${evidence.href}`))
+    for (const evidence of row.evidence) assert.ok(document.message.includes(`https://bboy.agency${evidence.href}`))
   }
   assert.match(document.message, /Documented/)
   assert.match(document.message, /Partly documented/)
   assert.match(document.message, /Needs confirmation/)
   assert.match(document.message, /not a hiring verdict/)
-  assert.match(document.message, /https:\/\/portfoliobboy.vercel.app\/charlie-james-abejo-resume.pdf/)
+  assert.match(document.message, /https:\/\/bboy.agency\/charlie-james-abejo-resume.pdf/)
 })
 
 test('truncation and Unicode remain visible and printable content stays harmless', () => {

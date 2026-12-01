@@ -72,7 +72,7 @@ test('storage denial keeps working in memory and clipboard denial reveals a priv
   const comparison = shortlist(page)
   await comparison.getByRole('button', { name: 'Copy comparison link' }).click()
   const url = comparison.getByRole('textbox', { name: 'Comparison link' })
-  await expect(url).toHaveValue('https://portfoliobboy.vercel.app/projects?compare=zalio-crm#project-shortlist')
+  await expect(url).toHaveValue('https://bboy.agency/projects?compare=zalio-crm#project-shortlist')
   await expect(url).toHaveAttribute('readonly', '')
   await expect(comparison).toContainText(/select and copy/i)
   await comparison.getByRole('link', { name: 'Read Zalio CRM case study' }).click()
@@ -92,7 +92,7 @@ test('comparison exposes public evidence and exports readable text and print doc
   const text = await readFile(await download.path(), 'utf8')
   expect(text).toContain('Zalio CRM')
   expect(text).toContain('Private product module')
-  expect(text).toContain('https://portfoliobboy.vercel.app/projects/zalio-crm')
+  expect(text).toContain('https://bboy.agency/projects/zalio-crm')
   const popupEvent = page.waitForEvent('popup')
   await comparison.getByRole('button', { name: 'Save as PDF' }).click()
   const popup = await popupEvent

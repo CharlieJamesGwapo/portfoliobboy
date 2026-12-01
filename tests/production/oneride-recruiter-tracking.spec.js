@@ -73,7 +73,7 @@ test('recruiter downloads, copying and PDF preserve displayed qualifications and
   const download = await downloadEvent
   expect(download.suggestedFilename()).toBe('charlie-abejo-recruiter-summary.txt')
   const text = readFileSync(await download.path(), 'utf8')
-  for (const expected of ['Documented', 'Partly documented', 'Needs confirmation', 'not a hiring verdict', 'https://portfoliobboy.vercel.app/charlie-james-abejo-resume.pdf', '招聘 José <img']) expect(text).toContain(expected)
+  for (const expected of ['Documented', 'Partly documented', 'Needs confirmation', 'not a hiring verdict', 'https://bboy.agency/charlie-james-abejo-resume.pdf', '招聘 José <img']) expect(text).toContain(expected)
   const popupEvent = page.waitForEvent('popup')
   await tools.getByRole('button', { name: 'Save as PDF' }).click()
   const popup = await popupEvent

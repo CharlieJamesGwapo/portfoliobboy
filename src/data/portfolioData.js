@@ -11,7 +11,7 @@ export const profile = {
   phoneHref: 'tel:+639856122843',
   github: 'https://github.com/CharlieJamesGwapo',
   linkedin: 'https://www.linkedin.com/in/charlie-james-abejo-2b625a3a5/',
-  portfolio: 'https://portfoliobboy.vercel.app',
+  portfolio: 'https://bboy.agency',
 }
 
 export const resumeUrl = '/charlie-james-abejo-resume.pdf'

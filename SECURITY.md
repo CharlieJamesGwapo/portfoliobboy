@@ -2,7 +2,9 @@
 
 Report a portfolio vulnerability privately to **capstonee2@gmail.com** or use this repository's private vulnerability reporting when available. Include the affected URL, a description and safe reproduction steps. Do not post credentials, visitor messages or exploitable details in a public issue.
 
-The supported website is https://portfoliobboy.vercel.app and the current `main` branch. Security fixes are released to that branch and deployed through Vercel.
+The primary website is https://bboy.agency and the supported source is the current `main` branch. The existing https://portfoliobboy.vercel.app address remains available during the domain transition. Security fixes are released to that branch and deployed through Vercel.
+
+Hosted contact and analytics requests accept only the exact HTTPS portfolio origins (`bboy.agency`, `www.bboy.agency`, and the existing Vercel hostname), plus exact deployment hosts supplied by Vercel. Lookalike domains, arbitrary subdomains, HTTP origins and hosted loopback requests remain rejected.
 
 ## Maintainer checks
 

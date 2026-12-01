@@ -1,7 +1,7 @@
 import { featuredProjects, profile } from './portfolioData.js'
 import { blogPosts } from './blogPosts.js'
 
-export const siteOrigin = 'https://portfoliobboy.vercel.app'
+export const siteOrigin = 'https://bboy.agency'
 export const caseStudySlug = projectId => ({ 'one-ride-balingasag': 'oneride', 'bboy-assistant': 'bboy' }[projectId] || projectId)
 const caseEntries = featuredProjects.map(project => ({
   pathname: `/projects/${caseStudySlug(project.id)}`,

@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url'
 
-const DEFAULT_ORIGIN = 'https://portfoliobboy.vercel.app'
+const DEFAULT_ORIGIN = 'https://bboy.agency'
 
 // Read-only checks only: no POSTs, provider calls, mail or analytics events.
 export async function auditSiteSecurity(origin = DEFAULT_ORIGIN, fetcher = fetch) {

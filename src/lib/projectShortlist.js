@@ -3,7 +3,7 @@ import { normalizeShortlist } from './projectShortlistSelection.js'
 
 export { MAX_SHORTLIST, shortlistProjectTitles, normalizeShortlist, toggleShortlist, readSharedShortlist, shortlistShareUrl } from './projectShortlistSelection.js'
 const studyBySlug = new Map(caseStudies.map(study => [study.slug, study]))
-const origin = 'https://portfoliobboy.vercel.app'
+const origin = 'https://bboy.agency'
 const toList = value => Array.isArray(value) ? value : value ? [value] : []
 
 export function getShortlistStudies(slugs) {

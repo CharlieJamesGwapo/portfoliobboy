@@ -4,7 +4,7 @@ const CACHE_HEADERS = ['Cache-Control', 'CDN-Cache-Control', 'Vercel-CDN-Cache-C
 const PUBLIC_CACHE = 'public, max-age=0, s-maxage=3600, stale-while-revalidate=3600'
 
 function requestedYear(req, currentYear) {
-  const url = new URL(req.url || '/api/github-activity', 'https://portfoliobboy.vercel.app')
+  const url = new URL(req.url || '/api/github-activity', 'https://bboy.agency')
   const params = url.searchParams
   if ([...params.keys()].some(key => key !== 'year') || params.getAll('year').length > 1) throw new Error('Invalid query')
   let value = params.get('year')
