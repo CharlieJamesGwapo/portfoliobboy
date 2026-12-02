@@ -20,6 +20,8 @@ test('new systems can be filtered and inspected while the existing portfolio rem
     await expect(page.locator(`#${id}`)).toHaveCount(1)
   }
   const projectCards = page.locator('#projects .project-discovery-card')
+  await expect(projectCards).toHaveCount(6)
+  await page.getByRole('button', { name: 'Show all 18 case studies', exact: true }).click()
   await expect(projectCards).toHaveCount(18)
   const autoFlow = projectCards.filter({ has: page.getByRole('heading', { name: 'AutoFlow AI Pro', exact: true }) })
   await expect(autoFlow.getByRole('link', { name: 'Read the AutoFlow AI Pro case study' })).toHaveAttribute('href', '/projects/autoflow-ai-pro')

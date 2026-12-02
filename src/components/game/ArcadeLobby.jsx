@@ -135,9 +135,9 @@ export default function ArcadeLobby({ onClose }) {
     const previousOverflow = document.body.style.overflow
     document.body.classList.add('game-open')
     document.body.style.overflow = 'hidden'
-    const timer = window.setTimeout(() => exitRef.current?.focus(), 80)
+    // Focus on mount; a delayed entry timer can steal focus from a nested dialog.
+    exitRef.current?.focus()
     return () => {
-      window.clearTimeout(timer)
       document.body.classList.remove('game-open')
       document.body.style.overflow = previousOverflow
     }

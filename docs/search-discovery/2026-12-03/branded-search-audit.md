@@ -42,3 +42,11 @@ Next content work should improve documented engineering evidence and consistent 
 - [Google redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
 - [Vercel redirects](https://vercel.com/docs/routing/redirects)
 - [IndexNow protocol](https://www.indexnow.org/documentation)
+
+## Observed search-engine submission results
+
+Google HTML-file ownership verification succeeded in the existing owner's account. The sitemap status is **Success**, with **51 discovered pages** and zero discovered videos. Both the homepage and /charlie-james-abejo indexing requests were accepted into Google's priority crawl queue. At inspection time the homepage was **Discovered - currently not indexed** and the new profile was **URL is unknown to Google**. These are point-in-time inspection results, not a promise of later indexing or position. Search performance reports are processing.
+
+The opt-in IndexNow call submitted the same 51 canonical routes and returned HTTP202. This acknowledges receipt; verification or processing can still be pending. It does not establish indexing. The GitHub website field now points to https://bboy.agency; profile name, biography and social-account entries were left intact. The existing GitHub CLI lacked profile-write scope, so the website field was saved through the signed-in browser without expanding credential permissions.
+
+A live browser check exposed an early-scroll Suspense hydration race on the walkthrough. A nonurgent scroll update and native disabled controls until their handlers mount address the race. A delayed-dependency regression check covers it. Project narratives, source screenshots and historical capture assets remain unchanged.

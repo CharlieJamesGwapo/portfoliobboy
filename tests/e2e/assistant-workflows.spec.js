@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/analytics', route => route.fulfill({ status: 204 }))
+  await page.route('**/api/contact', () => { throw new Error('Draft review must never submit a real enquiry') })
+})
+
 async function openAlex(page, path = '/projects') {
   await page.goto(path)
   await page.getByRole('button', { name: 'Open Alex, AI Portfolio Assistant' }).click()
@@ -43,8 +48,12 @@ test('recruiter comparison accepts pasted lines and keeps uncertainty visible', 
 })
 
 test('a reviewed and edited brief reaches contact from a nested route without sending', async ({ page }) => {
-  const posts = []
-  page.on('request', request => { if (request.method() === 'POST') posts.push(request.url()) })
+  const posts = [], analytics = []
+  page.on('request', request => {
+    if (request.method() !== 'POST') return
+    if (new URL(request.url()).pathname === '/api/analytics') analytics.push(request.postDataJSON())
+    else posts.push(request.url())
+  })
   const panel = await openAlex(page, '/projects/zalio-crm')
   await panel.getByRole('button', { name: 'Prepare a brief', exact: true }).click()
   for (const answer of ['CRM for our clinic', 'Three receptionists', 'Appointment reminders and a shared inbox', 'Budget to discuss; September target']) {
@@ -62,6 +71,7 @@ test('a reviewed and edited brief reaches contact from a nested route without se
   await expect(page.locator('#contact-message')).toHaveValue(edited)
   await expect(page.locator('#contact-message')).toBeFocused()
   expect(posts).toEqual([])
+  expect(JSON.stringify(analytics)).not.toMatch(/CRM for our clinic|Three receptionists|Appointment reminders|September target|migration plan/i)
 })
 
 test('switching modes preserves a pasted draft and the panel fits a small phone', async ({ page }) => {

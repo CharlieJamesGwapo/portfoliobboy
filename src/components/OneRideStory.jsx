@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import './oneride-story.css'
 import { useImageFailureRecovery } from '../lib/useImageFailureRecovery.js'
 
 export default function OneRideStory({ story }) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => { setReady(true) }, [])
   const [selected, setSelected] = useState(0)
   const [failed, setFailed] = useState([])
   const step = story.walkthrough[selected]
@@ -32,8 +34,8 @@ export default function OneRideStory({ story }) {
         <p className="case-study-section-index">Customer & rider workflows</p>
         <h2 id="oneride-walkthrough-title">From booking to rider operations.</h2>
         <p>Eight official Google Play screenshots show the published customer and rider experiences. Choose a screen to inspect the workflow.</p>
-        <div className="oneride-step-list" role="group" aria-label="Biyaheng Bali walkthrough screens">
-          {story.walkthrough.map((item, index) => <button key={item.id} id={`biyaheng-step-${item.id}`} type="button" aria-controls="biyaheng-screen-panel" onKeyDown={event => onScreenKeyDown(event, index)} aria-pressed={index === selected} onClick={() => setSelected(index)}>
+        <div className="oneride-step-list" role="group" aria-label="Biyaheng Bali walkthrough screens" aria-busy={!ready}>
+          {story.walkthrough.map((item, index) => <button key={item.id} id={`biyaheng-step-${item.id}`} type="button" disabled={!ready} aria-controls="biyaheng-screen-panel" onKeyDown={event => onScreenKeyDown(event, index)} aria-pressed={index === selected} onClick={() => setSelected(index)}>
             <span>0{index + 1}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span>
           </button>)}
         </div>

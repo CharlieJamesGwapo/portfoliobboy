@@ -24,6 +24,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 720 
 }
 
 test('arcade leaderboard contains keyboard focus and restores its opener', async ({ page }) => {
+  // Keep entry focus pending until the nested dialog opens to make the race deterministic.
+  const start = new Date('2026-12-03T00:00:00Z')
+  await page.clock.install({ time: start })
+  await page.clock.pauseAt(start)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/lab')
   await page.getByRole('button', { name: 'Enter interactive lab', exact: true }).click()
@@ -32,6 +37,8 @@ test('arcade leaderboard contains keyboard focus and restores its opener', async
   const opener = arcade.getByRole('button', { name: /Leaderboard/ })
   await opener.click()
   const board = page.getByRole('dialog', { name: 'Arcade leaderboards' })
+  await expect(board.getByRole('button', { name: 'Close', exact: true })).toBeFocused()
+  await page.clock.runFor(100)
   await expect(board.getByRole('button', { name: 'Close', exact: true })).toBeFocused()
   for (let index = 0; index < 12; index++) {
     await page.keyboard.press('Tab')

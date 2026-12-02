@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test'
+import { mockContactBotChallenge } from '../helpers/contactBotClientFixture.js'
+
+test.use({ serviceWorkers: 'block' })
+test.beforeEach(async ({ page }) => { await mockContactBotChallenge(page) })
 
 for (const succeeds of [true, false]) {
   test(`an old ${succeeds ? 'successful' : 'failed'} send cannot erase a newer draft after navigation`, async ({ page }) => {

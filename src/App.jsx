@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUp, Loader2, Music2 } from 'lucide-react'
 import { prefetchProps } from './lib/prefetch'
 import { revealSection } from './lib/sectionNavigation'
@@ -101,7 +101,9 @@ function App({ initialRoute } = {}) {
       const nextShowTop = y > 640
       if (nextShowTop !== showTopRef.current) {
         showTopRef.current = nextShowTop
-        setShowTop(nextShowTop)
+        // Scrolling can precede a lazy route finishing hydration. Keep this
+        // decorative update non-urgent so it cannot interrupt route hydration.
+        startTransition(() => setShowTop(nextShowTop))
       }
 
       // Write the transform straight onto the progress bar. Setting a custom
