@@ -26,12 +26,16 @@
   color: var(--theme-text, var(--ink));
 }
 
-.services-head > p {
+.services-head > p,
+.services-intro {
   max-width: 420px;
   color: var(--theme-muted, var(--slate));
   font-size: var(--text-base);
   line-height: 1.7;
 }
+
+.services-intro p + p { margin-top: var(--space-3); }
+.services-intro a { color: var(--theme-accent, var(--mint-deep)); text-decoration: underline; text-underline-offset: .2em; }
 
 .services-grid {
   display: grid;

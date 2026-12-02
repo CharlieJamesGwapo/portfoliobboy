@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react'
-import { profile, resumeUrl } from '../data/portfolioData'
+import { resumeUrl } from '../data/portfolioData'
+import { searchIdentity } from '../data/searchIdentity.js'
 import ThemeToggle from './ThemeToggle'
 import './navbar-preview.css'
 import './theme.css'
@@ -268,10 +269,10 @@ const Navbar = ({ pathname = normalizedPathname() }) => {
           href={isHome ? '#home' : '/'}
           className="wordmark"
           onClick={() => { setActive('home'); closeMenu(); closeMore() }}
-          aria-label={`${profile.shortName}, home`}
+          aria-label={`${searchIdentity.brand}, home`}
         >
           <span className="wordmark-mark" aria-hidden="true">CA</span>
-          <span>{profile.shortName}</span>
+          <span>{searchIdentity.brand}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">

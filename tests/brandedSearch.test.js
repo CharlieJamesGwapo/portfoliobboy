@@ -7,6 +7,18 @@ import { getRouteMetadata, routeStructuredData, routeMetadata } from '../src/dat
 import { readFile } from 'node:fs/promises'
 const origin='https://bboy.agency'
 
+test('the homepage identifies the software brand while the profile identifies its developer',()=>{
+ const meta=getRouteMetadata('/')
+ assert.match(meta.title,/^BBOY Agency.*Software Development.*AI Automation/)
+ const nodes=routeStructuredData(meta)['@graph']
+ const page=nodes.find(n=>n['@id']===origin+'/#webpage')
+ assert.deepEqual(page.mainEntity,{'@id':origin+'/#bboy-agency'})
+ assert.deepEqual(page.about,[{'@id':origin+'/#bboy-agency'},{'@id':origin+'/#charlie'}])
+ assert.match(nodes.find(n=>n['@type']==='Brand').description,/software development and AI automation brand of Charlie James Abejo/)
+ assert.deepEqual(nodes.find(n=>n['@type']==='WebSite').about,{'@id':origin+'/#bboy-agency'})
+ assert.equal(nodes.filter(n=>n['@type']==='Organization'||n['@type']==='LocalBusiness').length,0)
+})
+
 test('a substantive canonical personal profile resolves the shared public-name identity',()=>{
  const meta=getRouteMetadata('/charlie-james-abejo')
  assert.equal(meta.noindex,undefined)

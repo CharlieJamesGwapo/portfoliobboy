@@ -35,7 +35,7 @@ const Hero = () => (
           <div className="hero-profile-copy">
             <div className="hero-profile-details">
               <p className="hero-kicker"><a href={searchIdentity.profilePath}>{searchIdentity.name}</a></p>
-              <span>BBOY Agency · Cebu City, Philippines</span>
+              <span>BBOY Agency · Software development<br />Cebu City, Philippines</span>
             </div>
           </div>
         </div>
@@ -48,7 +48,7 @@ const Hero = () => (
         </h1>
 
         <p className="hero-intro hero-enter hero-enter-5">
-          I build AI systems, CRM workflows, mobile apps, and APIs that move products from idea to reliable operation.
+          I’m Charlie James Abejo, the developer behind BBOY Agency. I build AI systems, CRM workflows, mobile apps, and APIs that move products from idea to reliable operation.
         </p>
 
         <div className="hero-actions hero-enter hero-enter-6">

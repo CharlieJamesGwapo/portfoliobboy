@@ -52,12 +52,13 @@ export default function Services() {
       <div className="page-container">
         <div className="services-head">
           <div>
-            <p className="eyebrow">Services</p>
+            <p className="eyebrow">BBOY Agency · Software &amp; automation</p>
             <h2 id="services-title">What can I build for you?</h2>
           </div>
-          <p>
-            Four kinds of work I take on, each backed by something you can open, play, or read on this site.
-          </p>
+          <div className="services-intro">
+            <p>BBOY Agency is the software development and AI automation brand of <a href="/charlie-james-abejo">Charlie James Abejo</a>, based in Cebu City, Philippines. Work directly with me on AI agents, custom business applications and the integrations behind them.</p>
+            <p>Start with a workflow or product idea. We define the users, data, integrations and delivery scope before building. Explore <a href="/services">service details</a> and <a href="/projects">documented project work</a> to see the architecture, interfaces and implementation evidence.</p>
+          </div>
         </div>
 
         <ul className="services-grid">

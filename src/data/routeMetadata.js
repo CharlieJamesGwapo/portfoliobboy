@@ -17,7 +17,7 @@ const caseEntries = featuredProjects.map(project => ({
   projectTitle: project.title,
 }))
 export const routeMetadata = [
-  { pathname: '/', title: 'Charlie James Abejo | BBOY Agency — AI & Full-Stack Developer', description: 'Charlie James Abejo is the developer behind BBOY Agency in Cebu City, Philippines. Explore documented AI, automation, CRM, web and mobile development work.' },
+  { pathname: '/', title: 'BBOY Agency — Software Development & AI Automation', description: 'Software development and AI automation by Charlie James Abejo in Cebu, Philippines. Explore documented CRM, voice-agent, web and mobile application projects.' },
   { pathname: searchIdentity.profilePath, title: 'Charlie James Abejo — Developer & BBOY Agency', description: 'Meet Charlie James Abejo, the full-stack developer behind BBOY Agency in Cebu City, Philippines. Review his work, official profiles and development services.', personalProfile: true, visibleBreadcrumbs: [{ name: 'Home', pathname: '/' }, { name: searchIdentity.name, pathname: searchIdentity.profilePath }] },
   { pathname: '/services', title: 'Services | BBOY Agency', description: 'Explore nine software development services across AI, automation, voice agents, full-stack, web, mobile, SaaS MVPs and CRM workflows, with documented project evidence.', serviceCollection: true, visibleBreadcrumbs: [{ name: 'Home', pathname: '/' }, { name: 'Services', pathname: '/services' }] },
   ...services.map(service => ({
@@ -63,11 +63,11 @@ export function routeStructuredData(metadata) {
     },
     {
       '@type': 'Brand', '@id': entityIds.brand, name: 'BBOY Agency', url: `${siteOrigin}/`,
-      description: 'The software development brand of Charlie James Abejo.',
+      description: searchIdentity.brandDescription,
     },
     {
       '@type': 'WebSite', '@id': entityIds.website, name: searchIdentity.brand, alternateName: searchIdentity.siteAlternatives,
-      url: `${siteOrigin}/`, publisher: personRef, inLanguage: 'en',
+      url: `${siteOrigin}/`, publisher: personRef, about: { '@id': entityIds.brand }, inLanguage: 'en',
     },
   ]
   const page = {
@@ -75,7 +75,11 @@ export function routeStructuredData(metadata) {
     description: metadata.description, isPartOf: { '@id': entityIds.website }, inLanguage: 'en',
   }
   nodes.push(page)
-  if (metadata.pathname === '/' || metadata.personalProfile) page.mainEntity = personRef
+  if (metadata.pathname === '/') {
+    page.mainEntity = { '@id': entityIds.brand }
+    page.about = [{ '@id': entityIds.brand }, personRef]
+  }
+  if (metadata.personalProfile) page.mainEntity = personRef
   if (metadata.personalProfile) page.dateCreated = searchIdentity.profileCreated
   if (metadata.serviceCollection) {
     const listId = `${url}#services`

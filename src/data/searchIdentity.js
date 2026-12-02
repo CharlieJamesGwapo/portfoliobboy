@@ -3,6 +3,7 @@ export const searchIdentity = {
   name: 'Charlie James Abejo',
   alternateNames: ['Charlie James Z. Abejo', 'Charlie James Zapico Abejo', 'Charlie Abejo', 'CharlieJamesGwapo'],
   brand: 'BBOY Agency',
+  brandDescription: 'The software development and AI automation brand of Charlie James Abejo, a full-stack developer based in Cebu City, Philippines.',
   siteAlternatives: ['bboy.agency', 'BBOY'],
   profilePath: '/charlie-james-abejo',
   profileCreated: '2026-12-03',
