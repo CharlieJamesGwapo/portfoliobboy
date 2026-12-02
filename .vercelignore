@@ -12,6 +12,8 @@ INSTALL_INSTRUCTIONS.txt
 # pre-optimised WebP from public/certificates/, so they never need uploading.
 *.jpg
 !public/social-preview.jpg
+# Required immutable OneRide graph input; retain exact original JPEG bytes.
+!preserved/oneride/files/social-preview.jpg
 image.png
 artifacts
 tests
@@ -24,3 +26,9 @@ playwright.production.config.js
 
 # Local generated verification captures
 output
+
+# Build outputs are regenerated in the cloud, never uploaded as source.
+dist
+dist-ssr
+dist-search
+dist-ssr-search
