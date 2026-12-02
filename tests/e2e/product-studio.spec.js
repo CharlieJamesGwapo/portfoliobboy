@@ -44,25 +44,25 @@ test('selects official Biyaheng Bali screenshots and exposes a recoverable image
   await expect(selectors.nth(2)).toHaveAttribute('aria-pressed', 'true')
   await expect(image).not.toHaveAttribute('src', firstSrc)
   await expect(image).toHaveAttribute('alt', /Biyaheng Bali official Google Play screenshot 5/i)
-  await expect(image).toHaveAttribute('width', '1080')
-  await expect(image).toHaveAttribute('height', '1920')
-  await expect.poll(() => image.evaluate(node => [node.naturalWidth, node.naturalHeight])).toEqual([1080, 1920])
+  await expect(image).toHaveAttribute('width', '540')
+  await expect(image).toHaveAttribute('height', '960')
+  await expect.poll(() => image.evaluate(node => [node.naturalWidth, node.naturalHeight])).toEqual([540, 960])
 })
 
 test('falls back to another official Biyaheng Bali screenshot when a selected image fails', async ({ page }) => {
-  await page.route('**/projects/biyaheng-bali/google-play-05.webp', (route) => route.abort())
+  await page.route('**/projects/biyaheng-bali/google-play-05-preview.webp', (route) => route.abort())
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
   const image = preview.locator('img[data-testid="oneride-screen"]')
   await preview.getByRole('button', { name: /Show Biyaheng Bali screenshot/i }).nth(2).click()
   await expect(preview.getByRole('status')).toContainText(/another verified official screenshot/i)
-  await expect(image).toHaveAttribute('src', /google-play-01\.webp/)
+  await expect(image).toHaveAttribute('src', /google-play-01-preview\.webp/)
   await expect(preview.getByRole('button', { name: /Show Biyaheng Bali screenshot 1: Home/i })).toHaveAttribute('aria-pressed', 'true')
   await expect(preview.getByRole('button', { name: /Show Biyaheng Bali screenshot 3: Tracking/i })).toHaveAttribute('aria-pressed', 'false')
 })
 
 test('shows an honest official-listing state when every Biyaheng Bali screenshot fails', async ({ page }) => {
-  await page.route('**/projects/biyaheng-bali/google-play-*.webp', (route) => route.abort())
+  await page.route('**/projects/biyaheng-bali/google-play-*-preview.webp', (route) => route.abort())
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
   await expect(preview.getByRole('status')).toContainText(/Official preview unavailable/i)
@@ -75,7 +75,7 @@ test('retries a failed Biyaheng Bali screenshot after a deliberate selection', a
   let imageAvailable = false
   // The same image also appears in the case-study gallery. Keep it unavailable
   // until the preview has exercised its fallback, regardless of request order.
-  await page.route('**/projects/biyaheng-bali/google-play-05.webp', (route) => (
+  await page.route('**/projects/biyaheng-bali/google-play-05-preview.webp', (route) => (
     imageAvailable ? route.continue() : route.abort()
   ))
   await page.goto('/#home')
@@ -90,11 +90,11 @@ test('retries a failed Biyaheng Bali screenshot after a deliberate selection', a
 })
 
 test('recovers the compact Biyaheng Bali screenshot card without inventing fallback imagery', async ({ page }) => {
-  await page.route('**/projects/biyaheng-bali/google-play-02.webp', (route) => route.abort())
+  await page.route('**/projects/biyaheng-bali/google-play-02-preview.webp', (route) => route.abort())
   await page.goto('/#product-studio-preview')
   const card = page.locator('#case-oneride .case-study-image')
   await card.scrollIntoViewIfNeeded()
-  await expect(card.locator('img')).toHaveAttribute('src', /google-play-01\.webp/)
+  await expect(card.locator('img')).toHaveAttribute('src', /google-play-01-preview\.webp/)
   await expect(card.locator('img')).not.toHaveAttribute('src', /zalio|gymfactories|hasti/i)
 })
 

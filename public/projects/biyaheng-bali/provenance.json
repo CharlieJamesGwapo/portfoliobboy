@@ -95,5 +95,80 @@
     "bytes": 274312,
     "width": 480,
     "height": 480
-  }
+  },
+  "previewMethod": "Display copies downsampled to 540x960 with cwebp quality80; no content changes. Original exported files retained byte-for-byte and linked for full-size viewing.",
+  "previews": [
+    {
+      "file": "google-play-01-preview.webp",
+      "originalFile": "google-play-01.webp",
+      "originalSha256": "1371df84a2c0eca357eec68652c7b6c8d00ffb3ffe98ae075fdca67f73e33d3b",
+      "sha256": "6eefde94f9d3a6015ddfd07205ceb51153d91441e23ebc068cc72089fc087d81",
+      "bytes": 28496,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-02-preview.webp",
+      "originalFile": "google-play-02.webp",
+      "originalSha256": "f95aca59755d6292139043462857bbf415895438497fc7338bc60255df89641c",
+      "sha256": "d785115c29fc876e47a90f00cbc0f271c81c08ff07580a594ba03bf7699c548a",
+      "bytes": 37460,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-03-preview.webp",
+      "originalFile": "google-play-03.webp",
+      "originalSha256": "2e4792d20cf32e64a6c762607a101f989d39e51a309f31d5628b4bc5e7129770",
+      "sha256": "c1850b6fee2aecdf94eedf37b4188ba1d819b257d964f66b0ce1b2df84f195a6",
+      "bytes": 20774,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-04-preview.webp",
+      "originalFile": "google-play-04.webp",
+      "originalSha256": "de7739258179fe23adb984c29565bee81be628795820ae91bbb44ac692467e35",
+      "sha256": "a326065cf42d4e4276ec41abc1bcdae6aeb062d8b975e9855180417a78618757",
+      "bytes": 35482,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-05-preview.webp",
+      "originalFile": "google-play-05.webp",
+      "originalSha256": "ff21afa0aa74a51228bb4a83f910cd80574d3847a3d11416b847990042559e28",
+      "sha256": "dfa9765a2f9af4164d24579028a67780e6dd9335fb14a4362bc2d9e7562ea70a",
+      "bytes": 36290,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-06-preview.webp",
+      "originalFile": "google-play-06.webp",
+      "originalSha256": "0d8cdd15b4c61a893f6389cc41c452fa53e0703ece5f017537beb3e84a60a2a2",
+      "sha256": "f836bc3fe1da293f14c913dd4e82ea51b4a40dd30cb839619a14979f22c1f50a",
+      "bytes": 25000,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-07-preview.webp",
+      "originalFile": "google-play-07.webp",
+      "originalSha256": "d4a2c1b9800222c3503dbc4203a169a4df5be9bdf576be818ebc57e6462bb430",
+      "sha256": "416e71e7eb350501bce46937048a5d96d186594a73364a7af903031b996af28d",
+      "bytes": 27004,
+      "width": 540,
+      "height": 960
+    },
+    {
+      "file": "google-play-08-preview.webp",
+      "originalFile": "google-play-08.webp",
+      "originalSha256": "afcb34c73d655552afcaee8c5ebd9bd259edb0a80065a81af89a2d6ecbc1b585",
+      "sha256": "04da817494fa16e4a90e52917fbb97afeb1fe45595f6babb3b3df70ec77b59ae",
+      "bytes": 28780,
+      "width": 540,
+      "height": 960
+    }
+  ]
 }

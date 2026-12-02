@@ -8,7 +8,7 @@
 **Spec:** docs/superpowers/specs/2026-12-03-portfolio-proof-and-discovery.md.
 
 ## Global Constraints
-No app/repository/deployment changes outside this portfolio. No DNS or unrelated infrastructure changes. No personal/source/media/archive deletion. Never generate/edit screenshots as evidence. No invented features, numbers, outcomes or clients. Keep private drafts off URLs and analytics. Existing production authorization persists after successful checks.
+No app/repository/deployment changes outside this portfolio. No DNS or unrelated infrastructure changes. No personal/source/media/archive deletion. Never generate or alter screenshot content as evidence. Preserve original exported bytes; smaller display copies may be downsampled with recorded provenance and full-size links. No invented features, numbers, outcomes or clients. Keep private drafts off URLs and analytics. Existing production authorization persists after successful checks.
 
 ## Review Focus
 Current user authorization supersedes obsolete OneRide portfolio freeze; retain historical evidence rather than hiding it. Preserve old links/shortlist keys and current provider protections. Check SSR/hydration and eager bundle size, all9existing service facts, native keyboard navigation, mobile/readable themes and manual enquiry review.
@@ -20,3 +20,5 @@ Current user authorization supersedes obsolete OneRide portfolio freeze; retain 
 4. Service implementer: lightweight /services hub with grouped9routes, evidence-first cards and existing hiring/enquiry paths; tests before UI. Root integrates navigation/routes and long-page section links plus safe memory-only service enquiry.
 5. Root: update visible component labels/gallery semantics and dimensions; preserve graceful failures and accessibility. Test actual interactions, deep links, drafts and no-JS behavior.
 6. Independent review, full unit/browser/build/security/proof tests; cloud upload dry-run; stage READY, push/promote existing project, verify live branding/assets/SEO/redirects/performance and produce clear release report.
+
+Measured release follow-up: serve540×960 display copies (cwebp quality80) and retain all1080×1920 originals and hashes. Total preview payload239286bytes versus744026originalbytes. Eagerly load the three above-fold case-study previews; keep the guided walkthrough and blog images lazy.

@@ -66,7 +66,7 @@ test('recordings stay on demand and still support seeking before playback', asyn
   await player.getByRole('button', { name: /^Pause/ }).click()
 })
 
-test('official phone screenshots render original WebP evidence within a bounded payload', async ({ page }) => {
+test('official phone screenshots render small WebP previews linked to original evidence', async ({ page }) => {
   await page.goto('/')
   const preview = page.getByRole('region', { name: 'Featured projects' })
   const image = preview.getByTestId('oneride-screen')
@@ -76,7 +76,7 @@ test('official phone screenshots render original WebP evidence within a bounded 
   const response = await page.request.get(source)
   expect(response.ok()).toBe(true)
   expect(response.headers()['content-type']).toMatch(/image\/webp/)
-  expect((await response.body()).byteLength).toBeLessThan(130_000)
+  expect((await response.body()).byteLength).toBeLessThan(50_000)
   await expect(preview.getByRole('heading', { name: 'Biyaheng Bali' })).toBeVisible()
 })
 

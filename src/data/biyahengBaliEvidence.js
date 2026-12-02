@@ -2,9 +2,10 @@
 // Original exported WebP bytes and source hashes: public/projects/biyaheng-bali/provenance.json.
 const screen = (number, id, label, title, detail, observation, audience = 'customer') => ({
   id, label, title, detail, observation, audience,
-  src: `/projects/biyaheng-bali/google-play-${String(number).padStart(2, '0')}.webp`,
+  src: `/projects/biyaheng-bali/google-play-${String(number).padStart(2, '0')}-preview.webp`,
+  originalSrc: `/projects/biyaheng-bali/google-play-${String(number).padStart(2, '0')}.webp`,
   alt: `Biyaheng Bali official Google Play screenshot ${number}: ${title}`,
-  width: 1080, height: 1920,
+  width: 540, height: 960,
 })
 export const biyahengBaliEvidence = {
   name: 'Biyaheng Bali', previousName: 'OneRide', publisher: 'OMJI',

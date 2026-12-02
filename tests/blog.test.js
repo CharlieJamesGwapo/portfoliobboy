@@ -45,7 +45,7 @@ test('blog pages render the post list, the article and the real call timeline', 
     assert.match(article, /href="\/projects\/alex-hasti"/)
     const oneride = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-oneride-balingasag' }))
     assert.match(oneride, /<h1>Building Biyaheng Bali/)
-    assert.equal((oneride.match(/src="\/projects\/biyaheng-bali\/google-play-0\d\.webp"/g) || []).length, 8)
+    assert.equal((oneride.match(/src="\/projects\/biyaheng-bali\/google-play-0\d-preview\.webp"/g) || []).length, 8)
     assert.match(oneride, /href="\/projects\/oneride"/)
     const zalio = renderToStaticMarkup(createElement(BlogPostPage, { slug: 'building-zalio-crm' }))
     assert.match(zalio, /<h1>Building the Zalio CRM/)

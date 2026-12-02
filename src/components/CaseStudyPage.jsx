@@ -22,11 +22,10 @@ function ScreenshotGallery({ study }) {
             <a
               key={screen.id}
               className={`case-study-gallery-item${failed ? ' is-unavailable' : ''}`}
-              href={failed ? undefined : screen.src}
-              target={failed ? undefined : '_blank'}
-              rel={failed ? undefined : 'noreferrer noopener'}
-              aria-label={failed ? undefined : `View full Biyaheng Bali ${screen.label} screenshot`}
-              onClick={failed ? (event) => event.preventDefault() : undefined}
+              href={screen.originalSrc || screen.src}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`View full Biyaheng Bali ${screen.label} screenshot`}
             >
               {failed ? (
                 <span className="case-study-media-failure" role="status">Screenshot preview unavailable</span>
@@ -36,7 +35,7 @@ function ScreenshotGallery({ study }) {
                   alt={screen.alt}
                   width={screen.width}
                   height={screen.height}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   onError={() => setFailedIds((ids) => (ids.includes(screen.id) ? ids : [...ids, screen.id]))}
                 />

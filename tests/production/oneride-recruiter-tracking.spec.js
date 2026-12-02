@@ -49,7 +49,7 @@ for (const width of [320, 1440]) {
 }
 
 test('failed Biyaheng Bali screenshots leave the narrative and public evidence available', async ({ page }) => {
-  await page.route('**/projects/biyaheng-bali/google-play-07.webp', route => route.abort())
+  await page.route('**/projects/biyaheng-bali/google-play-07-preview.webp', route => route.abort())
   await page.goto('/projects/oneride#oneride-walkthrough')
   const story = page.locator('.oneride-story')
   await story.getByRole('button', { name: /Stores/ }).click()

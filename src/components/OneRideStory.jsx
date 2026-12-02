@@ -42,7 +42,7 @@ export default function OneRideStory({ story }) {
         </div>
       </div>
       <figure id="biyaheng-screen-panel" className="oneride-screen">
-        {failed.includes(step.id) ? <div className="oneride-screen-failure" role="status">Screenshot preview unavailable. The walkthrough notes and official source remain available.</div> : <a href={step.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${step.label} screenshot`}>
+        {failed.includes(step.id) ? <div className="oneride-screen-failure" role="status">Screenshot preview unavailable. <a href={step.originalSrc || step.src} target="_blank" rel="noopener noreferrer">Open the original screenshot</a> or use the walkthrough notes and official source below.</div> : <a href={step.originalSrc || step.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${step.label} screenshot`}>
           <img ref={previewImageRef} src={step.src} alt={step.alt} width={step.width} height={step.height} loading="lazy" decoding="async" onError={markImageFailed} />
         </a>}
         <figcaption>{step.label} · Official Google Play screenshot</figcaption>

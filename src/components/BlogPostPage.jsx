@@ -34,7 +34,7 @@ function Screens() {
       <div>
         {oneRideStory.walkthrough.map((screen) => (
           <div key={screen.id} className="blog-screen">
-            <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
+            <a href={screen.originalSrc || screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${screen.label} screenshot`}><img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" decoding="async" /></a>
             <strong>{screen.title}</strong>
             <span>{screen.detail}</span>
           </div>

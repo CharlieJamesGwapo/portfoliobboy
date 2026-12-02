@@ -17,3 +17,5 @@ Use the existing React/Vite implementation and editorial dark/mint design. Prior
 
 ## Verification and release
 Meaningful failing tests before fixes; unit/security checks, isolated build with archive integrity, all routes/head/robots/sitemap/real404, browser/mobile/keyboard/reduced-motion, enquiry retention and current Biyaheng evidence. Verify cloud upload inputs and stage production before promotion. Prior production authorization and requested continuation remain valid; stop if critical checks cannot be resolved. Record exact commit/READY alias and live performance. External search-account and profile publication gates remain unchanged.
+
+Measured release follow-up: serve540×960 display copies (cwebp quality80) and retain all1080×1920 originals and hashes. Total preview payload239286bytes versus744026originalbytes. Eagerly load the three above-fold case-study previews; keep the guided walkthrough and blog images lazy.

@@ -6,7 +6,7 @@ The owner's current request renames the former OneRide portfolio presentation to
 
 ## Evidence and continuity
 
-Eight original 1080×1920 WebP screenshots and the official icon were exported from the current Google Play page using Chrome computer use. Source URLs, collection date, bytes and SHA256 values are recorded in `public/projects/biyaheng-bali/provenance.json`. Images show published demo workflows and example values; they do not establish a completed trip, sale or customer outcome. No image is generated or altered.
+Eight original 1080×1920 WebP screenshots and the official icon were exported from the current Google Play page using Chrome computer use. Source URLs, collection date, bytes and SHA256 values are recorded in `public/projects/biyaheng-bali/provenance.json`. Images show published demo workflows and example values; they do not establish a completed trip, sale or customer outcome. Original source images are unchanged. Smaller 540×960 WebP display copies have separate hashes and reference their original hashes in provenance; full-size originals remain linked. Display copies total 239286 bytes versus 744026 bytes for the originals (68% less).
 
 Visible branding is Biyaheng Bali across the hero, project archive, case study, blog, skills evidence, recruiter metadata and Alex answers. `/projects/oneride`, `/blog/building-oneride-balingasag`, internal IDs and saved shortlist keys remain stable. Previous-name aliases still resolve in Alex.
 
@@ -23,7 +23,7 @@ All original files under `preserved/oneride` and old media remain untouched. Cur
 
 ## Verification
 
-Local final build: 50 current prerendered routes and 145 retained archival static assets. Original capture verification also checks all 147 source files, including historical HTML. Node tests: 300 passed. Python tests: 2 passed. Dependency audit: zero vulnerabilities. Independent code/provenance/archive review found no remaining actionable issue.
+Local final build: 50 current prerendered routes and 145 retained archival static assets. Original capture verification also checks all 147 source files, including historical HTML. Node tests: 301 passed. Python tests: 2 passed. Dependency audit: zero vulnerabilities. Independent code/provenance/archive review found no remaining actionable issue.
 
 Production browser and visual regression results, deployment identity and after-release performance are recorded in the external release report after verification. Network-failure tests block service workers so their request interception exercises the intended failure; dedicated production tests separately cover service-worker/offline behavior.
 

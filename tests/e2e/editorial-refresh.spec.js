@@ -46,10 +46,10 @@ async function expectOfficialScreen(preview, number, label) {
   })).toHaveAttribute('aria-pressed', 'true')
   await expect(preview.getByTestId('oneride-screen')).toHaveAttribute(
     'src',
-    `/projects/biyaheng-bali/google-play-0${[1, 2, 5][number - 1]}.webp`,
+    `/projects/biyaheng-bali/google-play-0${[1, 2, 5][number - 1]}-preview.webp`,
   )
   await expect.poll(() => preview.getByTestId('oneride-screen').evaluate(
-    (image) => image.complete && image.naturalWidth === 1080 && image.naturalHeight === 1920,
+    (image) => image.complete && image.naturalWidth === 540 && image.naturalHeight === 960,
   )).toBe(true)
 }
 

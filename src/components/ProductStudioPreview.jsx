@@ -128,8 +128,8 @@ export function OneRidePhonePreview() {
                 className="studio-phone-screen"
                 src={displaySrc}
                 alt={displayScreen.alt}
-                width="1080"
-                height="1920"
+                width="540"
+                height="960"
                 loading="eager"
                 decoding="async"
                 onError={handleImageError}
@@ -204,8 +204,8 @@ function StaticOneRideScreenshot() {
       ref={previewImageRef}
       src={displaySrc}
       alt={displayScreen.alt}
-      width="1080"
-      height="1920"
+      width="540"
+      height="960"
       loading="lazy"
       decoding="async"
       onError={handleImageError}
