@@ -20,7 +20,7 @@ const Footer = () => (
     <div className="page-container footer-layout">
       <div className="footer-top">
         <div className="footer-brand">
-          <span className="footer-mark" aria-hidden="true">CA</span>
+          <span className="footer-mark" aria-hidden="true"><img src="/brand/bboy-agency-icon.png" alt="" width="32" height="32" loading="lazy" decoding="async" /></span>
           <div>
             <p className="footer-name">{searchIdentity.brand}</p>
             <p className="footer-role">{profile.shortName} · {profile.role}</p>

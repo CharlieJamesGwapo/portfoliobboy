@@ -271,7 +271,7 @@ const Navbar = ({ pathname = normalizedPathname() }) => {
           onClick={() => { setActive('home'); closeMenu(); closeMore() }}
           aria-label={`${searchIdentity.brand}, home`}
         >
-          <span className="wordmark-mark" aria-hidden="true">CA</span>
+          <span className="wordmark-mark" aria-hidden="true"><img src="/brand/bboy-agency-icon.png" alt="" width="32" height="32" /></span>
           <span>{searchIdentity.brand}</span>
         </a>
 

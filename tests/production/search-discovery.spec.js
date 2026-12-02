@@ -14,6 +14,7 @@ test('every published route has useful HTML, canonical metadata and valid graph 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://bboy.agency' + route.pathname)
     await expect(page.locator('meta[name="title"]')).toHaveAttribute('content', route.title)
     await expect(page).toHaveTitle(route.title)
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/brand/bboy-agency-icon.png')
     const graph = JSON.parse(await page.locator('#project-structured-data').textContent())
     expect(graph['@graph'].find(node => node['@id'] === 'https://bboy.agency/#charlie'), route.pathname).toBeTruthy()
     await expect(page.locator('main')).not.toContainText('Loading the portfolio…')

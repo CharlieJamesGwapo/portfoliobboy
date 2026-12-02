@@ -64,6 +64,7 @@ export function routeStructuredData(metadata) {
     {
       '@type': 'Brand', '@id': entityIds.brand, name: 'BBOY Agency', url: `${siteOrigin}/`,
       description: searchIdentity.brandDescription,
+      logo: { '@type': 'ImageObject', '@id': `${siteOrigin}/#brand-logo`, url: `${siteOrigin}/brand/bboy-agency-512.png`, contentUrl: `${siteOrigin}/brand/bboy-agency-512.png`, width: 512, height: 512, caption: 'BBOY Agency' },
     },
     {
       '@type': 'WebSite', '@id': entityIds.website, name: searchIdentity.brand, alternateName: searchIdentity.siteAlternatives,

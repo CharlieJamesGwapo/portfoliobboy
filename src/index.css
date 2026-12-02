@@ -386,6 +386,9 @@ img {
   transform: rotate(-7deg) scale(1.06);
 }
 
+.wordmark-mark img,
+.footer-mark img { display: block; width: 32px; height: 32px; border-radius: 8px; }
+
 .desktop-nav {
   display: flex;
   align-items: center;

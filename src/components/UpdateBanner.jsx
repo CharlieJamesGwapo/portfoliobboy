@@ -8,7 +8,7 @@
 // ============================================================================
 import { useEffect, useState } from 'react'
 import { RefreshCw, X } from 'lucide-react'
-import { SW_UPDATE_EVENT } from '../lib/registerServiceWorker'
+import { getPendingServiceWorkerUpdate, SW_UPDATE_EVENT } from '../lib/registerServiceWorker'
 
 export default function UpdateBanner() {
   const [apply, setApply] = useState(null)
@@ -16,6 +16,8 @@ export default function UpdateBanner() {
   useEffect(() => {
     const onUpdate = (event) => setApply(() => event.detail?.apply)
     window.addEventListener(SW_UPDATE_EVENT, onUpdate)
+    const pending = getPendingServiceWorkerUpdate()
+    if (pending) setApply(() => pending)
     return () => window.removeEventListener(SW_UPDATE_EVENT, onUpdate)
   }, [])
 

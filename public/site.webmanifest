@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "BBOY Agency — Software Development & AI Automation",
+  "short_name": "BBOY Agency",
+  "description": "Software development and AI automation by Charlie James Abejo in Cebu City, Philippines.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b2528",
+  "theme_color": "#0b2528",
+  "icons": [
+    { "src": "/brand/bboy-agency-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/bboy-agency-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

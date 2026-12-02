@@ -13,6 +13,11 @@
 // Fires when a newer worker has installed and is waiting. The app uses this to
 // offer a refresh rather than swapping the page out from under the visitor.
 const UPDATE_EVENT = 'portfolio:sw-update'
+let pendingUpdate = null
+
+// An installation can finish before React mounts the update notice. Replay
+// the pending choice without applying it or replacing a visitor's draft.
+export function getPendingServiceWorkerUpdate() { return pendingUpdate }
 
 export function registerServiceWorker() {
   if (!import.meta.env.PROD) return
@@ -20,7 +25,7 @@ export function registerServiceWorker() {
 
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js')
+      .register('/portfolio-sw.js')
       .then((registration) => {
         // A worker already waiting means the visitor loaded this page from a
         // cache written by a previous deploy.
@@ -28,17 +33,24 @@ export function registerServiceWorker() {
           announceUpdate(registration)
         }
 
-        registration.addEventListener('updatefound', () => {
+        const watched = new WeakSet()
+        const watchInstalling = () => {
           const installing = registration.installing
-          if (!installing) return
-          installing.addEventListener('statechange', () => {
+          if (!installing || watched.has(installing)) return
+          watched.add(installing)
+          const checkState = () => {
             // `controller` is null on the very first install; there is no old
             // version to replace, so there is nothing to tell the visitor.
             if (installing.state === 'installed' && navigator.serviceWorker.controller) {
               announceUpdate(registration)
             }
-          })
-        })
+          }
+          installing.addEventListener('statechange', checkState)
+          checkState()
+        }
+        registration.addEventListener('updatefound', watchInstalling)
+        // updatefound can fire before register() resolves for a changed URL.
+        watchInstalling()
       })
       .catch(() => {
         // Registration fails on unsupported or locked-down browsers. The site
@@ -59,10 +71,16 @@ export function registerServiceWorker() {
 }
 
 function announceUpdate(registration) {
+  if (!registration.waiting || !navigator.serviceWorker.controller) return
+  const apply = () => {
+    pendingUpdate = null
+    registration.waiting?.postMessage('SKIP_WAITING')
+  }
+  pendingUpdate = apply
   window.dispatchEvent(
     new CustomEvent(UPDATE_EVENT, {
       detail: {
-        apply: () => registration.waiting?.postMessage('SKIP_WAITING'),
+        apply,
       },
     }),
   )

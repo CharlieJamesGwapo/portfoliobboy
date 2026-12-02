@@ -9,7 +9,7 @@ function worker({ cached, initialKeys = [], fetch = async () => new Response('ne
   const cache = { match: async () => cached, add: async () => {}, put: async () => { writes++ }, keys: async () => initialKeys, delete: async key => { deleted.push(key) } }
   const caches = { open: async () => cache, keys: async () => [], delete: async () => {} }
   const self = { location: { origin: 'https://portfolio.example' }, addEventListener: (name, fn) => { events[name] = fn }, skipWaiting: () => { skipped++ }, registration: {}, clients: { claim: async () => {} } }
-  runInNewContext(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), {
+  runInNewContext(readFileSync(new URL('../public/portfolio-sw.js', import.meta.url), 'utf8'), {
     self, caches, fetch, URL, Response, Request, AbortController,
     setTimeout: (fn, ms) => { timers.set(fn, ms); return fn }, clearTimeout: id => timers.delete(id),
   })
@@ -71,7 +71,7 @@ test('the resume falls back to identical cached PDF bytes when the network rejec
 })
 
 test('navigation eviction preserves the permanent offline fallback documents', async () => {
-  const fixed = ['/', '/offline.html', '/manifest.json', '/favicon.png']
+  const fixed = ['/', '/offline.html', '/site.webmanifest', '/brand/bboy-agency-icon.png']
   const runtime = Array.from({ length: 11 }, (_, index) => `/projects/project-${index}`)
   const initialKeys = [...fixed, ...runtime].map(path => new Request(`https://portfolio.example${path}`))
   const w = worker({ initialKeys })

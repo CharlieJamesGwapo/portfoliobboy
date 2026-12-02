@@ -41,6 +41,26 @@ function verifiedAssetPlugin() {
       server.middlewares.use(serveAsset)
     },
     configurePreviewServer(server) {
+      // Exercise real service-worker caching locally with the deployed public
+      // media/font headers. Browser route mocks disable Chromium's HTTP cache
+      // and change Request.cache, so they cannot prove normal cache reuse.
+      const rules = JSON.parse(readFileSync(resolve(server.config.root, 'vercel.json'), 'utf8')).headers
+      const cachePolicy = source => rules.find(rule => rule.source === source)?.headers.find(header => header.key === 'Cache-Control')?.value
+      server.middlewares.use((request, response, next) => {
+        const pathname = request.url?.split('?')[0] || '/'
+        if (!['GET', 'HEAD'].includes(request.method) || pathname.startsWith('/api/') || pathname.startsWith('/assets/')) return next()
+        const mime = { png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', ico: 'image/x-icon', woff2: 'font/woff2' }
+        const extension = pathname.split('.').at(-1)?.toLowerCase()
+        if (!mime[extension]) return next()
+        const root = resolve(server.config.root, server.config.build.outDir)
+        const file = resolve(root, '.' + pathname)
+        if (!file.startsWith(root + '/') || !existsSync(file)) return next()
+        const policy = cachePolicy(pathname.startsWith('/fonts/') ? '/fonts/(.*)' : '/(.*)\\.(png|webp|jpg|jpeg|svg|ico|pdf|woff2)')
+        if (!policy) throw new Error('Missing public preview cache policy')
+        response.setHeader('Cache-Control', policy)
+        response.setHeader('Content-Type', mime[extension])
+        response.end(request.method === 'HEAD' ? undefined : readFileSync(file))
+      })
       server.middlewares.use(serveAsset)
       // Vercel rewrites these URLs to generated static documents. Mirror that
       // mapping in local production preview so crawlers receive route metadata

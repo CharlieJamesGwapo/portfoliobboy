@@ -30,7 +30,7 @@ test('the personal profile and factual answers are present before JavaScript',as
  await expect(page.getByRole('heading',{level:1,name:'Charlie James Abejo',exact:true})).toBeVisible()
  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://bboy.agency/charlie-james-abejo')
  await page.getByText('What is BBOY Agency?',{exact:true}).click()
- await expect(page.locator('.profile-answers')).toContainText('software development and automation brand')
+ await expect(page.locator('.profile-answers')).toContainText('software development and AI automation brand')
  const graph=JSON.parse(await page.locator('#project-structured-data').textContent())
  expect(graph['@graph'].find(node=>node['@type']==='ProfilePage').mainEntity).toEqual({'@id':'https://bboy.agency/#charlie'})
  await expect(page.locator('a[href="/projects/oneride"]')).toContainText('Biyaheng Bali')
