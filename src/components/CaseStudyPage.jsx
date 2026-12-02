@@ -65,7 +65,7 @@ function ProjectImage({ study }) {
         <ProjectCover projectId="zalio-crm">
           {failed ? (
             <div className="case-study-image-fallback" role="status"><strong>Preview image unavailable</strong><span>Project details, architecture, and links remain available.</span></div>
-          ) : <img src={study.image} alt={study.imageAlt} loading="lazy" decoding="async" onError={() => setFailed(true)} />}
+          ) : <img src="/projects/zalio.webp" alt={study.imageAlt} width="1440" height="900" loading="eager" fetchPriority="high" decoding="async" onError={() => setFailed(true)} />}
         </ProjectCover>
         <figcaption>{study.mediaCaption}</figcaption>
       </figure>

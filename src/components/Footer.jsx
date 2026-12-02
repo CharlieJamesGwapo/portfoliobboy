@@ -1,6 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react'
 import { profile, resumeUrl } from '../data/portfolioData'
-import { services } from '../data/services.js'
+import { serviceMetadata as services } from '../data/serviceMetadata.js'
 import { portfolioAnalyticsEnabled } from '../lib/portfolioAnalytics'
 
 const resources = [

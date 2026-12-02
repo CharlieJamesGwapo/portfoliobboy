@@ -1,11 +1,12 @@
+import { serviceMetadata } from './serviceMetadata.js'
+const metadataBySlug = new Map(serviceMetadata.map(service => [service.slug, service]))
+
 // Service copy is grounded in caseStudies.js, portfolioData.js and
 // independentProducts.js. Delivery sections describe proposed engagement scope;
 // evidence sections describe only the documented contribution and its status.
 export const services = [
   {
     slug: 'ai-development',
-    title: 'AI development',
-    description: 'AI product features with structured responses, tool calling, scenario evaluation and human approval, by Charlie James Abejo of BBOY Agency in the Philippines.',
     answer: "I build AI features that connect a model to your product’s data, tools and review process. The work starts with a useful workflow and clear limits, then moves through tool contracts, implementation and scenario testing.",
     problem: 'A model can produce a convincing answer without knowing which records it may read or which changes it may make. A product feature needs those boundaries, a useful interface and a way to recognize incorrect or incomplete responses before people rely on them.',
     useCases: ['An assistant that answers from approved product information and shows the source.', 'A tool-calling feature that prepares a record change for a person to approve.', 'A structured drafting or review step inside an existing web or desktop application.'],
@@ -36,8 +37,6 @@ export const services = [
   },
   {
     slug: 'ai-automation',
-    title: 'AI automation',
-    description: 'AI-assisted extraction, classification and follow-up workflows with validation, retries and human review, grounded in documented CRM and voice engineering work.',
     answer: 'AI automation can turn unstructured enquiries or documents into information your team can review and act on. I design the AI step alongside validation, retries, exception handling and human review.',
     problem: 'Free-text messages and conversations rarely arrive in the format a business system needs. Passing a model’s interpretation directly into a customer record can hide uncertainty or create incorrect follow-up. The workflow needs a clear decision about what can proceed and what needs review.',
     useCases: ['Proposed approach: extract fields from an enquiry and flag missing or conflicting information.', 'Proposed approach: classify incoming requests and prepare a suggested owner or response.', 'Proposed approach: summarize a conversation with source evidence before a person approves follow-up.'],
@@ -67,8 +66,6 @@ export const services = [
   },
   {
     slug: 'ai-voice-agents',
-    title: 'AI voice agents',
-    description: 'Voice-agent engineering for enquiry capture, call lifecycle and CRM handoff, with LiveKit and Twilio SIP experience and clear consent and provider boundaries.',
     answer: 'I build voice-agent workflows for first response, enquiry capture and a clear handoff to people or business systems. A useful voice experience needs reliable call state, latency management, consent and recovery when a connection fails.',
     problem: 'A conversation can be interrupted, a caller can change their mind and a provider connection can fail. Voice engineering must connect the spoken interaction to accurate call status, controls and a recoverable business handoff.',
     useCases: ['Capture an initial enquiry and route the agreed details to a team.', 'Offer a consent-aware callback experience with visible progress and hang-up controls.', 'Prepare a transcript-supported call summary and a follow-up draft for an operator.'],
@@ -99,8 +96,6 @@ export const services = [
   },
   {
     slug: 'full-stack-development',
-    title: 'Full-stack development',
-    description: 'Full-stack application engineering across interfaces, APIs, databases, permissions and deployment, backed by CRM, billing and fintech modernization contributions.',
     answer: 'I take responsibility for the interfaces, APIs, data and operating details behind a product. The goal is a system the next engineer and the team using it can understand and maintain.',
     problem: 'A product can look finished while permissions, data transitions and operational failures remain unclear. Full-stack delivery connects the interface to enforceable API rules, a maintainable data model and a repeatable way to release and recover.',
     useCases: ['Extend an existing application across frontend, backend and data changes.', 'Build an operational product with distinct customer, staff and administrator roles.', 'Modernize a service or integration while preserving the behavior other teams rely on.'],
@@ -131,8 +126,6 @@ export const services = [
   },
   {
     slug: 'web-application-development',
-    title: 'Web application development',
-    description: 'Browser applications for records, administration and customer workflows, with accessible forms, role-aware APIs and recoverable failures, by BBOY Agency.',
     answer: 'I build browser-based applications around the tasks people need to complete, from role-based records and admin tools to customer-facing workflows.',
     problem: 'People need to know what to do next, whether their changes were saved and what they can access. A useful web application combines clear forms and navigation with permissions and data rules that continue to hold when requests fail or users change roles.',
     useCases: ['A feedback or request portal with separate review responsibilities.', 'A records application for registration, profile updates and administration.', 'An operational dashboard connecting checkout, inventory or reports.'],
@@ -163,8 +156,6 @@ export const services = [
   },
   {
     slug: 'mobile-app-development',
-    title: 'Mobile app development',
-    description: 'Mobile booking and operational apps with React Native, Expo and API integration experience, scoped around permissions, synchronization and release requirements.',
     answer: 'I build mobile workflows with a dependable API connection and clear behavior when a network request fails. Scope can include booking interfaces, synchronization and the operational tools behind the app.',
     problem: 'A mobile user may lose connection while submitting a booking, deny a permission or return to an older screen after a notification. The app needs clear local state and a server contract that prevents an uncertain retry from becoming a duplicate action.',
     useCases: ['A booking journey with service selection, scheduling and clear confirmation.', 'A staff or customer companion app for leads, appointments and notifications.', 'A mobile interface that shares authenticated data with an existing operational backend.'],
@@ -194,8 +185,6 @@ export const services = [
   },
   {
     slug: 'saas-mvp-development',
-    title: 'SaaS MVP development',
-    description: 'Scoped SaaS product development focused on one useful workflow, tenant boundaries, access control and first-release acceptance, with factual CRM and fintech evidence.',
     answer: 'A SaaS MVP should prove a useful customer workflow while giving roles, tenant data and operations clear boundaries. I help turn that first workflow into a scoped product that can be tested and maintained.',
     problem: 'A first product can become difficult to release when every feature is treated as essential. It can also become unsafe when tenant separation and operational recovery are deferred. Discovery should distinguish the workflow worth testing from the foundations that must work from the start.',
     useCases: ['A first customer workflow with separate organizations, owners and staff permissions.', 'An operational SaaS concept that needs a narrow, testable release rather than a large feature catalog.', 'An existing prototype that needs reliable data boundaries and release ownership before wider use.'],
@@ -226,8 +215,6 @@ export const services = [
   },
   {
     slug: 'custom-crm-development',
-    title: 'Custom CRM development',
-    description: 'CRM workflows for lead inboxes, deduplication, ownership, alerts, forms and booking, grounded in Charlie James Abejo’s documented Zalio CRM contributions.',
     answer: 'I build CRM workflows around how a team receives enquiries, follows up and hands work over. The system can connect forms, conversations, ownership, alerts and scheduling without losing the operational context.',
     problem: 'When conversations and forms live in separate places, a team can lose the lead’s owner, duplicate a record or miss a response. A custom CRM workflow should make the next action and its history clear while preserving field and permission rules across integrations.',
     useCases: ['Bring form submissions and conversations into a reviewable lead inbox.', 'Define ownership, response-time alerts and handoff between staff.', 'Extend a CRM with booking, browser calling or a carefully mapped external integration.'],
@@ -258,8 +245,6 @@ export const services = [
   },
   {
     slug: 'business-process-automation',
-    title: 'Business process automation',
-    description: 'Process mapping, signed webhooks, duplicate-safe delivery, retries and reconciliation for n8n, CRM and API workflows, with clear operational ownership.',
     answer: 'I map a repeatable process into triggers, validated data and a visible next step. Automation should make exceptions easier to handle, with retries, reconciliation and a person able to take over.',
     problem: 'A successful webhook request does not necessarily mean the next system received the right record once. Operational automation needs to account for duplicates, partial delivery and abandoned jobs, then make unresolved work visible to the person responsible for it.',
     useCases: ['Move a validated enquiry from a website into a CRM without duplicate records.', 'Import contacts with an explicit field map and a reconciliation step.', 'Synchronize operational records across APIs with retries and a visible exception queue.'],
@@ -289,7 +274,7 @@ export const services = [
     ],
     related: [{ slug: 'ai-automation', reason: 'When a step needs reviewed interpretation of documents or free text.' }, { slug: 'custom-crm-development', reason: 'When the receiving team needs new ownership, review or lead-management screens.' }],
   },
-]
+].map(service => ({ ...metadataBySlug.get(service.slug), ...service }))
 
 export function findService(slug) {
   return services.find(service => service.slug === slug)

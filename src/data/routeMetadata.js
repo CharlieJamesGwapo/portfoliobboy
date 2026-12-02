@@ -1,6 +1,6 @@
 import { featuredProjects, profile } from './portfolioData.js'
 import { blogPosts } from './blogPosts.js'
-import { services } from './services.js'
+import { serviceMetadata as services } from './serviceMetadata.js'
 
 export const siteOrigin = 'https://bboy.agency'
 export const protectedMetadataPaths = new Set(['/projects/oneride', '/blog/building-oneride-balingasag'])

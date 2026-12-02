@@ -94,3 +94,23 @@ test('without JavaScript contact uses a safe email fallback and cannot expose en
   await expect(page.locator('.contact-email')).toHaveAttribute('href', /^mailto:/)
   await context.close()
 })
+
+test('the case-study LCP image is optimized and rich service copy stays on demand', async ({ page }) => {
+  const assetBodies = []
+  page.on('response', response => {
+    if (/\/assets\/[^/]+\.js$/.test(new URL(response.url()).pathname)) assetBodies.push(response.text())
+  })
+  await page.goto('/')
+  await expect(page.locator('main h1')).toBeVisible()
+  expect((await Promise.all(assetBodies)).join('\n')).not.toContain('A bounded AI feature inside your product')
+  await page.goto('/services/ai-development')
+  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'A bounded AI feature inside your product', exact: true })).toBeVisible()
+  await page.goto('/projects/zalio-crm')
+  const primaryImage = page.locator('.case-study-image-figure img')
+  await expect(primaryImage).toHaveAttribute('src', '/projects/zalio.webp')
+  await expect(primaryImage).toHaveAttribute('loading', 'eager')
+  await expect(primaryImage).toHaveAttribute('fetchpriority', 'high')
+  await expect(primaryImage).toHaveAttribute('width', '1440')
+  await expect(primaryImage).toHaveAttribute('height', '900')
+})

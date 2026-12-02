@@ -40,3 +40,7 @@ The first cloud build failed closed because `.vercelignore` excluded the frozen 
 ## Public-browser refinements
 
 Public checks found1:1 dark-theme contrast on the service booking/Alex links; scoped theme colors now restore readable actions, with all9 service pages tested against4.5:1 minimum contrast. A remote navigation assertion now waits for the actual legacy module tag before checking it. The first148-file audit also exposed a capture classification error: one Vercel-managed BotID challenge had been included as a static file. Only the exact managed c.js/p.js endpoints are now runtime dependencies; all147 static records/hashes are unchanged. The original25,206-byte script and complete record remain archived, not deleted. The parser still rejects arbitrary missing JavaScript dependencies.
+
+## Measured performance follow-through
+
+The interim production Lighthouse samples exposed a485,296-byte lazy PNG as Zalio's LCP image. Its nonprotected case-study branch now uses the existing59,158-byte WebP with identical1440×900 dimensions, eager loading and high fetch priority. The original PNG, WebP and OneRide media are unchanged. Navigation/head fields now use a lightweight shared service-metadata module; full service briefs load with the service page. A browser regression test checks actual eager JavaScript bodies and initial image attributes. Before/after measurements are taken again after the final production deployment; the interim measurements are retained separately rather than discarded.
