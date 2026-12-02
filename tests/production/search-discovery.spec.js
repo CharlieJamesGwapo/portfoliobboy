@@ -28,9 +28,21 @@ test('nine detailed service pages work at mobile width with keyboard and clean h
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   await page.setViewportSize({ width: 375, height: 812 })
+  await page.emulateMedia({ colorScheme: 'dark' })
   for (const service of services) {
     await page.goto('/services/' + service.slug)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(service.title)
+    const contrasts = await page.locator('.service-page-actions .text-link').evaluateAll(links => {
+      const luminance = color => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(channel => { const x = channel / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 })
+        return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722
+      }
+      return links.map(link => {
+        const text = luminance(getComputedStyle(link).color), background = luminance(getComputedStyle(link.closest('.service-page')).backgroundColor)
+        return (Math.max(text, background) + .05) / (Math.min(text, background) + .05)
+      })
+    })
+    for (const ratio of contrasts) expect(ratio, service.slug + ' action link contrast').toBeGreaterThanOrEqual(4.5)
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible()
     const faq = page.locator('details').first()
     await faq.locator('summary').focus()
@@ -54,8 +66,10 @@ test('service navigation keeps metadata correct and protected routes cross a doc
   await page.locator('a[href="/projects/oneride"]').first().click()
   await expect(page).toHaveURL(/\/projects\/oneride$/)
   expect(await page.evaluate(() => window.__releaseMarker)).toBeUndefined()
-  const scripts = await page.locator('script[type="module"]').evaluateAll(nodes => nodes.map(node => node.src))
-  expect(scripts.some(src => src.endsWith('/assets/index-DI_SMPGr.js'))).toBe(true)
+  // A remote full-document navigation can commit before its parser reaches
+  // the module tag. Assert the DOM condition with retry, not a stale array.
+  await expect(page.locator('script[type="module"][src="/assets/index-DI_SMPGr.js"]')).toHaveCount(1)
+  await expect(page.locator('main h1')).toBeVisible()
 })
 
 test('sitemap and robots advertise all 49 canonical routes', async ({ request }) => {

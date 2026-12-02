@@ -38,6 +38,18 @@ test('includes social metadata images in protected HTML captures', () => {
   assert.ok(module.extractDependencies(html, 'https://bboy.agency/projects/oneride', { html: true }).assets.includes('/social-preview.jpg'))
 })
 
+test('classifies only the exact managed BotID challenge endpoints as runtime dependencies', () => {
+  const base = '/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3'
+  const source = `const challenge="${base}/a-4-a/c.js"; const platform="${base}/p.js"; import("./ordinary.js"); const other="${base}/a-4-a/other.js"; const near="${base}/a-4-a/c.js.backup.js";`
+  const result = module.extractDependencies(source, 'https://bboy.agency/assets/entry.js')
+  assert.deepEqual(result.runtime, [`https://bboy.agency${base}/a-4-a/c.js`, `https://bboy.agency${base}/p.js`])
+  assert.deepEqual(result.assets, [`${base}/a-4-a/c.js.backup.js`, `${base}/a-4-a/other.js`, '/assets/ordinary.js'].sort())
+  const html = `<script src="${base}/a-4-a/c.js?i=2"></script><script src="/c.js"></script>`
+  const document = module.extractDependencies(html, 'https://bboy.agency/projects/oneride', { html: true })
+  assert.deepEqual(document.runtime, [`https://bboy.agency${base}/a-4-a/c.js?i=2`])
+  assert.deepEqual(document.assets, ['/c.js'])
+})
+
 async function fixture() {
   const base = await mkdtemp(join(tmpdir(), 'oneride-preservation-'))
   const captureDir = join(base, 'capture')
@@ -103,6 +115,35 @@ test('cannot excuse a missing JavaScript dependency as a preexisting optional me
   manifest.unavailableResources = [{ requestPath: '/assets/missing.js', status: 404, referencedBy: ['/assets/Leaderboard-old.js'] }]
   await writeFile(join(f.captureDir, 'manifest.json'), JSON.stringify(manifest))
   await assert.rejects(module.restoreProtectedRoutes(f.outputDir, { captureDir: f.captureDir }), /optional media|missing dependency/i)
+})
+
+test('archived managed challenge bytes are retained as evidence and never restored as static assets', async () => {
+  const f = await fixture()
+  const path = '/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js'
+  const manifest = JSON.parse(await readFile(join(f.captureDir, 'manifest.json')))
+  const js = `const challenge="${path}";`
+  await writeFile(join(f.captureDir, 'files/assets/old.js'), js)
+  manifest.files[1] = { ...manifest.files[1], bytes: Buffer.byteLength(js), sha256: hash(js) }
+  manifest.runtimeDependencies = ['https://bboy.agency' + path]
+  const archivedPath = join(f.captureDir, 'files', path.slice(1))
+  await mkdir(join(archivedPath, '..'), { recursive: true })
+  await writeFile(archivedPath, 'original managed response')
+  manifest.archivedRuntimeSnapshots = [{ requestPath: path, outputPath: path.slice(1), sha256: hash('original managed response'), bytes: 25, kind: 'asset', dependencies: [], reason: 'Historical runtime response; not deployed as a static asset' }]
+  await writeFile(join(f.captureDir, 'manifest.json'), JSON.stringify(manifest))
+  await module.restoreProtectedRoutes(f.outputDir, { captureDir: f.captureDir })
+  await assert.rejects(readFile(join(f.outputDir, path.slice(1))), /ENOENT/)
+  assert.equal(await readFile(archivedPath, 'utf8'), 'original managed response')
+})
+
+test('runtime dependency metadata cannot excuse any other missing JavaScript import', async () => {
+  const f = await fixture()
+  const manifest = JSON.parse(await readFile(join(f.captureDir, 'manifest.json')))
+  const js = 'import("./missing-mandatory.js")'
+  await writeFile(join(f.captureDir, 'files/assets/old.js'), js)
+  manifest.files[1] = { ...manifest.files[1], bytes: Buffer.byteLength(js), sha256: hash(js) }
+  manifest.runtimeDependencies = ['https://bboy.agency/assets/missing-mandatory.js']
+  await writeFile(join(f.captureDir, 'manifest.json'), JSON.stringify(manifest))
+  await assert.rejects(module.restoreProtectedRoutes(f.outputDir, { captureDir: f.captureDir }), /missing dependency.*missing-mandatory/i)
 })
 
 test('refuses symlinked output directories without writing outside the artifact', async () => {

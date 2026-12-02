@@ -15,7 +15,7 @@ Canonical head fields and stable Person/Brand/WebSite/WebPage identities are con
 ## Verified before publication
 
 - Production build succeeds in isolated `dist-search`; original main/dist unchanged.
-- 284 JavaScript tests +2 Python tests pass; dependency audit reports0 vulnerabilities.
+- 287 JavaScript tests +2 Python tests pass; dependency audit reports0 vulnerabilities.
 - Production browser suite:93 pass,1 conditional scheduler test skipped; explicit configured-scheduler rerun:1 pass. Together all94 test cases exercised successfully.
 - New no-JavaScript check covers all47 rendered routes;49 sitemap URLs, metadata/canonicals/JSON-LD, nine mobile service pages, native keyboard FAQs and hard-navigation boundary pass.
 - Existing contact, Alex text/voice mocks, one-minute timeout/farewell cleanup, transcript, downloads, booking/privacy, project shortlist, keyboard/mobile and health-reporting tests pass. Tests do not send real enquiries or schedule appointments.
@@ -23,16 +23,20 @@ Canonical head fields and stable Person/Brand/WebSite/WebPage identities are con
 
 ## OneRide boundary
 
-Dedicated source/media hashes:10 unchanged, including original main/dist. Eight shared-data snapshots match. Both protected HTML documents and148 dependencies (16,123,147bytes) are restored exactly and never rendered with the new entry. All13 corruption/collision/closure/offline preservation tests pass. Both direct routes, observed resources, walkthrough/article images and2 native navigations pass. All12 homepage embedded DOM+PNG states match the old production-build preview exactly at390/1440px, without tolerance/alignment.
+Dedicated source/media hashes:10 unchanged, including original main/dist. Eight shared-data snapshots match. Both protected HTML documents and147 static files (16,097,941bytes) are restored exactly and never rendered with the new entry. All16 corruption/collision/closure/offline preservation tests pass. Both direct routes, observed resources, walkthrough/article images and2 native navigations pass. All12 homepage embedded DOM+PNG states match the old production-build preview exactly at390/1440px, without tolerance/alignment.
 
 This proves immutable application artifacts, not an independently deployed OneRide service. Shared hosting/provider APIs are unchanged. The frozen legacy app retains outbound SPA navigation until a new document load; its existing uncached offline fallback can show the cached homepage. See [preservation evidence and limitations](../../../preserved/oneride/README.md).
 
 ## Production follow-through
 
-The release operator must verify the pushed commit, READY deployment and production alias, HTTPS/www redirects, all49 URLs, real404s, canonical/schema/sitemap/robots,148 frozen resource hashes, public security headers and browser flows. Record actual post-deployment Lighthouse samples alongside the retained10 before samples; report median/range and do not equate Lighthouse SEO100 with indexing or rankings.
+The release operator must verify the pushed commit, READY deployment and production alias, HTTPS/www redirects, all49 URLs, real404s, canonical/schema/sitemap/robots,148 frozen resource hashes, public security headers and browser flows. The managed BotID challenge is a runtime dependency, not an immutable asset. Record actual post-deployment Lighthouse samples alongside the retained10 before samples; report median/range and do not equate Lighthouse SEO100 with indexing or rankings.
 
 Search Console and Bing ownership verification/submission remain pending account access. Prefer an existing property or permitted non-DNS verification method under this task's no-DNS boundary. Submit `https://bboy.agency/sitemap.xml`, export the initial query/impression/click/index reports and fill the reporting template once data is available. No improvement in search visibility is claimed before those measurements exist.
 
 ## Cloud packaging correction
 
 The first cloud build failed closed because `.vercelignore` excluded the frozen `social-preview.jpg`. The exact preserved input is now explicitly included; generated output folders are excluded from source upload. `vercel deploy --dry --prod` confirms all148 frozen inputs are included. `node scripts/verify_deployment_upload.mjs UPLOAD_REPORT.json` checks the actual CLI file listing, and unit/preservation checks are included in CI. The owner requested completion after the reported failure; the corrected build must reach READY before production promotion.
+
+## Public-browser refinements
+
+Public checks found1:1 dark-theme contrast on the service booking/Alex links; scoped theme colors now restore readable actions, with all9 service pages tested against4.5:1 minimum contrast. A remote navigation assertion now waits for the actual legacy module tag before checking it. The first148-file audit also exposed a capture classification error: one Vercel-managed BotID challenge had been included as a static file. Only the exact managed c.js/p.js endpoints are now runtime dependencies; all147 static records/hashes are unchanged. The original25,206-byte script and complete record remain archived, not deleted. The parser still rejects arbitrary missing JavaScript dependencies.

@@ -11,6 +11,12 @@ export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 export const isOptionalUnrelatedMedia = (path, status, referencedBy) => status === 404 && /^\/audio\/[^/]+\.(?:mp3|wav|ogg)$/.test(path)
   && referencedBy.length > 0 && referencedBy.every(referrer => /^\/assets\/Leaderboard-[\w-]+\.js$/.test(referrer))
 const assetExtension = /\.(?:m?js|css|wasm|woff2?|ttf|otf|png|jpe?g|webp|avif|gif|svg|ico|mp3|mp4|m4a|wav|ogg|webm|pdf)(?:\?[^\s]*)?$/i
+// These exact Vercel-managed BotID endpoints return runtime challenge bytes.
+// They are not application chunks. Other JavaScript paths remain mandatory.
+const managedBotIdPaths = new Set([
+  '/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js',
+  '/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js',
+])
 
 export function extractDependencies(source, sourceUrl, { html = false } = {}) {
   const base = new URL(sourceUrl)
@@ -23,6 +29,7 @@ export function extractDependencies(source, sourceUrl, { html = false } = {}) {
     if (!required && !/^(?:https?:\/\/|\/|\.\.?\/|assets\/)/.test(value)) return
     const url = new URL(value.startsWith('assets/') ? '/' + value : value.replaceAll('&amp;', '&'), base)
     if (url.origin !== base.origin) { runtime.add(url.href); return }
+    if (managedBotIdPaths.has(url.pathname)) { runtime.add(url.href); return }
     assets.add(url.pathname + url.search)
   }
   if (html) {

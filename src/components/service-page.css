@@ -8,7 +8,7 @@
 .service-page-answer { max-width: 850px; font-size: clamp(1.12rem, 2vw, 1.4rem); line-height: 1.7; }
 .service-page-provider { max-width: 800px; margin-top: 1.4rem; font-size: .92rem; line-height: 1.7; color: var(--theme-muted, var(--slate)); }
 .service-page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; margin-top: 2rem; }
-.service-page-actions .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.service-page-actions .text-link { color: var(--theme-text, var(--ink)); border-color: currentColor; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
 .service-page-content > section { padding: clamp(2rem, 5vw, 4rem) 0; border-top: 1px solid var(--theme-line, var(--line-light)); }
 .service-page h2 { max-width: 850px; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; margin-bottom: 1.4rem; }
 .service-page h3 { font-size: 1.1rem; line-height: 1.4; margin-bottom: .7rem; }
@@ -38,3 +38,5 @@
 .service-page :focus-visible { outline: 3px solid var(--theme-accent, var(--mint-deep)); outline-offset: 4px; }
 @media (max-width: 850px) { .service-page-grid { grid-template-columns: 1fr; } .service-related { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .service-page { padding-top: calc(var(--anchor-offset, 100px) + 1rem); } .service-page-actions { align-items: stretch; flex-direction: column; gap: .7rem; } .service-page-actions .button { justify-content: center; } .service-breadcrumb ol { margin-bottom: 2rem; } }
+
+.service-page-actions .text-link:hover { color: var(--theme-accent, var(--mint-deep)); border-color: currentColor; }

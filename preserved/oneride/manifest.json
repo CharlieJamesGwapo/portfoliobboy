@@ -13,6 +13,8 @@
     "/api/broadcast",
     "/api/contact",
     "bare-module:@opentelemetry/api",
+    "https://bboy.agency/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
+    "https://bboy.agency/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js",
     "https://cdn.jsdelivr.net/npm/@alexanderolsen/libsamplerate-js@2.1.2/dist/libsamplerate.worklet.js"
   ],
   "unavailableResources": [
@@ -377,7 +379,6 @@
       "bytes": 394505,
       "sha256": "6c311cb7a767fdbbbe1cdc7f6f4e528921ceba75d934e194aab55fada9d71a70",
       "dependencies": [
-        "/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
         "/assets/AssistantPanel-CtckDt7X.js",
         "/assets/BlogPage-k0jv9p6Z.js",
         "/assets/BlogPostPage-Cgn0XEc4.js",
@@ -887,29 +888,6 @@
         "x-frame-options": "SAMEORIGIN",
         "x-vercel-cache": "HIT",
         "x-vercel-id": "sin1::475kj-1796197658008-5e67d19fdde7"
-      }
-    },
-    {
-      "requestPath": "/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
-      "outputPath": "149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
-      "kind": "asset",
-      "bytes": 25206,
-      "sha256": "17ecdeed69ab22987d85cf184dfaad5f9f94ee6f931c4c1969f9458c486a2a26",
-      "dependencies": [],
-      "sourceUrl": "https://bboy.agency/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
-      "capturedAt": "2026-12-02T07:47:38.115Z",
-      "headers": {
-        "age": "0",
-        "cache-control": "no-cache",
-        "content-encoding": "br",
-        "content-type": "text/javascript",
-        "date": "Wed, 02 Dec 2026 07:47:38 GMT",
-        "server": "Vercel",
-        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
-        "transfer-encoding": "chunked",
-        "x-matched-path": "/bot-protection/v1/challenge",
-        "x-vercel-cache": "MISS",
-        "x-vercel-id": "sin1:sin1:sin1::sin1::xbdxj-1796197658063-47a4b3d9c715"
       }
     },
     {
@@ -5072,6 +5050,32 @@
         "x-vercel-cache": "HIT",
         "x-vercel-id": "sin1::4b9tp-1796197765586-75bb5146cf15"
       }
+    }
+  ],
+  "archivedRuntimeSnapshots": [
+    {
+      "requestPath": "/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
+      "outputPath": "149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
+      "kind": "asset",
+      "bytes": 25206,
+      "sha256": "17ecdeed69ab22987d85cf184dfaad5f9f94ee6f931c4c1969f9458c486a2a26",
+      "dependencies": [],
+      "sourceUrl": "https://bboy.agency/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js",
+      "capturedAt": "2026-12-02T07:47:38.115Z",
+      "headers": {
+        "age": "0",
+        "cache-control": "no-cache",
+        "content-encoding": "br",
+        "content-type": "text/javascript",
+        "date": "Wed, 02 Dec 2026 07:47:38 GMT",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "x-matched-path": "/bot-protection/v1/challenge",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "sin1:sin1:sin1::sin1::xbdxj-1796197658063-47a4b3d9c715"
+      },
+      "reason": "Post-deployment audit found this Vercel-managed BotID challenge response incorrectly classified as an immutable static asset. Its response bytes naturally change and the platform handles the endpoint. The original complete capture record and tracked bytes are retained for audit evidence only; this entry is excluded from static restoration and byte-preservation assertions."
     }
   ]
 }
