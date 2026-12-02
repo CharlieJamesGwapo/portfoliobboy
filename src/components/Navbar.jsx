@@ -45,16 +45,15 @@ const normalizedPathname = () => {
   return window.location.pathname.replace(/\/+$/, '') || '/'
 }
 
-const routeActiveId = () => {
-  const pathname = normalizedPathname()
+const routeActiveId = (pathname = normalizedPathname()) => {
   if (pathname === '/projects' || pathname.startsWith('/projects/')) return 'projects-route'
   if (pathname === '/lab') return 'lab-route'
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'blog-route'
   return null
 }
 
-const resolveHref = (href) => {
-  if (!href.startsWith('#') || normalizedPathname() === '/') return href
+const resolveHref = (href, pathname = normalizedPathname()) => {
+  if (!href.startsWith('#') || pathname === '/') return href
   return `/${href}`
 }
 
@@ -63,7 +62,9 @@ const resolveHref = (href) => {
 const isApplePlatform = () =>
   typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
 
-const Navbar = () => {
+const Navbar = ({ pathname = normalizedPathname() }) => {
+  const [applePlatform, setApplePlatform] = useState(false)
+  useEffect(() => { setApplePlatform(isApplePlatform()) }, [])
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
@@ -101,7 +102,7 @@ const Navbar = () => {
         setScrolled(nextScrolled)
       }
 
-      const routeId = routeActiveId()
+      const routeId = routeActiveId(pathname)
       let current = routeId || 'home'
       if (!routeId) {
         const marker = y + 180
@@ -231,7 +232,7 @@ const Navbar = () => {
     closeMore()
   }
   const moreIsActive = moreNavigation.some((link) => active === link.activeId)
-  const isHome = normalizedPathname() === '/'
+  const isHome = pathname === '/'
 
   const renderLink = (link, index, mobile = false) => {
     const isRouteActive = Boolean(link.route && active === link.activeId)
@@ -240,7 +241,7 @@ const Navbar = () => {
     return (
       <a
         key={`${link.activeId}-${link.label}`}
-        href={resolveHref(link.href)}
+        href={resolveHref(link.href, pathname)}
         className={`${isRouteActive || isSectionActive ? 'active' : ''}${link.download ? ' nav-resume-link' : ''}`}
         aria-current={current}
         onClick={() => {
@@ -275,7 +276,7 @@ const Navbar = () => {
           {primaryNavigation.map((link) => (
             <a
               key={link.activeId}
-              href={resolveHref(link.href)}
+              href={resolveHref(link.href, pathname)}
               onClick={() => { setActive(link.activeId); closeMore() }}
               className={active === link.activeId ? 'active' : ''}
               aria-current={link.route && active === link.activeId ? 'page' : !link.route && active === link.activeId ? 'location' : undefined}
@@ -323,10 +324,10 @@ const Navbar = () => {
           >
             <Search size={15} aria-hidden="true" />
             <span>Search</span>
-            <kbd aria-hidden="true">{isApplePlatform() ? '⌘' : 'Ctrl'} K</kbd>
+            <kbd aria-hidden="true">{applePlatform ? '⌘' : 'Ctrl'} K</kbd>
           </button>
           <ThemeToggle />
-          <a className="nav-cta desktop-cta" href={resolveHref('#contact')}>Let’s talk</a>
+          <a className="nav-cta desktop-cta" href={resolveHref('#contact', pathname)}>Let’s talk</a>
         </div>
 
         <button
@@ -346,7 +347,7 @@ const Navbar = () => {
         <nav aria-label="Mobile navigation">
           {mobileNavigation.map((link, index) => renderLink(link, index, true))}
           <div className="mobile-menu-actions">
-            <a className="mobile-contact" href={resolveHref('#contact')} onClick={closeMenu}>Start a conversation</a>
+            <a className="mobile-contact" href={resolveHref('#contact', pathname)} onClick={closeMenu}>Start a conversation</a>
             <ThemeToggle className="mobile-theme-toggle" />
             <button type="button" className="mobile-music" onClick={() => {
               // The search trigger disappears with the menu. Save the visible

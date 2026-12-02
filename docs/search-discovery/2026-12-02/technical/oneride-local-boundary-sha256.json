@@ -1,0 +1,55 @@
+{
+  "note": "Read-only baseline for dedicated files and existing built output; shared source data additionally needs semantic snapshot. No build run.",
+  "files": [
+    {
+      "path": "src/data/oneRideStory.js",
+      "bytes": 2543,
+      "sha256": "b9bee98d9fba65e71d06dd67e02a2be3e8b261e8bc3ec8f48a4167ff4dba0e82"
+    },
+    {
+      "path": "src/components/OneRideStory.jsx",
+      "bytes": 3266,
+      "sha256": "2d06514d91016b5f7b6453e0e9a796fefe1cf5b9b4d1fb7003aeda4fd81e03f4"
+    },
+    {
+      "path": "src/components/oneride-story.css",
+      "bytes": 3837,
+      "sha256": "811c7803ffe16ce7ce768cb19958f5286bbec4087d9b093f3794c8825fe6657f"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-01.png",
+      "bytes": 141873,
+      "sha256": "8f2bb3869a5d389aede54305c0014b1cf59421a7ffc71c21cf969be11b10554d"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-01.webp",
+      "bytes": 28718,
+      "sha256": "abf2f5e5188ad3087a39799e4796322cd55b1668b98fa4ee79d31e4191849b11"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-02.png",
+      "bytes": 156955,
+      "sha256": "bfea1716c0f9816f0fc0f572dffbfff64343fafed90c48d1b5a566e8733e1fff"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-02.webp",
+      "bytes": 35000,
+      "sha256": "fd31f215bf244fb16ef9137b7ec9790d38233105d3771c3bb9b2cc7d75e37341"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-03.png",
+      "bytes": 70320,
+      "sha256": "75aef8e0fa721d41638b8aa02e27f597499ae6f9ec344820ea5edfbae5c8f1d0"
+    },
+    {
+      "path": "public/projects/oneride/official-screen-03.webp",
+      "bytes": 14252,
+      "sha256": "5beef9d79055170de0cc600363b54b07d9b19ce79573a21a2338d75e4c6adb09"
+    },
+    {
+      "path": "dist/projects/oneride/index.html",
+      "bytes": 6993,
+      "sha256": "59b2f76ceea025c0e7b73b3102ec8784538d27a90229565928dcd6afda6220d0"
+    }
+  ]
+}

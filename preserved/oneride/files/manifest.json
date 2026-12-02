@@ -1,0 +1,23 @@
+{
+  "name": "Charlie James Abejo - Lead Full-Stack Developer",
+  "short_name": "CJ Portfolio",
+  "description": "Portfolio of Charlie James Z. Abejo - Lead Full-Stack Developer in AI, web, and mobile",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2528",
+  "theme_color": "#0b2528",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

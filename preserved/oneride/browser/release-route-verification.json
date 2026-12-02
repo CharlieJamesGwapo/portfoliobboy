@@ -1,0 +1,60 @@
+{
+  "origin": "http://127.0.0.1:4290",
+  "directOnly": false,
+  "verifiedAt": "2026-12-02T08:02:55.914Z",
+  "routes": [
+    {
+      "route": "/projects/oneride",
+      "exactHtml": true,
+      "observedFrozenResources": [
+        "/assets/CaseStudyPage-bFDGCErp.js",
+        "/assets/CaseStudyPage-xs4r3zQE.css",
+        "/assets/arrow-left-DMVvkK3Z.js",
+        "/assets/caseStudies-xa0fLykL.js",
+        "/assets/createLucideIcon-CEvXwba1.js",
+        "/assets/index-D3t_WLh-.css",
+        "/assets/index-DI_SMPGr.js",
+        "/assets/oneRideStory-B1lr6vha.js",
+        "/assets/react-vendor-CYMPeTu6.js",
+        "/assets/rolldown-runtime-XKyaHtl9.js",
+        "/projects/oneride/official-screen-01.webp",
+        "/projects/oneride/official-screen-02.webp",
+        "/projects/oneride/official-screen-03.webp",
+        "/theme-init.js"
+      ],
+      "pageErrors": []
+    },
+    {
+      "route": "/blog/building-oneride-balingasag",
+      "exactHtml": true,
+      "observedFrozenResources": [
+        "/assets/BlogPostPage-Cgn0XEc4.js",
+        "/assets/arrow-left-DMVvkK3Z.js",
+        "/assets/blog-DKkenKIQ.css",
+        "/assets/createLucideIcon-CEvXwba1.js",
+        "/assets/index-D3t_WLh-.css",
+        "/assets/index-DI_SMPGr.js",
+        "/assets/oneRideStory-B1lr6vha.js",
+        "/assets/react-vendor-CYMPeTu6.js",
+        "/assets/rolldown-runtime-XKyaHtl9.js",
+        "/projects/oneride/official-screen-01.webp",
+        "/projects/oneride/official-screen-02.webp",
+        "/projects/oneride/official-screen-03.webp",
+        "/theme-init.js"
+      ],
+      "pageErrors": []
+    }
+  ],
+  "navigation": [
+    {
+      "from": "/projects",
+      "route": "/projects/oneride",
+      "fullDocumentLoad": true
+    },
+    {
+      "from": "/blog",
+      "route": "/blog/building-oneride-balingasag",
+      "fullDocumentLoad": true
+    }
+  ]
+}

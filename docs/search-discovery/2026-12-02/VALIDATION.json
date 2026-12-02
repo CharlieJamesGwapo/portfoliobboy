@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "source_head": "b0d267ad13071ea71a2b4b12c8f581a4cc86f574",
+  "keyword_rows": 162,
+  "unique_queries": 162,
+  "clusters": 9,
+  "sampled_searches": 18,
+  "derived_hypotheses": 144,
+  "numerical_difficulty_and_volume": "Unavailable, never zero-filled",
+  "validated_public_json_files": 9,
+  "lighthouse_before_runs": 10,
+  "after_measurements": null,
+  "live_security_checks_passed": 17,
+  "tracked_source_changes": [],
+  "commits_or_deployments_performed": false,
+  "local_implementation_approval": "Requested; not assumed",
+  "production_approval": "Not received; no publication performed",
+  "private_analytics": "Owner-only artifacts outside repository; no message or person data in reports",
+  "protected_oneride_file_hashes_verified": 10,
+  "local_markdown_links_validated": true,
+  "reporting_ledger_rows": 14,
+  "design_review": "Independent review clear after explicit protected-output and deployment-isolation gates"
+}

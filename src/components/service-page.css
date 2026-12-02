@@ -1,0 +1,40 @@
+.service-page { padding: calc(var(--anchor-offset, 100px) + 2rem) 0 5rem; background: var(--theme-page, var(--paper)); color: var(--theme-text, var(--ink)); }
+.service-page-hero { padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 2.5rem; font-size: .8rem; color: var(--theme-muted, var(--slate)); }
+.service-breadcrumb li + li::before { content: '/'; margin-right: .5rem; opacity: .6; }
+.service-page a { text-underline-offset: .25em; }
+.service-page .eyebrow { color: var(--theme-accent, var(--mint-deep)); margin-bottom: .8rem; }
+.service-page h1 { max-width: 950px; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 1.5rem; font-weight: 620; }
+.service-page-answer { max-width: 850px; font-size: clamp(1.12rem, 2vw, 1.4rem); line-height: 1.7; }
+.service-page-provider { max-width: 800px; margin-top: 1.4rem; font-size: .92rem; line-height: 1.7; color: var(--theme-muted, var(--slate)); }
+.service-page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; margin-top: 2rem; }
+.service-page-actions .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.service-page-content > section { padding: clamp(2rem, 5vw, 4rem) 0; border-top: 1px solid var(--theme-line, var(--line-light)); }
+.service-page h2 { max-width: 850px; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; margin-bottom: 1.4rem; }
+.service-page h3 { font-size: 1.1rem; line-height: 1.4; margin-bottom: .7rem; }
+.service-page p, .service-page li { overflow-wrap: anywhere; }
+.service-page-content p, .service-page-content li { line-height: 1.8; }
+.service-page-content section > p, .service-use-cases, .service-page-boundaries ul { max-width: 850px; }
+.service-page-content p { color: var(--theme-muted, var(--slate)); }
+.service-use-cases { display: grid; gap: .8rem; padding-left: 1.3rem; margin-top: 1.3rem; }
+.service-page-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.service-page-card { padding: clamp(1.2rem, 2vw, 1.75rem); border: 1px solid var(--theme-line, var(--line-light)); border-radius: 18px; background: var(--theme-card, transparent); }
+.service-page-card h3 a { display: inline; }
+.service-evidence-status { font-size: .75rem; margin-bottom: .8rem; }
+.service-process { display: grid; gap: 1.5rem; padding-left: 1.4rem; max-width: 900px; }
+.service-process li { padding-left: .6rem; }
+.service-page-boundaries li + li { margin-top: .8rem; }
+.service-page-boundaries > p { margin-top: 1.3rem; font-size: .92rem; }
+.service-faqs { max-width: 900px; }
+.service-faqs details { border-bottom: 1px solid var(--theme-line, var(--line-light)); padding: 1.1rem 0; }
+.service-faqs summary { cursor: pointer; font-weight: 600; min-height: 44px; align-content: center; }
+.service-faqs details p { padding-top: .75rem; }
+.service-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.service-related a { display: grid; gap: .7rem; padding: 1.4rem; border: 1px solid var(--theme-line, var(--line-light)); border-radius: 16px; }
+.service-related span { font-size: .92rem; line-height: 1.7; color: var(--theme-muted, var(--slate)); }
+.service-page-closing { margin-top: 2rem; }
+.service-page-all { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; border-top: 1px solid var(--theme-line, var(--line-light)); padding-top: 1.5rem; font-size: .85rem; }
+.service-page-all a { min-height: 44px; display: inline-flex; align-items: center; }
+.service-page :focus-visible { outline: 3px solid var(--theme-accent, var(--mint-deep)); outline-offset: 4px; }
+@media (max-width: 850px) { .service-page-grid { grid-template-columns: 1fr; } .service-related { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .service-page { padding-top: calc(var(--anchor-offset, 100px) + 1rem); } .service-page-actions { align-items: stretch; flex-direction: column; gap: .7rem; } .service-page-actions .button { justify-content: center; } .service-breadcrumb ol { margin-bottom: 2rem; } }

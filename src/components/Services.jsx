@@ -64,7 +64,7 @@ export default function Services() {
           {services.map(({ id, icon: Icon, title, summary, detail, evidence, subject }, index) => (
             <ScrollReveal as="li" key={id} className="service-card" delay={index * 65}>
               <span className="service-icon" aria-hidden="true"><Icon size={20} /></span>
-              <h3 id={`service-${id}-title`}>{title}</h3>
+              <h3 id={`service-${id}-title`}><a className="service-page-link" href={`/services/${({ 'ai-agents': 'ai-voice-agents', automation: 'ai-automation', 'web-mobile': 'web-application-development', backend: 'full-stack-development' })[id]}`}>{title}</a></h3>
               <p className="service-summary">{summary}</p>
               <p className="service-detail">{detail}</p>
               <div className="service-links">

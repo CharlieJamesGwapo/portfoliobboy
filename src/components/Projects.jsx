@@ -196,7 +196,7 @@ function ProjectCard({ project, index, mediaEnabled }) {
 }
 
 const Projects = ({ mediaEnabled = true, comparisonEnabled = false }) => {
-  const [initialFilters] = useState(readProjectFilters)
+  const [initialFilters] = useState(() => ({ query: '', category: 'All', technology: '' }))
   const [query, setQuery] = useState(initialFilters.query)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [featuredOpen, setFeaturedOpen] = useState(false)
@@ -216,6 +216,7 @@ const Projects = ({ mediaEnabled = true, comparisonEnabled = false }) => {
       setActiveCategory(filters.category)
       setActiveTechnology(filters.technology)
     }
+    syncFromLocation()
     window.addEventListener('popstate', syncFromLocation)
     return () => window.removeEventListener('popstate', syncFromLocation)
   }, [])

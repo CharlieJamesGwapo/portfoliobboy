@@ -17,3 +17,8 @@
 *.ico binary
 *.pdf binary
 *.svg text
+
+# Immutable HTTP captures: preserve response bytes; review manifest hashes and
+# preservation tests instead of normalizing archived HTML/minified bundles.
+preserved/oneride/files/** -text -diff
+docs/search-discovery/2026-12-02/technical/*.html -text -diff

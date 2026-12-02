@@ -45,12 +45,23 @@ function Screens() {
   )
 }
 
+const articleImageSizes = {
+  '/projects/freelancepath/showcase.webp': [1440, 960],
+  '/projects/zero-to-hero-dev/showcase.webp': [1440, 542],
+  '/projects/idealink/showcase.webp': [1440, 586],
+  '/projects/omji-billing/showcase.webp': [1440, 810],
+  '/projects/zalio.webp': [1440, 900],
+}
+
 function Block({ block }) {
   if (block.type === 'h2') return <h2>{block.text}</h2>
   if (block.type === 'list') return <ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>
   if (block.type === 'callFlow') return <CallFlow />
   if (block.type === 'screens') return <Screens />
-  if (block.type === 'image') return <figure className="blog-figure"><img src={block.src} alt={block.alt} loading="lazy" decoding="async" /><figcaption>{block.caption}</figcaption></figure>
+  if (block.type === 'image') {
+    const [width, height] = articleImageSizes[block.src] || []
+    return <figure className="blog-figure"><img src={block.src} alt={block.alt} width={width} height={height} loading="lazy" decoding="async" /><figcaption>{block.caption}</figcaption></figure>
+  }
   return <p>{block.text}</p>
 }
 

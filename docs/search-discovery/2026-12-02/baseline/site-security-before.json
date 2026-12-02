@@ -1,0 +1,108 @@
+{
+  "origin": "https://bboy.agency",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "errors": []
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "errors": []
+    },
+    {
+      "path": "/projects/oneride",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "errors": []
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "errors": []
+    },
+    {
+      "path": "/charlie-james-abejo-resume.pdf",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "errors": []
+    },
+    {
+      "path": "/fonts/geist-sans-variable.woff2",
+      "status": 200,
+      "cache": "public, max-age=86400, stale-while-revalidate=86400",
+      "errors": []
+    },
+    {
+      "path": "/profile-2026.webp",
+      "status": 200,
+      "cache": "public, max-age=3600, stale-while-revalidate=86400",
+      "errors": []
+    },
+    {
+      "path": "/assets/index-DI_SMPGr.js",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "errors": []
+    },
+    {
+      "path": "/api/contact",
+      "status": 403,
+      "cache": "private, no-store",
+      "errors": []
+    },
+    {
+      "path": "/api/analytics",
+      "status": 403,
+      "cache": "private, no-store",
+      "errors": []
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "cache": "private, no-store",
+      "errors": []
+    },
+    {
+      "path": "/api/contact",
+      "preflightOrigin": "https://bboy.agency",
+      "status": 204,
+      "errors": []
+    },
+    {
+      "path": "/api/contact",
+      "preflightOrigin": "https://unrelated.example",
+      "status": 403,
+      "errors": []
+    },
+    {
+      "path": "/api/contact",
+      "preflightOrigin": "http://localhost:5173",
+      "status": 403,
+      "errors": []
+    },
+    {
+      "path": "/api/analytics",
+      "preflightOrigin": "https://bboy.agency",
+      "status": 204,
+      "errors": []
+    },
+    {
+      "path": "/api/analytics",
+      "preflightOrigin": "https://unrelated.example",
+      "status": 403,
+      "errors": []
+    },
+    {
+      "path": "/api/analytics",
+      "preflightOrigin": "http://localhost:5173",
+      "status": 403,
+      "errors": []
+    }
+  ]
+}

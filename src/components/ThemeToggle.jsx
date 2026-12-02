@@ -36,10 +36,15 @@ function getInitialTheme() {
 }
 
 export default function ThemeToggle({ className = '' }) {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setTheme] = useState('dark')
 
   useEffect(() => {
-    applyTheme(theme)
+    const initial = getInitialTheme()
+    applyTheme(initial)
+    setTheme(initial)
+  }, [])
+
+  useEffect(() => {
 
     const media = window.matchMedia?.('(prefers-color-scheme: dark)')
     const onSystemThemeChange = (event) => {
@@ -50,6 +55,7 @@ export default function ThemeToggle({ className = '' }) {
     }
     const onThemeChange = (event) => {
       if (!isTheme(event.detail)) return
+      applyTheme(event.detail)
       setTheme(event.detail)
     }
 

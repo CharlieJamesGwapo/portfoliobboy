@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender_routes.mjs",
+    "build": "node scripts/build_portfolio.mjs",
     "test": "node --test && python3 -m unittest discover -s tests -p 'test_*.py'",
     "audit:site-security": "node scripts/audit_site_security.mjs",
     "test:e2e": "playwright test",

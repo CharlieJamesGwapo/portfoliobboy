@@ -18,7 +18,13 @@ function commitRoute(href) {
 // it. The route must be committed synchronously inside the callback (hence
 // flushSync), or the browser would snapshot the old page as the "new" one.
 // Unsupported browsers and reduced-motion visitors get the instant swap.
+export const isProtectedRoute = pathname => ['/projects/oneride', '/blog/building-oneride-balingasag'].includes(pathname.replace(/\/$/, ''))
+
 export function navigatePortfolio(href) {
+  if (isProtectedRoute(new URL(href, window.location.href).pathname)) {
+    window.location.assign(href)
+    return
+  }
   if (typeof document.startViewTransition !== 'function' || prefersReducedMotion()) {
     commitRoute(href)
     return
@@ -28,8 +34,8 @@ export function navigatePortfolio(href) {
 
 // This small static portfolio needs path navigation, not a routing dependency.
 // Preserve browser behavior for downloads, external URLs and modified clicks.
-export function usePortfolioRoute() {
-  const [route, setRoute] = useState(routeSnapshot)
+export function usePortfolioRoute(initialRoute) {
+  const [route, setRoute] = useState(() => initialRoute || routeSnapshot())
   useEffect(() => {
     const sync = () => setRoute(routeSnapshot())
     const onClick = event => {
@@ -37,7 +43,8 @@ export function usePortfolioRoute() {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!anchor || anchor.hasAttribute('download') || anchor.target && anchor.target !== '_self') return
       const url = new URL(anchor.href, window.location.href)
-      if (url.origin !== window.location.origin || !/^\/(?:projects(?:\/[^/]+)?|blog(?:\/[^/]+)?|lab)?\/?$/.test(url.pathname)) return
+      if (url.origin !== window.location.origin || !/^\/(?:projects(?:\/[^/]+)?|blog(?:\/[^/]+)?|services(?:\/[^/]+)?|lab)?\/?$/.test(url.pathname)) return
+      if (isProtectedRoute(url.pathname)) return
       if (url.pathname === window.location.pathname && url.search === window.location.search) return
       event.preventDefault()
       navigatePortfolio(url.pathname + url.search + url.hash)

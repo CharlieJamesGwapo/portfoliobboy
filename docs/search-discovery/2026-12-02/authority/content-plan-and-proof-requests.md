@@ -1,0 +1,53 @@
+# Content plan and genuine proof requests
+
+Date: 2026-12-02, Asia/Manila. Draft backlog only. No article, metadata, project data or external content was changed. OneRide is excluded from this plan and remains completely untouched.
+
+## Existing content check
+
+`src/data/blogPosts.js` contains 16 existing articles, all dated 2026-11-29. These are documented first-person accounts, not independent corroboration of every claim. Do not invent earlier publication dates, refresh dates, quotations, usage figures, commercial results or client endorsements. The live `/blog` response was HTTP 200 with the expected page title; public crawl/rendering coverage must be resolved through the separate technical audit before treating the full articles as search-visible.
+
+The strongest route to useful authority is to deepen a small number of existing accounts with approved evidence, clear decisions, limitations and reader takeaways. Each factual addition must trace to a public reference, an owned reproducible demo, or expressly approved client evidence.
+
+## Prioritized editorial backlog
+
+| Priority / audience question | Existing first-party starting point | Reviewable next content brief | Proof required before release |
+| --- | --- | --- | --- |
+| P1: How does a phone AI agent hand a lead to a CRM without losing state? | [Alex article](https://bboy.agency/blog/building-alex-ai-voice-agent), local `portfolioData.js` Alex/Hasti contributions | Improve the existing article around a synthetic call → queue → review → approved follow-up diagram. State failure modes, human handoff and what the demo does. Keep vendor/model versions accurate to the inspected implementation. | Client approval for named contribution and screenshots; synthetic transcripts only unless each necessary data owner permits publication; reproducible generic demo, not private source. |
+| P1: What happens when a CRM receives the same event twice? | [Zalio CRM article](https://bboy.agency/blog/building-zalio-crm), local replay-safe webhook and lead-deduplication descriptions | Proposed standalone companion: “Designing replay-safe CRM intake: deduplication, retries and operator recovery.” Use a new minimal teaching example and explicit test cases, not undocumented product behavior. Link back to the existing case study only after permission. | Own or licensed example code, repeated-delivery demo, failure-state screenshots with fictional data; exact role statement approved by product owner. |
+| P1: When is no-account local-first delivery a good fit? | [FreelancePath](https://bboy.agency/blog/building-freelancepath), [ZERO → HERO DEV](https://bboy.agency/blog/building-zero-to-hero-dev) | Improve existing posts with a decision table: signup friction, offline/browser storage, data loss, export/import and support limits. Avoid “no running costs” as a universal claim; distinguish no paid model API from hosting/domain/maintenance costs. | Current owned public demo, backup/restore reproduction, clear screenshot labels and browser-storage caveats. No invented learner numbers or earnings outcomes. |
+| P2: How do office roles affect a school feedback workflow? | [IdeaLink](https://bboy.agency/blog/building-idealink-student-feedback) | Add a synthetic Admin/Registrar/Finance workflow diagram to the existing narrative; show authorization boundaries, moderation state and audit responsibility. | Institutional permission to name/illustrate deployment; fabricated sample records explicitly labelled; no student identifiers, private feedback or production credentials. |
+| P2: How can alumni records be auditable? | [MOIST alumni system](https://bboy.agency/blog/building-moist-alumni-tracking-system) | Clarify role checks, sensitive actions, OTP delivery assumptions and what the audit trail records. Explain that OTP is one control, not proof of general account security or regulatory compliance. | Approval for institutional name, role and material; redacted/synthetic diagrams; security claims reviewed against actual behavior. |
+| P2: Why use a simple POS stack? | [Librewry Bistro](https://bboy.agency/blog/building-librewry-bistro-pos), [Filtra Coffee](https://bboy.agency/blog/building-filtra-coffee-pos) | Proposed comparison brief: “PHP/MySQL or Go/PostgreSQL for a café POS: decisions from two builds.” Cover ownership, daily workflow and maintenance tradeoffs; do not suggest a performance benchmark without measurements. | Owner confirmation of dates and role; no private transaction data; any metric needs definition, interval, baseline, dataset and permission. |
+| P2: How should real-time status differ from durable records? | [E-Cycle Hub](https://bboy.agency/blog/building-ecycle-hub) | Deepen the existing WebSocket/webhook account with a synthetic reconnect/replay scenario and a diagram separating UI updates from persisted status. | Testable generic example and precise statements about the actual implementation; no unsupported municipal adoption or environmental-impact figures. |
+| P3: What goes wrong between billing and network access? | [OMJI billing](https://bboy.agency/blog/building-omji-internet-billing) | Draft a bounded operational checklist around billing state, gateway access and diagnosis. Keep it an engineering explanation rather than a security-sensitive infrastructure map. | Owner authorization, redacted addresses and credentials, no private network topology or subscriber data. |
+
+Other existing material can support buyer questions when evidence is ready: [portfolio engineering](https://bboy.agency/blog/building-my-portfolio-website), [native Android booking](https://bboy.agency/blog/building-massage-booking-app), [Jolly Ride state design](https://bboy.agency/blog/building-jolly-ride-app), [Rooche dashboards](https://bboy.agency/blog/rooche-digital-client-dashboards) and [Super Deal modernization](https://bboy.agency/blog/modernising-super-deal-lending-platform). Jolly Ride is a separate existing project; do not merge its story with protected OneRide material. Private employment/client accounts require the same approval boundaries as the named projects above.
+
+## Suggested six-week sequence after separate authorization
+
+1. **Week 1:** settle identity copy; clear technical access/rendering issues; collect permissions for two lead pieces. Deliverable: approved fact sheet and evidence ledger.
+2. **Week 2:** enrich the existing local-first learning article pair with owned demonstrations and labelled visuals. Deliverable: reviewed drafts and a reproducible backup/restore walkthrough.
+3. **Week 3:** review Alex/Hasti contribution boundaries; prepare a synthetic voice-to-CRM diagram. Deliverable: article draft with every claim tied to evidence; omit any private material lacking permission.
+4. **Week 4:** create an original generic replay-safe intake teaching example, if separately authorized. Deliverable: tested demo and draft article, with product-specific claims excluded until approved.
+5. **Week 5:** choose one school/POS article based on actual permission readiness, not keyword volume. Deliverable: one approved diagram or contributor statement.
+6. **Week 6:** consider one relevant community contribution and one tailored editorial approach. Deliverable: owner-reviewed submission package; no mass outreach. Evaluate qualified enquiries, useful referrals and actual indexing/citation observations; do not set guaranteed numeric results.
+
+Every piece should answer a real operational question in its opening, name the author and contribution, distinguish illustrative from production images, explain the tradeoff and link to supporting sources. Avoid publishing multiple country variants of the same piece. Google recommends helpful people-first content and ordinary SEO foundations for AI Search; no special AI markup is necessary. [Google AI features](https://developers.google.com/search/docs/appearance/ai-features), checked 2026-12-02.
+
+## Genuine proof request list
+
+These are preparation requests for the owner, not sent requests to clients. A link or existing portfolio mention does not grant a license to republish private material.
+
+| Request | Minimum useful evidence | Release boundary |
+| --- | --- | --- |
+| Preferred public identity | Confirm “Charlie James Abejo” display name, use of “Z.” and whether “BBOY Agency” is the intended public services brand | Do not publish ID documents, a home street address or legal-company assertions to prove identity. |
+| Project contribution | Project-owner approved statement: project, dates, role, exact responsibilities and whether Charlie worked independently or in a wider team | Do not claim sole ownership of team work, a whole platform or client results. |
+| Client name and logo | Written permission specifying name/logo, site, channels and scope of use | No assumed endorsement from prior employment, an existing link or publicly available branding. |
+| Case-study images/diagrams/code | Explicit owner/client approval and licensing for each asset; explain permitted public reuse | Private source, dashboards, transcripts, recordings, architecture and datasets remain private without explicit approval. Recreate an owned generic demo when appropriate. |
+| Quantified result | Defined measure, baseline, time period, collection method, denominator, attribution limits and source; approval to publish the exact figure | Commit counts are not revenue/quality evidence; inventory counts are not clients, users or outcomes. |
+| Testimonial | Client's actual words, identity/title, date, publication permission and final wording approval | No invented quote, paraphrase presented as quotation, reward for positive sentiment or fake review. |
+| Credential/recognition | Issuer, exact title, date and a permitted verification URL or redacted document | Do not turn course completion into certification, accreditation, partnership or an award. |
+| Geographic delivery | Owner-confirmed availability and actual evidence of any claimed market experience | Targeting Australia/US/UK does not prove an office, local legal entity or clients in those places. |
+| Public repository proof | Public link and license; readme explaining limitations and current status | Private code remains private; an in-development product must stay labelled in development. |
+
+Keep the evidence ledger with fields `claim`, `public_source_or_owner_confirmation`, `date_checked`, `permission_scope`, `expiry_or_revocation`, `redactions`, `approved_wording` and `reviewer`. Store only the public-safe ledger in the repository. Written permissions and private supporting records belong in owner-controlled storage, not public Git history.

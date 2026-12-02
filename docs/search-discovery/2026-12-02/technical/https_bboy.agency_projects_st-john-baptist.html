@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b2528" />
+    <script src="/theme-init.js"></script>
+
+    <!--
+      Boot styles, inlined so they apply before the stylesheet has been
+      fetched. Without them the first paint is the browser's default white,
+      which flashes hard against a dark site on a slow connection.
+
+      This is deliberately *not* a splash overlay. Covering the hero would push
+      the Largest Contentful Paint out to whenever the overlay is removed, so
+      the page would score worse for the sake of looking busier. Instead the
+      page background is correct from the first frame and an empty #root
+      carries a skeleton of the hero's real layout, which is replaced in place
+      the moment React mounts.
+    -->
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#0b2528}html[data-theme=light],html[data-theme=light] body,html[data-theme=light] #root:empty{background:#f5f8f6}body{background:#0b2528;margin:0}#root{min-height:100vh;display:flow-root}#root:empty{background:radial-gradient(circle at 78% 26%,#67e0c117,#0000 42%),#0b2528;min-height:100svh;display:flow-root}#root:empty:before{content:"";background:linear-gradient(100deg,#ffffff09 30%,#ffffff14 50%,#ffffff09 70%) 0 0/220% 100%;border-radius:22px;width:min(1180px,100% - 48px);height:320px;margin:168px auto 0;animation:1.4s linear infinite boot-shimmer;display:block}@keyframes boot-shimmer{to{background-position:-220% 0}}@media (prefers-reduced-motion:reduce){#root:empty:before{animation:none}}</style>
+
+    <!-- Preload the above-the-fold hero image (WebP) for faster LCP -->
+    <link rel="preload" as="image" href="/profile-2026.webp" type="image/webp" fetchpriority="high" />
+    <!-- Self-hosted Geist Sans; a single preloaded variable font for the interface -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-sans-variable.woff2?v=19f9c92546aa" crossorigin />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CJ Portfolio" />
+    
+    <!-- Primary Meta Tags -->
+    <title>St. John Baptist High School — Engineering case study | Charlie Abejo</title>
+    <meta name="title" content="Charlie James Abejo | Lead Full-Stack Developer — AI, Web &amp; Mobile" />
+    <meta name="description" content="A school operations system combining RFID attendance, administrator, student, and parent portals, and reports." />
+    <meta name="keywords" content="Charlie James Abejo, Lead Full-Stack Developer, AI, Web, Mobile, Backend Engineer, Python, Go, .NET, CRM, React, Next.js, Expo, Remote Developer" />
+    <meta name="author" content="Charlie James Z. Abejo" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bboy.agency/projects/st-john-baptist" />
+    <meta property="og:title" content="St. John Baptist High School — Engineering case study | Charlie Abejo" />
+    <meta property="og:description" content="A school operations system combining RFID attendance, administrator, student, and parent portals, and reports." />
+    <meta property="og:image" content="https://bboy.agency/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Charlie James Abejo and selected software projects in his professional portfolio" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://bboy.agency/projects/st-john-baptist" />
+    <meta property="twitter:title" content="St. John Baptist High School — Engineering case study | Charlie Abejo" />
+    <meta property="twitter:description" content="A school operations system combining RFID attendance, administrator, student, and parent portals, and reports." />
+    <meta property="twitter:image" content="https://bboy.agency/social-preview.jpg" />
+    
+    <!-- Additional Meta Tags -->
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <link rel="canonical" href="https://bboy.agency/projects/st-john-baptist" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Structured data: lets search engines and AI crawlers read the profile directly -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Charlie James Z. Abejo",
+        "url": "https://bboy.agency/",
+        "image": "https://bboy.agency/profile-2026.png",
+        "jobTitle": "Lead Full-Stack Developer | AI, Web & Mobile",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cebu City",
+          "addressRegion": "Cebu",
+          "addressCountry": "PH"
+        },
+        "knowsAbout": [
+          "AI application development",
+          "Full-stack engineering",
+          "Backend systems",
+          "API design",
+          "CRM integrations",
+          "Python",
+          "Go",
+          "React",
+          "Next.js",
+          ".NET"
+        ],
+        "email": "capstonee2@gmail.com",
+        "sameAs": [
+          "https://github.com/CharlieJamesGwapo",
+          "https://www.linkedin.com/in/charlie-james-abejo-2b625a3a5/"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-DI_SMPGr.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-CYMPeTu6.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-CEvXwba1.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D3t_WLh-.css">
+  <script type="application/ld+json" id="project-structured-data">{"@context":"https://schema.org","@type":"CreativeWork","name":"St. John Baptist High School","description":"A school operations system combining RFID attendance, administrator, student, and parent portals, and reports.","url":"https://bboy.agency/projects/st-john-baptist","author":{"@type":"Person","name":"Charlie James Z. Abejo","url":"https://bboy.agency"}}</script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

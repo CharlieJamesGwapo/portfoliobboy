@@ -101,6 +101,8 @@ const buildMailto = (form) => {
 }
 
 const Contact = () => {
+  const [clientReady, setClientReady] = useState(false)
+  useEffect(() => { setClientReady(true) }, [])
   const [form, setForm] = useState(readContactDraft)
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
@@ -284,7 +286,8 @@ const Contact = () => {
         </ScrollReveal>
 
         <ScrollReveal delay={100} variant="scale">
-          <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={status === 'sending'}>
+          <form className="contact-form" method="post" onSubmit={handleSubmit} noValidate aria-busy={status === 'sending'}>
+            <noscript>This form needs JavaScript to send securely. Please use the email link beside it to send your enquiry.</noscript>
             {(preparedEnquiry || preparedSubject) && <aside className="contact-prepared-enquiry" aria-label="Prepared enquiry">
               {preparedSubject && <>
                 <p role="status">Your existing subject was kept.</p>
@@ -337,7 +340,7 @@ const Contact = () => {
               />
             </div>
 
-            <button className="button button-dark" type="submit" disabled={status === 'sending'}>
+            <button className="button button-dark" type="submit" disabled={!clientReady || status === 'sending'}>
               {status === 'sending' ? <Loader2 className="spin" size={18} /> : status === 'success' ? <CheckCircle2 size={18} /> : <Mail size={18} />}
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>

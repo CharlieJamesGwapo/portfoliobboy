@@ -52,11 +52,14 @@ try { installHealthReporting() } catch { /* Best effort only. */ }
 
 armEntranceAnimations()
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const application = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+if (root.dataset.prerendered === 'true') ReactDOM.hydrateRoot(root, application)
+else ReactDOM.createRoot(root).render(application)
 
 // Registered after render is queued, and the module itself waits for `load`
 // before touching the network — the worker only pays off on a repeat visit,

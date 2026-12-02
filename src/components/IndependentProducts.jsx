@@ -124,12 +124,13 @@ function productIdFromHash() {
 }
 
 export default function IndependentProducts() {
-  const [activeProductId, setActiveProductId] = useState(productIdFromHash)
+  const [activeProductId, setActiveProductId] = useState(independentProducts[0].id)
   const activeIndex = independentProducts.findIndex((product) => product.id === activeProductId)
   const activeProduct = independentProducts[activeIndex] || independentProducts[0]
 
   useEffect(() => {
     const syncProductFromUrl = () => setActiveProductId(productIdFromHash())
+    syncProductFromUrl()
     window.addEventListener('hashchange', syncProductFromUrl)
     window.addEventListener('popstate', syncProductFromUrl)
 

@@ -1,0 +1,100 @@
+{
+  "recorded_at_manila": "2026-12-02T14:26:47.407681+08:00",
+  "scope": "Public HTTP GET only; no browser rendering, authentication, private accounts or outreach. This does not establish indexing or crawler access.",
+  "observations": [
+    {
+      "url": "https://bboy.agency/",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.431012+00:00",
+      "status": 200,
+      "final_url": "https://bboy.agency/",
+      "title": [
+        "Charlie James Abejo | Lead Full-Stack Developer \u2014 AI, Web & Mobile"
+      ],
+      "json_ld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Charlie James Z. Abejo",
+          "url": "https://bboy.agency/",
+          "image": "https://bboy.agency/profile-2026.png",
+          "jobTitle": "Lead Full-Stack Developer | AI, Web & Mobile",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cebu City",
+            "addressRegion": "Cebu",
+            "addressCountry": "PH"
+          },
+          "knowsAbout": [
+            "AI application development",
+            "Full-stack engineering",
+            "Backend systems",
+            "API design",
+            "CRM integrations",
+            "Python",
+            "Go",
+            "React",
+            "Next.js",
+            ".NET"
+          ],
+          "email": "capstonee2@gmail.com",
+          "sameAs": [
+            "https://github.com/CharlieJamesGwapo",
+            "https://www.linkedin.com/in/charlie-james-abejo-2b625a3a5/"
+          ]
+        }
+      ],
+      "body_without_tags": ""
+    },
+    {
+      "url": "https://bboy.agency/robots.txt",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.431534+00:00",
+      "status": 200,
+      "final_url": "https://bboy.agency/robots.txt",
+      "title": [],
+      "robots_txt": "User-agent: *\nAllow: /\n\nSitemap: https://bboy.agency/sitemap.xml\n"
+    },
+    {
+      "url": "https://bboy.agency/blog",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.431745+00:00",
+      "status": 200,
+      "final_url": "https://bboy.agency/blog",
+      "title": [
+        "Engineering notes | Charlie Abejo"
+      ]
+    },
+    {
+      "url": "https://github.com/CharlieJamesGwapo",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.431936+00:00",
+      "status": 200,
+      "final_url": "https://github.com/CharlieJamesGwapo",
+      "title": [
+        "CharlieJamesGwapo (Charlie James Zapico Abejo) \u00b7 GitHub"
+      ],
+      "bio": [
+        "BBOY"
+      ],
+      "portfolio_domain_in_captured_markup": false,
+      "linkedin_identity_link_in_markup": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/charlie-james-abejo-2b625a3a5/",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.432120+00:00",
+      "error": "HTTP Error 999: <none>"
+    },
+    {
+      "url": "https://hasti.com.au/",
+      "method": "GET",
+      "fetched_at_utc": "2026-12-02T06:26:46.432303+00:00",
+      "status": 200,
+      "final_url": "https://hasti.com.au/",
+      "title": [
+        "Hasti \u2014 We call your leads in 60 seconds."
+      ]
+    }
+  ]
+}

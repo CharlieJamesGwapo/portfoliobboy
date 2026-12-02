@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-02",
+  "status": "before implementation",
+  "method": "Local Lighthouse CLI13.6.0 using installed Chrome, default simulated mobile settings; desktop preset noted separately. Lab samples, not field Core Web Vitals or rankings. CPU/network conditions mayvary.",
+  "pagespeed_api": "Public API returned429 quotaexceeded; no PSI/CrUX field results obtained.",
+  "runs": [
+    {
+      "sample": "home-mobile",
+      "url": "https://bboy.agency/",
+      "captured_at": "2026-12-02T06:24:13.571Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 63,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2847.209,
+      "tbt_ms": 3352.5,
+      "cls": 0,
+      "raw_report": "home-mobile.json",
+      "raw_report_sha256": "b174f243857ae209e25fdeb79f25cf9229f60f29047b3c802bb8d07b137a5de6"
+    },
+    {
+      "sample": "home-mobile-2",
+      "url": "https://bboy.agency/",
+      "captured_at": "2026-12-02T06:27:19.521Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 95,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2370.675,
+      "tbt_ms": 206.00000000000023,
+      "cls": 0,
+      "raw_report": "home-mobile-2.json",
+      "raw_report_sha256": "78c68ddc7b97aa121cc6b32ebc0ae85c96cf41175baecf7b3e6b7d8a7b0c7d34"
+    },
+    {
+      "sample": "home-mobile-3",
+      "url": "https://bboy.agency/",
+      "captured_at": "2026-12-02T06:27:32.301Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2545.968,
+      "tbt_ms": 36,
+      "cls": 0,
+      "raw_report": "home-mobile-3.json",
+      "raw_report_sha256": "728f97f22f0f9fe453e7133065e6e3a706e59085b3521c0d88e6edd87dd635a4"
+    },
+    {
+      "sample": "home-desktop",
+      "url": "https://bboy.agency/",
+      "captured_at": "2026-12-02T06:27:45.669Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 99,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 679.745,
+      "tbt_ms": 18,
+      "cls": 0,
+      "raw_report": "home-desktop.json",
+      "raw_report_sha256": "67eed4b19382eaa22dbc16a60b461f68c6c9dd7f7e8ad05b1c256bcea71c4111"
+    },
+    {
+      "sample": "zalio-mobile",
+      "url": "https://bboy.agency/projects/zalio-crm",
+      "captured_at": "2026-12-02T06:27:59.409Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 62,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 5259.3165,
+      "tbt_ms": 0,
+      "cls": 0.3499392466585662,
+      "raw_report": "zalio-mobile.json",
+      "raw_report_sha256": "a7096a87d9367e823a7bf325baa945418523072047fdc4c49ac6770750950d99"
+    },
+    {
+      "sample": "zalio-mobile-2",
+      "url": "https://bboy.agency/projects/zalio-crm",
+      "captured_at": "2026-12-02T06:33:59.944Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 81,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 4989.71,
+      "tbt_ms": 69,
+      "cls": 0,
+      "raw_report": "zalio-mobile-2.json",
+      "raw_report_sha256": "a805a7a565b2ffb20b95013538eb8299adf304dd4911f505cace537ccc0fa95d"
+    },
+    {
+      "sample": "zalio-mobile-3",
+      "url": "https://bboy.agency/projects/zalio-crm",
+      "captured_at": "2026-12-02T06:34:12.315Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 82,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 4986.3240000000005,
+      "tbt_ms": 0,
+      "cls": 0,
+      "raw_report": "zalio-mobile-3.json",
+      "raw_report_sha256": "c3ab84d09c7b27d71f846ccaf2ef94a145d5ec84d9ecfe30cbf3406960f4be4a"
+    },
+    {
+      "sample": "blog-freelancepath-mobile",
+      "url": "https://bboy.agency/blog/building-freelancepath",
+      "captured_at": "2026-12-02T06:28:13.576Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 77,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2711.14,
+      "tbt_ms": 33,
+      "cls": 0.3907110445832156,
+      "raw_report": "blog-freelancepath-mobile.json",
+      "raw_report_sha256": "9908b3f34c149010db8f50c37ae31420f7899ae2c15e803258ca96a21ddbb03c"
+    },
+    {
+      "sample": "blog-freelancepath-mobile-2",
+      "url": "https://bboy.agency/blog/building-freelancepath",
+      "captured_at": "2026-12-02T06:34:24.149Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2591.2675,
+      "tbt_ms": 24,
+      "cls": 0,
+      "raw_report": "blog-freelancepath-mobile-2.json",
+      "raw_report_sha256": "5cafa2a01d995d3fe2894d9be7398a4ab23e5e1b665bbd9fa70687902aab9ba8"
+    },
+    {
+      "sample": "blog-freelancepath-mobile-3",
+      "url": "https://bboy.agency/blog/building-freelancepath",
+      "captured_at": "2026-12-02T06:34:36.359Z",
+      "lighthouse_version": "13.6.0",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 2586.4265,
+      "tbt_ms": 30,
+      "cls": 0,
+      "raw_report": "blog-freelancepath-mobile-3.json",
+      "raw_report_sha256": "ac3f5753bb6b8758f8656017c8115ab1cc7af9078817c0fc1dc3b2353bab3483"
+    }
+  ],
+  "summaries": [
+    {
+      "url": "https://bboy.agency/",
+      "form_factor": "desktop",
+      "samples": 1,
+      "median_scores": {
+        "performance": 99,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "median_lcp_ms": 679.745,
+      "median_tbt_ms": 18,
+      "median_cls": 0,
+      "performance_range": [
+        99,
+        99
+      ],
+      "lcp_ms_range": [
+        679.745,
+        679.745
+      ],
+      "tbt_ms_range": [
+        18,
+        18
+      ],
+      "cls_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://bboy.agency/",
+      "form_factor": "mobile",
+      "samples": 3,
+      "median_scores": {
+        "performance": 95,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "median_lcp_ms": 2545.968,
+      "median_tbt_ms": 206.00000000000023,
+      "median_cls": 0,
+      "performance_range": [
+        63,
+        97
+      ],
+      "lcp_ms_range": [
+        2370.675,
+        2847.209
+      ],
+      "tbt_ms_range": [
+        36,
+        3352.5
+      ],
+      "cls_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://bboy.agency/blog/building-freelancepath",
+      "form_factor": "mobile",
+      "samples": 3,
+      "median_scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "median_lcp_ms": 2591.2675,
+      "median_tbt_ms": 30,
+      "median_cls": 0,
+      "performance_range": [
+        77,
+        97
+      ],
+      "lcp_ms_range": [
+        2586.4265,
+        2711.14
+      ],
+      "tbt_ms_range": [
+        24,
+        33
+      ],
+      "cls_range": [
+        0,
+        0.3907110445832156
+      ]
+    },
+    {
+      "url": "https://bboy.agency/projects/zalio-crm",
+      "form_factor": "mobile",
+      "samples": 3,
+      "median_scores": {
+        "performance": 81,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "median_lcp_ms": 4989.71,
+      "median_tbt_ms": 0,
+      "median_cls": 0,
+      "performance_range": [
+        62,
+        82
+      ],
+      "lcp_ms_range": [
+        4986.3240000000005,
+        5259.3165
+      ],
+      "tbt_ms_range": [
+        0,
+        69
+      ],
+      "cls_range": [
+        0,
+        0.3499392466585662
+      ]
+    }
+  ],
+  "after_results": null
+}

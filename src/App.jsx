@@ -29,6 +29,7 @@ const warmMusicPlayer = prefetchProps('music', loadMusicPlayer)
 const LabPage = lazy(() => import('./components/LabPage'))
 const ProjectsPage = lazy(() => import('./components/ProjectsPage'))
 const CaseStudyPage = lazy(() => import('./components/CaseStudyPage'))
+const ServicePage = lazy(() => import('./components/ServicePage'))
 const BlogPage = lazy(() => import('./components/BlogPage'))
 const BlogPostPage = lazy(() => import('./components/BlogPostPage'))
 
@@ -56,10 +57,21 @@ function RouteFocus({ pathname, hash }) {
   return null
 }
 
-function App() {
-  const route = usePortfolioRoute()
+function App({ initialRoute } = {}) {
+  const route = usePortfolioRoute(initialRoute)
   const isHome = route.pathname === '/'
+  useEffect(() => {
+    if (!isHome) return
+    // React adds text-separator comments to streamed HTML. Restore the
+    // existing client-rendered OneRide summary markup after hydration only.
+    document.querySelectorAll('#case-oneride .sr-only').forEach(element => {
+      for (const child of [...element.childNodes]) {
+        if (child.nodeType === 8 && child.nodeValue === ' ') child.remove()
+      }
+    })
+  }, [isHome])
   const caseMatch = route.pathname.match(/^\/projects\/([^/]+)$/)
+  const serviceMatch = route.pathname.match(/^\/services\/([^/]+)$/)
   const postMatch = route.pathname.match(/^\/blog\/([^/]+)$/)
   const [showTop, setShowTop] = useState(false)
   const [musicOpen, setMusicOpen] = useState(false)
@@ -265,7 +277,7 @@ function App() {
     <div className="site-shell">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
-      <Navbar key={route.pathname} />
+      <Navbar key={route.pathname} pathname={route.pathname} />
       <main id="main-content" tabIndex={-1}
         onPointerDownCapture={(event) => { pointerFocusTargetRef.current = event.target }}
         onPointerUpCapture={() => { pointerFocusTargetRef.current = null }}
@@ -299,6 +311,7 @@ function App() {
               : caseMatch ? <CaseStudyPage slug={caseMatch[1]} />
               : route.pathname === '/blog' ? <BlogPage />
               : postMatch ? <BlogPostPage slug={postMatch[1]} />
+              : serviceMatch ? <ServicePage slug={serviceMatch[1]} />
                 : <section className="page-container route-not-found"><h1>Page not found.</h1><p>Explore the portfolio or browse the project collection.</p><a className="button button-primary" href="/">Back to the portfolio</a></section>}
           <RouteFocus pathname={route.pathname} hash={route.hash} />
         </Suspense>}

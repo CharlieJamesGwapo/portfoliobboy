@@ -1,0 +1,462 @@
+{
+  "project": {
+    "id": "one-ride-balingasag",
+    "categories": [
+      "Mobile",
+      "Full Stack",
+      "Backend",
+      "API"
+    ],
+    "title": "One Ride Balingasag (OMJI)",
+    "eyebrow": "Started Apr 2026 · Live on Google Play · Balingasag",
+    "overview": "A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.",
+    "context": "Passengers, riders, families, and local stores need one service for transport, parcel delivery, scheduled pickup, and local shopping.",
+    "implementation": "React Native mobile delivery backed by a Go and Gin API, PostgreSQL data, real-time WebSocket tracking, maps, plus React web and admin clients.",
+    "architecture": [
+      "React Native + Expo",
+      "React + TypeScript web",
+      "Go + Gin API",
+      "PostgreSQL + GORM",
+      "JWT authentication",
+      "Maps + WebSockets"
+    ],
+    "features": [
+      "Pasugo delivery",
+      "Pasundo motorcycle ride booking",
+      "Pasabay ride sharing",
+      "Local store delivery",
+      "Live tracking and fare estimates",
+      "Rider, store, and admin operations"
+    ],
+    "engineering": "OTP and JWT authentication, distance-based fares, scheduled and recurring bookings, real-time rider tracking, multiple payment methods, ratings, SOS, and operational dashboards.",
+    "delivered": "A live Google Play customer app supported by rider, store, web, and administrative workflows for the Balingasag service area.",
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Go",
+      "Gin",
+      "PostgreSQL",
+      "GORM",
+      "WebSockets"
+    ],
+    "url": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en",
+    "private": true
+  },
+  "caseStudy": {
+    "slug": "oneride",
+    "projectId": "one-ride-balingasag",
+    "selectedId": "oneride",
+    "story": {
+      "headline": "One local service. Connected customer, rider and operations workflows.",
+      "introduction": "OneRide brings motorcycle ride booking, parcel delivery, ride sharing and local-store orders together for Balingasag. My work connects the mobile experience with the API, web clients and administrative tools behind it.",
+      "contributions": [
+        {
+          "title": "Customer and rider experiences",
+          "text": "Built mobile workflows with React Native and Expo, including maps, fare estimates, scheduled and recurring bookings."
+        },
+        {
+          "title": "The API and data layer",
+          "text": "Built the Go/Gin backend with PostgreSQL and GORM, using OTP and JWT authentication and WebSockets for rider tracking."
+        },
+        {
+          "title": "Web and daily operations",
+          "text": "Built React and TypeScript web and administrative workflows alongside rider and store operations, payments, ratings and SOS features."
+        }
+      ],
+      "walkthrough": [
+        {
+          "id": "home",
+          "label": "Home",
+          "src": "/projects/oneride/official-screen-01.webp",
+          "alt": "OneRide official Google Play screenshot 1 showing the customer home screen",
+          "title": "A shared starting point",
+          "detail": "The home screen brings store discovery, transport and delivery entry points into one customer workspace.",
+          "observation": "Visible here: store cards, a destination prompt and the service area."
+        },
+        {
+          "id": "stores",
+          "label": "Stores",
+          "src": "/projects/oneride/official-screen-02.webp",
+          "alt": "OneRide official Google Play screenshot 2 showing the stores screen",
+          "title": "Find a local store",
+          "detail": "Customers can browse categories and scan featured and nearby stores before opening a store.",
+          "observation": "Visible here: category filters, store search, ratings and open-state labels. Values are those shown in the published screenshot."
+        },
+        {
+          "id": "orders",
+          "label": "Orders",
+          "src": "/projects/oneride/official-screen-03.webp",
+          "alt": "OneRide official Google Play screenshot 3 showing the orders screen",
+          "title": "Keep orders in view",
+          "detail": "The orders screen groups ongoing, completed and cancelled orders. This published image shows the empty state before an order is placed.",
+          "observation": "Visible here: order-status filters and the no-active-orders state. A live trip is not shown."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Published customer app",
+          "detail": "The Android app is publicly listed on Google Play. The listing describes ride booking, delivery, ride sharing, local stores and GPS tracking.",
+          "href": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en",
+          "label": "View the Google Play listing"
+        },
+        {
+          "title": "Public product website",
+          "detail": "The product site explains the service flows and currently labels the offering as beta testing in Balingasag.",
+          "href": "https://landing-oneride.vercel.app/",
+          "label": "Explore the public website"
+        }
+      ],
+      "checkedAt": "27 November 2026"
+    },
+    "responsibilities": [
+      "Customer and rider experiences: Built mobile workflows with React Native and Expo, including maps, fare estimates, scheduled and recurring bookings.",
+      "The API and data layer: Built the Go/Gin backend with PostgreSQL and GORM, using OTP and JWT authentication and WebSockets for rider tracking.",
+      "Web and daily operations: Built React and TypeScript web and administrative workflows alongside rider and store operations, payments, ratings and SOS features."
+    ],
+    "role": "Full-stack & mobile development",
+    "architecture": [
+      "React Native + Expo customer app",
+      "React + TypeScript web and admin clients",
+      "Go + Gin API",
+      "PostgreSQL + GORM",
+      "JWT authentication and OTP",
+      "Maps + WebSocket rider tracking"
+    ],
+    "architectureFlows": [
+      {
+        "label": "Customer request and live trip",
+        "stages": [
+          "Customer / rider apps",
+          "Go + Gin API",
+          "PostgreSQL + WebSockets"
+        ]
+      }
+    ],
+    "implementationDecision": "React Native and Expo cover customer and rider workflows, with React web and admin tools alongside a Go/Gin API and PostgreSQL. WebSockets carry live rider tracking.",
+    "workflows": [
+      "Pasugo parcel delivery",
+      "Pasundo motorcycle ride booking",
+      "Pasabay ride sharing",
+      "Local-store orders",
+      "Fare estimates, maps, live tracking, and recurring bookings"
+    ],
+    "engineeringChallenges": "One service combines rides, delivery, scheduled pickup, and local-store orders across customer, rider, store, and administration workflows. Live tracking and distance-based fares need to stay connected to the trip lifecycle.",
+    "securityReliability": "The platform uses OTP and JWT authentication. The documented customer and rider workflows include payment methods, ratings, SOS, and operational dashboards.",
+    "outcome": "A live Google Play customer app supported by rider, store, web, and administrative workflows for the Balingasag service area.",
+    "status": "Live on Google Play · Client source code private",
+    "links": [
+      {
+        "id": "oneride-app",
+        "label": "Open OneRide on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en"
+      },
+      {
+        "id": "oneride-site",
+        "label": "Visit the OneRide product website",
+        "href": "https://landing-oneride.vercel.app/"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "home",
+        "label": "Home",
+        "src": "/projects/oneride/official-screen-01.webp",
+        "alt": "OneRide official Google Play screenshot 1 showing the customer home screen"
+      },
+      {
+        "id": "stores",
+        "label": "Stores",
+        "src": "/projects/oneride/official-screen-02.webp",
+        "alt": "OneRide official Google Play screenshot 2 showing the stores screen"
+      },
+      {
+        "id": "orders",
+        "label": "Orders",
+        "src": "/projects/oneride/official-screen-03.webp",
+        "alt": "OneRide official Google Play screenshot 3 showing the orders screen"
+      }
+    ],
+    "screenshotSource": {
+      "label": "Official Google Play screenshots",
+      "href": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en"
+    },
+    "mediaCaption": "Official Google Play screenshots · customer app",
+    "id": "oneride",
+    "title": "OneRide Balingasag",
+    "overview": "Transport, delivery and local shopping in one working platform.",
+    "problem": "Passengers, riders, families, and local stores need one service for transport, parcel delivery, scheduled pickup, and local shopping.",
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Go",
+      "Gin",
+      "PostgreSQL",
+      "GORM",
+      "WebSockets"
+    ],
+    "categories": [
+      "Mobile",
+      "Full Stack",
+      "Backend",
+      "API"
+    ],
+    "features": [
+      "Pasugo delivery",
+      "Pasundo motorcycle ride booking",
+      "Pasabay ride sharing",
+      "Local store delivery",
+      "Live tracking and fare estimates",
+      "Rider, store, and admin operations"
+    ],
+    "mediaProduct": null,
+    "image": null,
+    "imageAlt": null,
+    "proof": "Published Android app · client source code private"
+  },
+  "preview": {
+    "projectId": "one-ride-balingasag",
+    "sourceLabel": "Google Play listing",
+    "sourceUrl": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en",
+    "screenshots": [
+      {
+        "id": "home",
+        "label": "Home",
+        "src": "/projects/oneride/official-screen-01.webp",
+        "alt": "OneRide official Google Play screenshot 1 showing the customer home screen"
+      },
+      {
+        "id": "stores",
+        "label": "Stores",
+        "src": "/projects/oneride/official-screen-02.webp",
+        "alt": "OneRide official Google Play screenshot 2 showing the stores screen"
+      },
+      {
+        "id": "orders",
+        "label": "Orders",
+        "src": "/projects/oneride/official-screen-03.webp",
+        "alt": "OneRide official Google Play screenshot 3 showing the orders screen"
+      }
+    ]
+  },
+  "story": {
+    "headline": "One local service. Connected customer, rider and operations workflows.",
+    "introduction": "OneRide brings motorcycle ride booking, parcel delivery, ride sharing and local-store orders together for Balingasag. My work connects the mobile experience with the API, web clients and administrative tools behind it.",
+    "contributions": [
+      {
+        "title": "Customer and rider experiences",
+        "text": "Built mobile workflows with React Native and Expo, including maps, fare estimates, scheduled and recurring bookings."
+      },
+      {
+        "title": "The API and data layer",
+        "text": "Built the Go/Gin backend with PostgreSQL and GORM, using OTP and JWT authentication and WebSockets for rider tracking."
+      },
+      {
+        "title": "Web and daily operations",
+        "text": "Built React and TypeScript web and administrative workflows alongside rider and store operations, payments, ratings and SOS features."
+      }
+    ],
+    "walkthrough": [
+      {
+        "id": "home",
+        "label": "Home",
+        "src": "/projects/oneride/official-screen-01.webp",
+        "alt": "OneRide official Google Play screenshot 1 showing the customer home screen",
+        "title": "A shared starting point",
+        "detail": "The home screen brings store discovery, transport and delivery entry points into one customer workspace.",
+        "observation": "Visible here: store cards, a destination prompt and the service area."
+      },
+      {
+        "id": "stores",
+        "label": "Stores",
+        "src": "/projects/oneride/official-screen-02.webp",
+        "alt": "OneRide official Google Play screenshot 2 showing the stores screen",
+        "title": "Find a local store",
+        "detail": "Customers can browse categories and scan featured and nearby stores before opening a store.",
+        "observation": "Visible here: category filters, store search, ratings and open-state labels. Values are those shown in the published screenshot."
+      },
+      {
+        "id": "orders",
+        "label": "Orders",
+        "src": "/projects/oneride/official-screen-03.webp",
+        "alt": "OneRide official Google Play screenshot 3 showing the orders screen",
+        "title": "Keep orders in view",
+        "detail": "The orders screen groups ongoing, completed and cancelled orders. This published image shows the empty state before an order is placed.",
+        "observation": "Visible here: order-status filters and the no-active-orders state. A live trip is not shown."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Published customer app",
+        "detail": "The Android app is publicly listed on Google Play. The listing describes ride booking, delivery, ride sharing, local stores and GPS tracking.",
+        "href": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en",
+        "label": "View the Google Play listing"
+      },
+      {
+        "title": "Public product website",
+        "detail": "The product site explains the service flows and currently labels the offering as beta testing in Balingasag.",
+        "href": "https://landing-oneride.vercel.app/",
+        "label": "Explore the public website"
+      }
+    ],
+    "checkedAt": "27 November 2026"
+  },
+  "metadata": {
+    "pathname": "/projects/oneride",
+    "title": "One Ride Balingasag (OMJI) — Engineering case study | Charlie Abejo",
+    "description": "A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.",
+    "projectTitle": "One Ride Balingasag (OMJI)"
+  },
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "One Ride Balingasag (OMJI)",
+    "description": "A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.",
+    "url": "https://bboy.agency/projects/oneride",
+    "author": {
+      "@type": "Person",
+      "name": "Charlie James Z. Abejo",
+      "url": "https://bboy.agency"
+    }
+  },
+  "blog": {
+    "slug": "building-oneride-balingasag",
+    "title": "Building OneRide: rides, deliveries and local stores in one app for Balingasag",
+    "description": "How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.",
+    "published": "2026-11-29",
+    "tags": [
+      "Mobile",
+      "React Native",
+      "Go",
+      "Real-time tracking"
+    ],
+    "relatedCaseStudy": "/projects/oneride",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "OneRide is a transport and errands service for Balingasag, a town in Misamis Oriental. Its customer app is live on Google Play. I started building it in April 2026, and my work connects the mobile apps with the API, the web clients and the administrative tools behind them. This post explains how the pieces fit together."
+      },
+      {
+        "type": "h2",
+        "text": "One app instead of four"
+      },
+      {
+        "type": "p",
+        "text": "Passengers, riders, families and local stores need transport, parcel delivery, scheduled pickups and local shopping. OneRide puts all of that into one service:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pasundo: book a motorcycle ride.",
+          "Pasugo: send a parcel or have something delivered.",
+          "Pasabay: share a ride.",
+          "Local-store orders: browse nearby stores and order for delivery."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each service has the same basic needs: an address on a map, a fare, a rider, a trip that changes state, and a record the customer can come back to. That shared shape is what makes it practical to run them as one platform."
+      },
+      {
+        "type": "h2",
+        "text": "What the customer sees"
+      },
+      {
+        "type": "p",
+        "text": "These are the official screenshots from the Google Play listing. They show the customer app, not a simulated live trip."
+      },
+      {
+        "type": "screens"
+      },
+      {
+        "type": "h2",
+        "text": "The architecture"
+      },
+      {
+        "type": "list",
+        "items": [
+          "React Native and Expo for the customer and rider apps.",
+          "React and TypeScript for the web and administrative clients.",
+          "A Go and Gin API as the single backend for every client.",
+          "PostgreSQL with GORM for the data layer.",
+          "OTP and JWT for sign-in and authentication.",
+          "Maps for addresses and routes, and WebSockets for live rider tracking."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Every client, from the customer app to the admin dashboard, talks to the same API. That keeps the business rules for bookings, fares and orders in one place instead of copying them into each app."
+      },
+      {
+        "type": "h2",
+        "text": "Keeping live tracking tied to the trip"
+      },
+      {
+        "type": "p",
+        "text": "The hardest part of a service like this is that rides, deliveries, scheduled pickups and store orders all run through customer, rider, store and admin workflows at once. Live tracking and distance-based fares have to stay connected to the trip they belong to."
+      },
+      {
+        "type": "p",
+        "text": "Rider locations travel over WebSockets, so the customer’s map updates while the trip is in progress, without the app repeatedly asking the server for new positions. Fares are estimated from distance before the customer books, and bookings can also be scheduled ahead or set to recur."
+      },
+      {
+        "type": "h2",
+        "text": "Everything around the trip"
+      },
+      {
+        "type": "p",
+        "text": "A trip is only one part of running the service. The platform also covers:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Multiple payment methods.",
+          "Ratings after a trip or order.",
+          "An SOS feature for safety.",
+          "Rider and store operations, plus dashboards for the people running the service day to day."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What I would tell another team"
+      },
+      {
+        "type": "list",
+        "items": [
+          "If several services share the same shape (a map, a fare, a rider and a status), build that shape once and let each service add only what is different.",
+          "Put one API in front of every client, so the mobile apps and the admin tools can never disagree about the rules.",
+          "Treat live tracking as part of the trip lifecycle, not a separate feature bolted on top.",
+          "The operations side (rider, store and admin tools) is as much of the product as the customer app."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The public website currently describes OneRide as being in beta testing in Balingasag. You can install the customer app from Google Play or read the full case study on this site."
+      }
+    ],
+    "links": [
+      {
+        "label": "Get OneRide on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en",
+        "external": true
+      },
+      {
+        "label": "Read the OneRide case study",
+        "href": "/projects/oneride"
+      },
+      {
+        "label": "Visit the OneRide website",
+        "href": "https://landing-oneride.vercel.app/",
+        "external": true
+      }
+    ]
+  },
+  "blogMetadata": {
+    "pathname": "/blog/building-oneride-balingasag",
+    "title": "Building OneRide: rides, deliveries and local stores in one app for Balingasag | Charlie Abejo",
+    "description": "How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.",
+    "articleTitle": "Building OneRide: rides, deliveries and local stores in one app for Balingasag",
+    "published": "2026-11-29"
+  }
+}

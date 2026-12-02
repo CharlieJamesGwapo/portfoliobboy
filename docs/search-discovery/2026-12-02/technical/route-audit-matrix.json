@@ -1,0 +1,994 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "html_bytes": 6547,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": false,
+    "meta_title_matches_title": true,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person"
+    ],
+    "jsonld_ids": [
+      null
+    ]
+  },
+  {
+    "path": "/projects",
+    "status": 200,
+    "html_bytes": 6568,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person"
+    ],
+    "jsonld_ids": [
+      null
+    ]
+  },
+  {
+    "path": "/lab",
+    "status": 200,
+    "html_bytes": 6472,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/lab"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person"
+    ],
+    "jsonld_ids": [
+      null
+    ]
+  },
+  {
+    "path": "/projects/alex-hasti",
+    "status": 200,
+    "html_bytes": 6895,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/alex-hasti"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/zalio-crm",
+    "status": 200,
+    "html_bytes": 6929,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/zalio-crm"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/autoflow-ai-pro",
+    "status": 200,
+    "html_bytes": 6933,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/autoflow-ai-pro"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/easyappy",
+    "status": 200,
+    "html_bytes": 6817,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/easyappy"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/bboy",
+    "status": 200,
+    "html_bytes": 6881,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/bboy"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/agentforge",
+    "status": 200,
+    "html_bytes": 6925,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/agentforge"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/contextpilot",
+    "status": 200,
+    "html_bytes": 7117,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/contextpilot"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/oneride",
+    "status": 200,
+    "html_bytes": 6993,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/oneride"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/omji-billing",
+    "status": 200,
+    "html_bytes": 7125,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/omji-billing"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/fitness-crm",
+    "status": 200,
+    "html_bytes": 7089,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/fitness-crm"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/fintech-lending",
+    "status": 200,
+    "html_bytes": 7141,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/fintech-lending"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/moist-alumni",
+    "status": 200,
+    "html_bytes": 6877,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/moist-alumni"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/filtra-pos",
+    "status": 200,
+    "html_bytes": 6869,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/filtra-pos"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/ecycle-hub",
+    "status": 200,
+    "html_bytes": 6881,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/ecycle-hub"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/mobile-booking",
+    "status": 200,
+    "html_bytes": 7057,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/mobile-booking"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/scale-with-accounting",
+    "status": 200,
+    "html_bytes": 7025,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/scale-with-accounting"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/st-john-baptist",
+    "status": 200,
+    "html_bytes": 6985,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/st-john-baptist"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/freelancepath",
+    "status": 200,
+    "html_bytes": 7161,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/freelancepath"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/idealink",
+    "status": 200,
+    "html_bytes": 6949,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/idealink"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/projects/zero-to-hero-dev",
+    "status": 200,
+    "html_bytes": 6981,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/projects/zero-to-hero-dev"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "CreativeWork"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog",
+    "status": 200,
+    "html_bytes": 6424,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person"
+    ],
+    "jsonld_ids": [
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-freelancepath",
+    "status": 200,
+    "html_bytes": 7580,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-freelancepath"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-zero-to-hero-dev",
+    "status": 200,
+    "html_bytes": 7628,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-zero-to-hero-dev"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-idealink-student-feedback",
+    "status": 200,
+    "html_bytes": 7608,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-idealink-student-feedback"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-librewry-bistro-pos",
+    "status": 200,
+    "html_bytes": 7356,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-librewry-bistro-pos"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-moist-alumni-tracking-system",
+    "status": 200,
+    "html_bytes": 7664,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-moist-alumni-tracking-system"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-my-portfolio-website",
+    "status": 200,
+    "html_bytes": 7588,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-my-portfolio-website"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-massage-booking-app",
+    "status": 200,
+    "html_bytes": 7388,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-massage-booking-app"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-jolly-ride-app",
+    "status": 200,
+    "html_bytes": 7532,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-jolly-ride-app"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-ecycle-hub",
+    "status": 200,
+    "html_bytes": 7532,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-ecycle-hub"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-filtra-coffee-pos",
+    "status": 200,
+    "html_bytes": 7592,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-filtra-coffee-pos"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/rooche-digital-client-dashboards",
+    "status": 200,
+    "html_bytes": 7568,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/rooche-digital-client-dashboards"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-omji-internet-billing",
+    "status": 200,
+    "html_bytes": 7576,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-omji-internet-billing"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/modernising-super-deal-lending-platform",
+    "status": 200,
+    "html_bytes": 7492,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/modernising-super-deal-lending-platform"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-zalio-crm",
+    "status": 200,
+    "html_bytes": 7392,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-zalio-crm"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-oneride-balingasag",
+    "status": 200,
+    "html_bytes": 7476,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-oneride-balingasag"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  },
+  {
+    "path": "/blog/building-alex-ai-voice-agent",
+    "status": 200,
+    "html_bytes": 7400,
+    "h1_count": 0,
+    "a_count": 0,
+    "main_count": 0,
+    "root_inner_bytes": 0,
+    "canonical": [
+      "https://bboy.agency/blog/building-alex-ai-voice-agent"
+    ],
+    "robots": "index, follow",
+    "description_matches_source": true,
+    "meta_title_matches_title": false,
+    "og_type": "website",
+    "og_image": "https://bboy.agency/social-preview.jpg",
+    "jsonld_types": [
+      "Person",
+      "BlogPosting"
+    ],
+    "jsonld_ids": [
+      null,
+      null
+    ]
+  }
+]

@@ -38,12 +38,13 @@ const initialTab = () => {
 // inactive one is `hidden`) so prerendered HTML, search engines, and the
 // transcripts keep every recording, and switching never re-downloads audio.
 export default function VoiceStudioTabs() {
-  const [active, setActive] = useState(initialTab)
+  const [active, setActive] = useState('accents')
   const tabRefs = useRef([])
   const panelRefs = useRef({})
 
   useEffect(() => {
     const onHash = () => { if (window.location.hash === MULTILINGUAL_HASH) setActive('multilingual') }
+    setActive(initialTab())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])

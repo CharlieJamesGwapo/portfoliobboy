@@ -1,0 +1,254 @@
+[
+  {
+    "pathname": "/",
+    "title": "Charlie James Abejo | Lead Full-Stack Developer \u2014 AI, Web & Mobile",
+    "description": "Lead full-stack developer in Cebu City building AI voice agents, CRM platforms, reliable APIs, and web, mobile, and desktop products."
+  },
+  {
+    "pathname": "/projects",
+    "title": "Projects & engineering case studies | Charlie Abejo",
+    "description": "Explore Charlie Abejo\u2019s client platforms, independent products, and engineering case studies across AI, mobile, desktop, web, and backend systems."
+  },
+  {
+    "pathname": "/lab",
+    "title": "Charlie\u2019s Arcade \u2014 Interactive engineering lab",
+    "description": "Nine playable canvas, keyboard, touch, and WebGL experiments, loaded separately from Charlie Abejo\u2019s professional portfolio."
+  },
+  {
+    "pathname": "/projects/alex-hasti",
+    "title": "Alex / Hasti \u2014 AI voice engineering | Charlie Abejo",
+    "description": "Voice runtime, callback experience, LiveKit Agents, Twilio SIP, consent-aware intake, and durable CRM handoff.",
+    "projectTitle": "Alex / Hasti"
+  },
+  {
+    "pathname": "/projects/zalio-crm",
+    "title": "Zalio CRM \u2014 Engineering case study | Charlie Abejo",
+    "description": "Lead inbox, forms, omnichannel conversations, retention workflows, calling, and calendar booking in the Zalio CRM module.",
+    "projectTitle": "Zalio CRM"
+  },
+  {
+    "pathname": "/projects/autoflow-ai-pro",
+    "title": "AutoFlow AI Pro \u2014 Engineering case study | Charlie Abejo",
+    "description": "A personal mobile productivity and automation product for turning repeatable routines into reusable workflows.",
+    "projectTitle": "AutoFlow AI Pro"
+  },
+  {
+    "pathname": "/projects/easyappy",
+    "title": "EasyAppy \u2014 Engineering case study | Charlie Abejo",
+    "description": "A local-first macOS workspace for tracking job applications, interview plans, and hiring email.",
+    "projectTitle": "EasyAppy"
+  },
+  {
+    "pathname": "/projects/bboy",
+    "title": "BBOY \u2014 Engineering case study | Charlie Abejo",
+    "description": "A native macOS AI assistant that coordinates software work through specialist agents, local tools, and voice workflows.",
+    "projectTitle": "BBOY"
+  },
+  {
+    "pathname": "/projects/agentforge",
+    "title": "AgentForge \u2014 Engineering case study | Charlie Abejo",
+    "description": "A provider-neutral, local-first command-line toolkit for planning and carrying out bounded software workflows with AI.",
+    "projectTitle": "AgentForge"
+  },
+  {
+    "pathname": "/projects/contextpilot",
+    "title": "ContextPilot \u2014 Engineering case study | Charlie Abejo",
+    "description": "A local-first coding context companion for retrieving focused project context, compacting prompts, and carrying useful session notes into the next coding session.",
+    "projectTitle": "ContextPilot"
+  },
+  {
+    "pathname": "/projects/oneride",
+    "title": "One Ride Balingasag (OMJI) \u2014 Engineering case study | Charlie Abejo",
+    "description": "A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.",
+    "projectTitle": "One Ride Balingasag (OMJI)"
+  },
+  {
+    "pathname": "/projects/omji-billing",
+    "title": "OMJI Internet Access & Billing System \u2014 Engineering case study | Charlie Abejo",
+    "description": "An internet access and billing operations system covering customer sessions, vouchers, stations, reports, and role-based administration.",
+    "projectTitle": "OMJI Internet Access & Billing System"
+  },
+  {
+    "pathname": "/projects/fitness-crm",
+    "title": "Enterprise CRM Platform \u2014 Engineering case study | Charlie Abejo",
+    "description": "An enterprise CRM platform for an Australian client, unifying member data, subscriptions, payments, visits, retention, and browser-based calling.",
+    "projectTitle": "Enterprise CRM Platform"
+  },
+  {
+    "pathname": "/projects/fintech-lending",
+    "title": "Fintech Lending Platform Modernization \u2014 Engineering case study | Charlie Abejo",
+    "description": "Regulated platform migration spanning Go and Node.js services, .NET standardization, AWS Lambda workflows, and partner-system integrations.",
+    "projectTitle": "Fintech Lending Platform Modernization"
+  },
+  {
+    "pathname": "/projects/moist-alumni",
+    "title": "MOIST Alumni Tracking System \u2014 Engineering case study | Charlie Abejo",
+    "description": "A secure alumni registration, profile, records, and administrative reporting platform.",
+    "projectTitle": "MOIST Alumni Tracking System"
+  },
+  {
+    "pathname": "/projects/filtra-pos",
+    "title": "Filtra Coffee POS \u2014 Engineering case study | Charlie Abejo",
+    "description": "A daily-use POS covering sales, payments, inventory, and reporting with containerized deployment.",
+    "projectTitle": "Filtra Coffee POS"
+  },
+  {
+    "pathname": "/projects/ecycle-hub",
+    "title": "E-Cycle Hub \u2014 Engineering case study | Charlie Abejo",
+    "description": "Waste-pickup scheduling with real-time updates, webhook integrations, and a Go API on serverless Postgres.",
+    "projectTitle": "E-Cycle Hub"
+  },
+  {
+    "pathname": "/projects/mobile-booking",
+    "title": "Jolly Ride & Massage Booking Apps \u2014 Engineering case study | Charlie Abejo",
+    "description": "React Native and native Android booking experiences with Firebase authentication, real-time data, and push notifications.",
+    "projectTitle": "Jolly Ride & Massage Booking Apps"
+  },
+  {
+    "pathname": "/projects/scale-with-accounting",
+    "title": "Scale With Accounting \u2014 Engineering case study | Charlie Abejo",
+    "description": "An accounting-services website with partner inquiries, training and coaching, and student payment verification workflows.",
+    "projectTitle": "Scale With Accounting"
+  },
+  {
+    "pathname": "/projects/st-john-baptist",
+    "title": "St. John Baptist High School \u2014 Engineering case study | Charlie Abejo",
+    "description": "A school operations system combining RFID attendance, administrator, student, and parent portals, and reports.",
+    "projectTitle": "St. John Baptist High School"
+  },
+  {
+    "pathname": "/projects/freelancepath",
+    "title": "FreelancePath \u2014 Engineering case study | Charlie Abejo",
+    "description": "A local-first career learning workspace for aspiring virtual assistants and freelancers, with structured lessons, career exploration, guided practice, and exportable work.",
+    "projectTitle": "FreelancePath"
+  },
+  {
+    "pathname": "/projects/idealink",
+    "title": "IdeaLink \u2014 Engineering case study | Charlie Abejo",
+    "description": "A student feedback platform for ASCB with office-specific moderation workflows, audit records, reports, and email notifications.",
+    "projectTitle": "IdeaLink"
+  },
+  {
+    "pathname": "/projects/zero-to-hero-dev",
+    "title": "ZERO \u2192 HERO DEV \u2014 Engineering case study | Charlie Abejo",
+    "description": "A developer learning platform with structured paths, browser-based coding practice, project briefs, and local progress.",
+    "projectTitle": "ZERO \u2192 HERO DEV"
+  },
+  {
+    "pathname": "/blog",
+    "title": "Engineering notes | Charlie Abejo",
+    "description": "Write-ups on the AI voice agents, CRMs and apps Charlie Abejo builds: architecture, trade-offs and lessons from shipping them."
+  },
+  {
+    "pathname": "/blog/building-freelancepath",
+    "title": "Building FreelancePath: a free, local-first workspace for aspiring freelancers | Charlie Abejo",
+    "description": "How FreelancePath gives aspiring virtual assistants and freelancers lessons, career exploration, practice challenges and document generators with no account, database or paid API, using Next.js, localStorage and a PWA.",
+    "articleTitle": "Building FreelancePath: a free, local-first workspace for aspiring freelancers",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-zero-to-hero-dev",
+    "title": "Building ZERO \u2192 HERO DEV: a coding curriculum that runs in the browser with no account | Charlie Abejo",
+    "description": "How ZERO \u2192 HERO DEV runs Python exercises in the browser with Pyodide and Web Workers, keeps progress local with JSON backups, organises its curriculum in MDX, and offers AI learning guides that make no model calls.",
+    "articleTitle": "Building ZERO \u2192 HERO DEV: a coding curriculum that runs in the browser with no account",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-idealink-student-feedback",
+    "title": "Building IdeaLink: student feedback that reaches the right office | Charlie Abejo",
+    "description": "How IdeaLink routes student feedback at Andres Soriano Colleges of Bislig to the Admin, Registrar and Finance offices, with weekly submission limits, audit records, reports and email notifications, on React, Go and PostgreSQL.",
+    "articleTitle": "Building IdeaLink: student feedback that reaches the right office",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-librewry-bistro-pos",
+    "title": "Building the Librewry Bistro POS: a simple caf\u00e9 system done well | Charlie Abejo",
+    "description": "How I built a role-aware caf\u00e9 point-of-sale system for orders, inventory and sales reporting with PHP and MySQL, and why a deliberately simple stack was the right call.",
+    "articleTitle": "Building the Librewry Bistro POS: a simple caf\u00e9 system done well",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-moist-alumni-tracking-system",
+    "title": "Building the MOIST Alumni Tracking System: roles, audit trails and OTP for sensitive records | Charlie Abejo",
+    "description": "How I built a Laravel and MySQL platform for alumni registration, profiles and administrative reporting, with role-based access, audit trails and one-time codes over SMS and email for sensitive account actions.",
+    "articleTitle": "Building the MOIST Alumni Tracking System: roles, audit trails and OTP for sensitive records",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-my-portfolio-website",
+    "title": "From a first portfolio to this one: treating a personal site like a product | Charlie Abejo",
+    "description": "What my 2021 portfolio taught me, and how this site is built now: a React and Vite single-page app with prerendered metadata for every route, automated tests, scheduled health checks and a bot-protected contact form.",
+    "articleTitle": "From a first portfolio to this one: treating a personal site like a product",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-massage-booking-app",
+    "title": "Building a native Android app for booking massage services | Charlie Abejo",
+    "description": "How I built a native Android app for discovering and booking massage services with Java, Kotlin and Firebase, and why appointment booking is a different problem from live ride booking.",
+    "articleTitle": "Building a native Android app for booking massage services",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-jolly-ride-app",
+    "title": "Building Jolly Ride: designing a ride-booking app around its states | Charlie Abejo",
+    "description": "How I built the Jolly Ride booking app for iOS and Android with React Native and Supabase, why the screens were designed around trip states, and what moving from native Android to one cross-platform codebase changed.",
+    "articleTitle": "Building Jolly Ride: designing a ride-booking app around its states",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-ecycle-hub",
+    "title": "Building E-Cycle Hub: keeping e-waste collection status live with Go, WebSockets and webhooks | Charlie Abejo",
+    "description": "How E-Cycle Hub connects e-waste registration, pickup scheduling and collection status through a Go API on Neon serverless Postgres, with WebSockets and webhooks keeping every client up to date.",
+    "articleTitle": "Building E-Cycle Hub: keeping e-waste collection status live with Go, WebSockets and webhooks",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-filtra-coffee-pos",
+    "title": "Building the Filtra Coffee POS: one workflow from checkout to reporting | Charlie Abejo",
+    "description": "How I built a point-of-sale system that store staff used every day for sales, payments, inventory and reporting, with a Go backend, Next.js and Vue interfaces, PostgreSQL and Docker, and what changed from my first caf\u00e9 POS.",
+    "articleTitle": "Building the Filtra Coffee POS: one workflow from checkout to reporting",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/rooche-digital-client-dashboards",
+    "title": "Three practices from building client dashboards at Rooche Digital | Charlie Abejo",
+    "description": "What I relied on while building dashboards and backend services for Rooche Digital clients: contract-first FastAPI services, row-level security with Supabase and Firebase, and preview deploys with pytest quality gates.",
+    "articleTitle": "Three practices from building client dashboards at Rooche Digital",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-omji-internet-billing",
+    "title": "Building OMJI: internet access and billing for cafes, hotspots and small ISPs | Charlie Abejo",
+    "description": "How the OMJI billing system handles prepaid sessions, vouchers, per-station usage and reports, and how it talks to MikroTik routers across branches through a WireGuard hub without exposing them to the internet.",
+    "articleTitle": "Building OMJI: internet access and billing for cafes, hotspots and small ISPs",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/modernising-super-deal-lending-platform",
+    "title": "Modernising a regulated lending platform at Super Deal | Charlie Abejo",
+    "description": "Two years on an Australian fintech lending platform: building lending web and mobile apps, moving Go and Node.js services to .NET, and automating partner feeds, webhooks and reconciliation on AWS Lambda.",
+    "articleTitle": "Modernising a regulated lending platform at Super Deal",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-zalio-crm",
+    "title": "Building the Zalio CRM: one inbox for every gym lead | Charlie Abejo",
+    "description": "How the Zalio CRM module joins SMS, WhatsApp, email, web forms, phone calls and AI voice enquiries into one lead record, with response-time alerts, duplicate handling, bookings and retention workflows.",
+    "articleTitle": "Building the Zalio CRM: one inbox for every gym lead",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-oneride-balingasag",
+    "title": "Building OneRide: rides, deliveries and local stores in one app for Balingasag | Charlie Abejo",
+    "description": "How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.",
+    "articleTitle": "Building OneRide: rides, deliveries and local stores in one app for Balingasag",
+    "published": "2026-11-29"
+  },
+  {
+    "pathname": "/blog/building-alex-ai-voice-agent",
+    "title": "How I built Alex, an AI voice agent that answers real phone calls | Charlie Abejo",
+    "description": "The architecture behind Alex and the Hasti callback demo: Twilio SIP, LiveKit Agents and GPT-Live, a restart-safe call queue, consent-aware intake and a durable handoff to the CRM.",
+    "articleTitle": "How I built Alex, an AI voice agent that answers real phone calls",
+    "published": "2026-11-29"
+  }
+]

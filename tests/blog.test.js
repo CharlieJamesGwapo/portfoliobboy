@@ -17,7 +17,10 @@ test('every blog post has unique slugs, required fields and a route', () => {
     assert.ok(readingMinutes(post) >= 1)
     const metadata = getRouteMetadata(`/blog/${post.slug}`)
     assert.ok(!metadata.noindex)
-    assert.equal(routeStructuredData(metadata)['@type'], 'BlogPosting')
+    const structured = routeStructuredData(metadata)
+    const article = structured['@graph']?.find(node => node['@type'] === 'BlogPosting') || structured
+    assert.equal(article['@type'], 'BlogPosting')
+    assert.equal(article.headline, post.title)
   }
   assert.ok(!getRouteMetadata('/blog').noindex)
   assert.equal(findPost('no-such-post'), null)

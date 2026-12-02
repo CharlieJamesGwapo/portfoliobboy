@@ -29,10 +29,11 @@ const WELCOME_CLIP = Object.values(welcomeClips)[0] ?? null
 
 function useWideScreen() {
   const read = () => typeof window !== 'undefined' && window.matchMedia(WIDE_QUERY).matches
-  const [wide, setWide] = useState(read)
+  const [wide, setWide] = useState(false)
   useEffect(() => {
     const query = window.matchMedia(WIDE_QUERY)
     const update = () => setWide(query.matches)
+    update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])

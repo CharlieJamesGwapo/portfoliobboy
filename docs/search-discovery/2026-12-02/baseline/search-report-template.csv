@@ -1,0 +1,15 @@
+as_of,source,property,metric,value,unit,period_start,period_end,filters,coverage_status,definition,notes
+2026-12-02,Google Search Console,bboy.agency,indexed_pages,,pages,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,organic_impressions,,impressions,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,organic_clicks,,clicks,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,organic_ctr,,percent,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,average_position,,provider-defined average,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,branded_search_clicks,,clicks,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Google Search Console,bboy.agency,non_branded_search_clicks,,clicks,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Bing Webmaster Tools,bboy.agency,bing_organic_clicks,,clicks,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Bing AI Performance,bboy.agency,bing_ai_citations,,citations,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Proposed fixed-category telemetry,bboy.agency,identified_ai_referral_actions,,events,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Owner review,bboy.agency,qualified_leads,,qualified opportunities,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Field Core Web Vitals,bboy.agency,field_lcp,,milliseconds,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Field Core Web Vitals,bboy.agency,field_cls,,score,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.
+2026-12-02,Field Core Web Vitals,bboy.agency,field_inp,,milliseconds,,,,Not obtained / setup or definition pending,See MEASUREMENT_WORKFLOW.md,Unknown is not zero; no improvement claim permitted.

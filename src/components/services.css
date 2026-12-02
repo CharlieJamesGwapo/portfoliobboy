@@ -142,3 +142,6 @@
   .service-card { transition: none; }
   .service-card:hover, .service-card:focus-within { transform: none; }
 }
+
+.service-card .service-page-link { color: inherit; font: inherit; }
+.service-card .service-page-link:hover { text-decoration: underline; text-underline-offset: .2em; }

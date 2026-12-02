@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react'
 import { profile, resumeUrl } from '../data/portfolioData'
+import { services } from '../data/services.js'
 import { portfolioAnalyticsEnabled } from '../lib/portfolioAnalytics'
 
 const resources = [
@@ -8,6 +9,7 @@ const resources = [
   { label: 'Engineering blog', href: '/blog' },
   { label: 'Voice demo', href: '/#voice-demo' },
   { label: 'Contact', href: '/#contact' },
+  ...services.map(service => ({ label: service.title, href: `/services/${service.slug}` })),
 ]
 
 const Footer = () => (
@@ -20,6 +22,7 @@ const Footer = () => (
             <p className="footer-name">{profile.shortName}</p>
             <p className="footer-role">{profile.role}</p>
           </div>
+          <p className="footer-byline">BBOY Agency — software development and automation by Charlie James Abejo, based in Cebu City, Philippines.</p>
           <p className="footer-byline">Designed and built by {profile.name}.</p>
         </div>
 
