@@ -10,7 +10,8 @@ const { renderRoute } = await import(pathToFileURL(server).href)
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const manifest = JSON.parse(await readFile(resolve(output, '.vite/manifest.json'), 'utf8'))
 function routeAssets(pathname) {
-  const module = pathname === '/services' ? 'ServicesPage'
+  const module = pathname === '/charlie-james-abejo' ? 'ProfilePage'
+    : pathname === '/services' ? 'ServicesPage'
     : pathname.startsWith('/services/') ? 'ServicePage'
     : pathname.startsWith('/projects/') ? 'CaseStudyPage'
       : pathname === '/projects' ? 'ProjectsPage'

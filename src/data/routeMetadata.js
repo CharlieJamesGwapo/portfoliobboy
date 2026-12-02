@@ -1,6 +1,7 @@
 import { featuredProjects, profile } from './portfolioData.js'
 import { blogPosts } from './blogPosts.js'
 import { serviceMetadata as services } from './serviceMetadata.js'
+import { searchIdentity } from './searchIdentity.js'
 import { serviceDiscoveryGroups } from './serviceDiscovery.js'
 
 export const siteOrigin = 'https://bboy.agency'
@@ -16,7 +17,8 @@ const caseEntries = featuredProjects.map(project => ({
   projectTitle: project.title,
 }))
 export const routeMetadata = [
-  { pathname: '/', title: 'Charlie James Abejo | Lead Full-Stack Developer — AI, Web & Mobile', description: 'Lead full-stack developer in Cebu City building AI voice agents, CRM platforms, reliable APIs, and web, mobile, and desktop products.' },
+  { pathname: '/', title: 'Charlie James Abejo | BBOY Agency — AI & Full-Stack Developer', description: 'Charlie James Abejo is the developer behind BBOY Agency in Cebu City, Philippines. Explore documented AI, automation, CRM, web and mobile development work.' },
+  { pathname: searchIdentity.profilePath, title: 'Charlie James Abejo — Developer & BBOY Agency', description: 'Meet Charlie James Abejo, the full-stack developer behind BBOY Agency in Cebu City, Philippines. Review his work, official profiles and development services.', personalProfile: true, visibleBreadcrumbs: [{ name: 'Home', pathname: '/' }, { name: searchIdentity.name, pathname: searchIdentity.profilePath }] },
   { pathname: '/services', title: 'Services | BBOY Agency', description: 'Explore nine software development services across AI, automation, voice agents, full-stack, web, mobile, SaaS MVPs and CRM workflows, with documented project evidence.', serviceCollection: true, visibleBreadcrumbs: [{ name: 'Home', pathname: '/' }, { name: 'Services', pathname: '/services' }] },
   ...services.map(service => ({
     pathname: `/services/${service.slug}`,
@@ -53,7 +55,9 @@ export function routeStructuredData(metadata) {
   const nodes = [
     {
       '@type': 'Person', '@id': entityIds.person,
-      name: profile.name, url: `${siteOrigin}/`, jobTitle: profile.role,
+      name: searchIdentity.name, alternateName: searchIdentity.alternateNames, url: siteOrigin + searchIdentity.profilePath, jobTitle: profile.role,
+      image: `${siteOrigin}/profile-2026.webp`,
+      mainEntityOfPage: { '@id': `${siteOrigin}${searchIdentity.profilePath}#webpage` },
       description: 'Full-stack developer based in Cebu City, Philippines.',
       sameAs: [profile.github, profile.linkedin], brand: { '@id': entityIds.brand },
     },
@@ -62,16 +66,17 @@ export function routeStructuredData(metadata) {
       description: 'The software development brand of Charlie James Abejo.',
     },
     {
-      '@type': 'WebSite', '@id': entityIds.website, name: 'BBOY Agency — Charlie James Abejo',
+      '@type': 'WebSite', '@id': entityIds.website, name: searchIdentity.brand, alternateName: searchIdentity.siteAlternatives,
       url: `${siteOrigin}/`, publisher: personRef, inLanguage: 'en',
     },
   ]
   const page = {
-    '@type': metadata.serviceCollection ? ['WebPage', 'CollectionPage'] : 'WebPage', '@id': pageId, url, name: metadata.title,
+    '@type': metadata.personalProfile ? 'ProfilePage' : metadata.serviceCollection ? ['WebPage', 'CollectionPage'] : 'WebPage', '@id': pageId, url, name: metadata.title,
     description: metadata.description, isPartOf: { '@id': entityIds.website }, inLanguage: 'en',
   }
   nodes.push(page)
-  if (metadata.pathname === '/') page.mainEntity = personRef
+  if (metadata.pathname === '/' || metadata.personalProfile) page.mainEntity = personRef
+  if (metadata.personalProfile) page.dateCreated = searchIdentity.profileCreated
   if (metadata.serviceCollection) {
     const listId = `${url}#services`
     page.mainEntity = { '@id': listId }

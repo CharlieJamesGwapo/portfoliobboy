@@ -16,7 +16,7 @@ test('prerendering writes current pages at stable Bali paths and includes the se
   const server = join(base, 'server')
   await mkdir(join(output, '.vite'), { recursive: true })
   await mkdir(server)
-  const manifest = Object.fromEntries(['ServicePage', 'ServicesPage', 'CaseStudyPage', 'ProjectsPage', 'BlogPostPage', 'BlogPage', 'LabPage'].map(name => [
+  const manifest = Object.fromEntries(['ProfilePage', 'ServicePage', 'ServicesPage', 'CaseStudyPage', 'ProjectsPage', 'BlogPostPage', 'BlogPage', 'LabPage'].map(name => [
     `src/components/${name}.jsx`, { file: `assets/current-${name}.js`, css: [`assets/current-${name}.css`] },
   ]))
   await writeFile(join(output, '.vite/manifest.json'), JSON.stringify(manifest))
@@ -26,7 +26,7 @@ test('prerendering writes current pages at stable Bali paths and includes the se
   await execute(process.execPath, [fileURLToPath(new URL('../scripts/prerender_routes.mjs', import.meta.url))], {
     env: { ...process.env, PORTFOLIO_BUILD_DIR: output, PORTFOLIO_SSR_DIR: server },
   })
-  for (const pathname of ['/projects/oneride', '/blog/building-oneride-balingasag', '/services']) {
+  for (const pathname of ['/projects/oneride', '/blog/building-oneride-balingasag', '/services', '/charlie-james-abejo']) {
     const html = await readFile(join(output, pathname, 'index.html'), 'utf8')
     assert.ok(html.includes(`<h1>Current application: ${pathname}</h1>`), pathname)
     assert.ok(html.includes(`href="https://bboy.agency${pathname}"`), pathname)
@@ -61,9 +61,9 @@ test('stable Bali URLs use ordinary portfolio history navigation and retain hash
   globalThis.document = {}
   let changes = 0
   events.addEventListener('popstate', () => { changes += 1 })
-  for (const path of ['/projects/oneride#screens', '/blog/building-oneride-balingasag', '/services']) {
+  for (const path of ['/projects/oneride#screens', '/blog/building-oneride-balingasag', '/services', '/charlie-james-abejo']) {
     navigatePortfolio(path)
     assert.equal(href, `https://bboy.agency${path}`)
   }
-  assert.equal(changes, 3)
+  assert.equal(changes, 4)
 })

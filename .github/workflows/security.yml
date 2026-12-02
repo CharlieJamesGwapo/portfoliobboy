@@ -37,3 +37,5 @@ jobs:
         run: node --test tests/projectShortlist.test.js tests/contactDraft.test.js
       - name: Verify recommendation allowlists and scoreboard recovery
         run: node --test tests/shortlistProjectLink.test.js tests/leaderboardData.test.js
+      - name: Verify search identity, crawlable pages and IndexNow boundaries
+        run: node --test tests/brandedSearch.test.js tests/indexNow.test.js tests/search-entities.test.js tests/search-rendering.test.js

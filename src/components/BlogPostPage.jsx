@@ -84,7 +84,7 @@ export default function BlogPostPage({ slug }) {
         <p className="eyebrow">{post.tags.join(' · ')}</p>
         <h1>{post.title}</h1>
         <p className="blog-meta">
-          By {profile.name}
+          By <a href="/charlie-james-abejo" rel="author">{profile.name}</a>
           <span aria-hidden="true"> · </span>
           <time dateTime={post.published}>{formatPostDate(post.published)}</time>
           <span aria-hidden="true"> · </span>

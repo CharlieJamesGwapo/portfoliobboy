@@ -1,0 +1,13 @@
+# Branded search identity: BBOY Agency and Charlie James Abejo
+
+Owner goal: prioritize discoverability for BBOY Agency / bboy.agency and Charlie James Abejo in Google and AI search. Existing implementation and production authorization persist. Rankings, crawling, indexing and AI citations cannot be guaranteed.
+
+Audit: all50current documents are crawlable with canonical metadata; there is no dedicated personal profile page. Person schema uses the initialed name, site-name schema combines brand/person, and GitHub's public website field is blank. Google Search Console for https://bboy.agency/ is not verified under the signed-in owner account. Google provided an HTML verification file; Bing is signed out. Public search samples include older name/profile/portfolio references; these are discovery observations, not measured Google rankings.
+
+Design: retain the current visual language and homepage role headline. Add a substantive personal profile at /charlie-james-abejo, exact public-name links, visible concise identity answers and links to actual work. Connect that page to the existing stable Person ID, Brand and WebSite graph. Keep legal/signature spelling and legitimate public aliases. Use BBOY Agency consistently as site name with genuine shorter alternatives. Link article bylines to the profile.
+
+Consolidate only known HTML routes on the old portfoliobboy.vercel.app hostname to the same bboy.agency path with permanent redirects. Preserve query strings; never redirect API, asset, media or verification requests. No DNS, firewall, account permissions or unrelated infrastructure changes.
+
+Copy Google's exact HTML file unchanged; deploy before clicking ownership verification or submitting sitemap. For IndexNow, keep its randomly generated notification key out of Git/client bundles, store it as encrypted production build configuration, generate the intended verification text file at build, and submit only an explicit canonical public-route allowlist after verifying live key availability. Notification receipt is not indexing. Update only the GitHub website field to the owner's existing canonical portfolio URL after rechecking account identity; no messages, social posts, profile-name changes, fabricated reviews or backlinks.
+
+Keep all project text, media, original captures, source images, Alex/contact/privacy behavior and existing documents intact. No fabricated credentials or outcomes; no geographic doorway pages, ranking promises or special AI-schema claims. Follow Google Search Central site-name/ProfilePage/AI guidance and IndexNow's public protocol. Obtain fresh independent review and run meaningful tests, build, staged and live checks before reporting completion.

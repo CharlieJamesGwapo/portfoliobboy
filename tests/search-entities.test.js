@@ -38,7 +38,7 @@ test('service graphs connect one factual Person, Brand, WebSite, page and servic
     const person = nodes.find(node => node['@type'] === 'Person')
     assert.ok(person, pathname)
     assert.equal(person['@id'], personId)
-    assert.equal(person.name, 'Charlie James Z. Abejo')
+    assert.equal(person.name, 'Charlie James Abejo')
     assert.deepEqual(person.brand, { '@id': brandId })
     assert.deepEqual(person.sameAs, ['https://github.com/CharlieJamesGwapo', 'https://www.linkedin.com/in/charlie-james-abejo-2b625a3a5/'])
     const brand = nodes.find(node => node['@type'] === 'Brand')

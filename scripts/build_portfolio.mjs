@@ -1,4 +1,5 @@
 import { build } from 'vite'
+import { writeIndexNowVerification } from './indexnow_verification.mjs'
 import { resolve } from 'node:path'
 
 // Separate server output never enters the public deployment. A fresh release
@@ -11,3 +12,6 @@ await build({ build: { ssr: 'src/entry-server.jsx', outDir: ssrDir } })
 process.env.PORTFOLIO_BUILD_DIR = outDir
 process.env.PORTFOLIO_SSR_DIR = ssrDir
 await import('./prerender_routes.mjs')
+
+const verification = await writeIndexNowVerification(outDir, process.env.PORTFOLIO_INDEXNOW_KEY)
+if (verification.enabled) console.log('Prepared search-engine notification verification asset.')

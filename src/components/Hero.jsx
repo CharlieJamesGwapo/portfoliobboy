@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, CalendarClock, FileText, Headphones, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { aiCapabilityRibbon, profile, proofPoints, resumeUrl } from '../data/portfolioData'
+import { searchIdentity } from '../data/searchIdentity.js'
 import AnimatedStat from './AnimatedStat'
 import HeroProjectCarousel from './HeroProjectCarousel'
 import HeroWorkflowSignature from './HeroWorkflowSignature'
@@ -33,8 +34,8 @@ const Hero = () => (
           </picture>
           <div className="hero-profile-copy">
             <div className="hero-profile-details">
-              <p className="hero-kicker">Charlie James Z. Abejo</p>
-              <span>Cebu City, Philippines · Working globally</span>
+              <p className="hero-kicker"><a href={searchIdentity.profilePath}>{searchIdentity.name}</a></p>
+              <span>BBOY Agency · Cebu City, Philippines</span>
             </div>
           </div>
         </div>

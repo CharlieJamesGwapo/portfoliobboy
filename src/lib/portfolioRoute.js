@@ -37,7 +37,7 @@ export function usePortfolioRoute(initialRoute) {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!anchor || anchor.hasAttribute('download') || anchor.target && anchor.target !== '_self') return
       const url = new URL(anchor.href, window.location.href)
-      if (url.origin !== window.location.origin || !/^\/(?:projects(?:\/[^/]+)?|blog(?:\/[^/]+)?|services(?:\/[^/]+)?|lab)?\/?$/.test(url.pathname)) return
+      if (url.origin !== window.location.origin || !/^\/(?:charlie-james-abejo|projects(?:\/[^/]+)?|blog(?:\/[^/]+)?|services(?:\/[^/]+)?|lab)?\/?$/.test(url.pathname)) return
       if (url.pathname === window.location.pathname && url.search === window.location.search) return
       event.preventDefault()
       navigatePortfolio(url.pathname + url.search + url.hash)

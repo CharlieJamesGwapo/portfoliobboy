@@ -29,6 +29,7 @@ const warmMusicPlayer = prefetchProps('music', loadMusicPlayer)
 const LabPage = lazy(() => import('./components/LabPage'))
 const ProjectsPage = lazy(() => import('./components/ProjectsPage'))
 const CaseStudyPage = lazy(() => import('./components/CaseStudyPage'))
+const ProfilePage = lazy(() => import('./components/ProfilePage'))
 const ServicesPage = lazy(() => import('./components/ServicesPage'))
 const ServicePage = lazy(() => import('./components/ServicePage'))
 const BlogPage = lazy(() => import('./components/BlogPage'))
@@ -307,7 +308,8 @@ function App({ initialRoute } = {}) {
         <LabPreview />
         <Contact />
         </> : <Suspense fallback={<div className="route-loading" role="status"><Loader2 className="spin" aria-hidden="true" /> Loading the portfolio…</div>}>
-          {route.pathname === '/services' ? <ServicesPage />
+          {route.pathname === '/charlie-james-abejo' ? <ProfilePage />
+            : route.pathname === '/services' ? <ServicesPage />
             : route.pathname === '/lab' ? <LabPage />
             : route.pathname === '/projects' ? <ProjectsPage />
               : caseMatch ? <CaseStudyPage slug={caseMatch[1]} />

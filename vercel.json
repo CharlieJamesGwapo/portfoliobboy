@@ -17,6 +17,10 @@
       "destination": "/api/$1"
     },
     {
+      "source": "/charlie-james-abejo",
+      "destination": "/charlie-james-abejo/index.html"
+    },
+    {
       "source": "/services",
       "destination": "/services/index.html"
     },
@@ -180,6 +184,569 @@
           "value": "no-store"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/",
+      "permanent": true
+    },
+    {
+      "source": "/charlie-james-abejo",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/charlie-james-abejo",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/ai-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-automation",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-voice-agents",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/ai-voice-agents",
+      "permanent": true
+    },
+    {
+      "source": "/services/full-stack-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/full-stack-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-application-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/web-application-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-app-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/saas-mvp-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/saas-mvp-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-crm-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/custom-crm-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/business-process-automation",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/services/business-process-automation",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects",
+      "permanent": true
+    },
+    {
+      "source": "/lab",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/lab",
+      "permanent": true
+    },
+    {
+      "source": "/projects/alex-hasti",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/alex-hasti",
+      "permanent": true
+    },
+    {
+      "source": "/projects/zalio-crm",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/zalio-crm",
+      "permanent": true
+    },
+    {
+      "source": "/projects/autoflow-ai-pro",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/autoflow-ai-pro",
+      "permanent": true
+    },
+    {
+      "source": "/projects/easyappy",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/easyappy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bboy",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/bboy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/agentforge",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/agentforge",
+      "permanent": true
+    },
+    {
+      "source": "/projects/contextpilot",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/contextpilot",
+      "permanent": true
+    },
+    {
+      "source": "/projects/oneride",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/oneride",
+      "permanent": true
+    },
+    {
+      "source": "/projects/omji-billing",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/omji-billing",
+      "permanent": true
+    },
+    {
+      "source": "/projects/fitness-crm",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/fitness-crm",
+      "permanent": true
+    },
+    {
+      "source": "/projects/fintech-lending",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/fintech-lending",
+      "permanent": true
+    },
+    {
+      "source": "/projects/moist-alumni",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/moist-alumni",
+      "permanent": true
+    },
+    {
+      "source": "/projects/filtra-pos",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/filtra-pos",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ecycle-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/ecycle-hub",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mobile-booking",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/mobile-booking",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scale-with-accounting",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/scale-with-accounting",
+      "permanent": true
+    },
+    {
+      "source": "/projects/st-john-baptist",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/st-john-baptist",
+      "permanent": true
+    },
+    {
+      "source": "/projects/freelancepath",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/freelancepath",
+      "permanent": true
+    },
+    {
+      "source": "/projects/idealink",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/idealink",
+      "permanent": true
+    },
+    {
+      "source": "/projects/zero-to-hero-dev",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/projects/zero-to-hero-dev",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-freelancepath",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-freelancepath",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-zero-to-hero-dev",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-zero-to-hero-dev",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-idealink-student-feedback",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-idealink-student-feedback",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-librewry-bistro-pos",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-librewry-bistro-pos",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-moist-alumni-tracking-system",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-moist-alumni-tracking-system",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-my-portfolio-website",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-my-portfolio-website",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-massage-booking-app",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-massage-booking-app",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-jolly-ride-app",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-jolly-ride-app",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-ecycle-hub",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-ecycle-hub",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-filtra-coffee-pos",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-filtra-coffee-pos",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rooche-digital-client-dashboards",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/rooche-digital-client-dashboards",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-omji-internet-billing",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-omji-internet-billing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/modernising-super-deal-lending-platform",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/modernising-super-deal-lending-platform",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-zalio-crm",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-zalio-crm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-oneride-balingasag",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-oneride-balingasag",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-alex-ai-voice-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliobboy.vercel.app"
+        }
+      ],
+      "destination": "https://bboy.agency/blog/building-alex-ai-voice-agent",
+      "permanent": true
     }
   ]
 }
