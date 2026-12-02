@@ -60,6 +60,8 @@ test('service navigation keeps metadata correct and existing project links reach
   await expect(page).toHaveURL(new RegExp(href + '$'))
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://bboy.agency' + href)
   await page.goto('/projects')
+  // SSR links work before JavaScript; wait for route focus to verify the hydrated path.
+  await expect(page.locator('main')).toBeFocused()
   await page.evaluate(() => { window.__releaseMarker = true })
   await page.locator('a[href="/projects/oneride"]').first().click()
   await expect(page).toHaveURL(/\/projects\/oneride$/)
