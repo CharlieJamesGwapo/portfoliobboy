@@ -83,6 +83,7 @@ const routeDefinitions = [
   },
   {
     slug: 'oneride',
+    aliases: ['OneRide', 'One Ride Balingasag'],
     projectId: 'one-ride-balingasag',
     selectedId: 'oneride',
     story: oneRideStory,

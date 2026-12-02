@@ -1,5 +1,15 @@
 # CODEBASE.MD — portfoliobboy
 
+## Current architecture update — December 3, 2026
+
+The production origin is now `https://bboy.agency`. Node24 and Vite8.3.8 build the React application and its server-rendered route bodies: 50 prerendered pages, including nine service briefs and the `/services` overview. The inventory contains 18 featured records, 20 case studies and 16 engineering posts. APIs also include privacy-safe analytics, health checks and public GitHub activity; the older audit below describes the earlier checkout.
+
+Biyaheng Bali is the current visible name of the project formerly presented as OneRide. Stable URLs `/projects/oneride` and `/blog/building-oneride-balingasag` and saved project IDs remain compatible. Eight original Google Play screenshots, the icon and source/hash provenance live under `public/projects/biyaheng-bali`; `src/data/biyahengBaliEvidence.js` owns the current walkthrough. Historical `preserved/oneride` files remain immutable. Current builds render the updated documents and restore only 145 archival static dependencies; historical byte-comparison scripts apply to the capture, not the rebranded HTML.
+
+`ServicesPage` uses lightweight `serviceDiscovery` metadata; full briefs load with `ServicePage`. `ServiceSectionNav` supplies section links. `serviceEnquiry.js` stages allowlisted editable templates through visit-memory `contactIntent` and preserves existing private drafts. No template is automatically sent.
+
+See [Biyaheng Bali release verification](docs/quality/biyaheng-bali-2026-12-03.md) for scope and verification. The following sections are the historical November26 audit and should not override this update.
+
 Reviewed **November 26, 2026 (Asia/Manila)** against local `main` at `7eae94c` (`feat: add completed Claude Academy courses without badges`), including the requested crypto removal, local Alex workflows, and release improvements. This is a source-based project guide and code review, replacing the November 21 snapshot. Verification results below apply to this checkout; they do not establish the state of the deployed website or external service accounts.
 
 ## 1. Project overview

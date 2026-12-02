@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useImageFailureRecovery } from '../lib/useImageFailureRecovery.js'
 import { independentProducts } from '../data/independentProducts'
 import { caseStudySlug } from '../data/routeMetadata'
 import ProjectCover, { hasProjectCover } from './ProjectCover'
@@ -49,6 +50,8 @@ export function ProductMedia({ product, variant = 'showcase' }) {
   const [failedMediaIds, setFailedMediaIds] = useState([])
   const selectedMedia = media.find((item) => item.id === selectedMediaId) || media[0]
   const imageFailed = selectedMedia && failedMediaIds.includes(selectedMedia.id)
+  const markImageFailed = () => setFailedMediaIds(ids => ids.includes(selectedMedia.id) ? ids : [...ids, selectedMedia.id])
+  const previewImageRef = useImageFailureRecovery(selectedMedia?.src, markImageFailed)
 
   const selectMedia = (item) => setSelectedMediaId(item.id)
 
@@ -62,15 +65,14 @@ export function ProductMedia({ product, variant = 'showcase' }) {
         ) : selectedMedia ? (
           <img
             key={selectedMedia.id}
+            ref={previewImageRef}
             src={selectedMedia.src}
             alt={selectedMedia.alt}
             width={selectedMedia.width}
             height={selectedMedia.height}
             loading="lazy"
             decoding="async"
-            onError={() => setFailedMediaIds((failedIds) => (
-              failedIds.includes(selectedMedia.id) ? failedIds : [...failedIds, selectedMedia.id]
-            ))}
+            onError={markImageFailed}
           />
         ) : (
           <div className="product-media-fallback" role="status">

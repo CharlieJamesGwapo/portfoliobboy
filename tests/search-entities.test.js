@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { serviceDiscoveryGroups } from '../src/data/serviceDiscovery.js'
 import { getRouteMetadata, routeMetadata, routeStructuredData } from '../src/data/routeMetadata.js'
 
 const origin = 'https://bboy.agency'
@@ -23,7 +24,7 @@ test('all approved services have unique indexable canonical metadata and visible
     assert.match(metadata.title, /BBOY Agency/)
     titles.add(metadata.title)
     descriptions.add(metadata.description)
-    assert.deepEqual(metadata.visibleBreadcrumbs.map(crumb => crumb.pathname), ['/', '/#services', pathname])
+    assert.deepEqual(metadata.visibleBreadcrumbs.map(crumb => crumb.pathname), ['/', '/services', pathname])
   }
   assert.equal(titles.size, 9)
   assert.equal(descriptions.size, 9)
@@ -54,7 +55,7 @@ test('service graphs connect one factual Person, Brand, WebSite, page and servic
     assert.deepEqual(page.mainEntity, { '@id': service['@id'] })
     const breadcrumbs = nodes.find(node => node['@type'] === 'BreadcrumbList')
     assert.deepEqual(page.breadcrumb, { '@id': breadcrumbs['@id'] })
-    assert.deepEqual(breadcrumbs.itemListElement.map(item => [item.position, item.item]), [[1, `${origin}/`], [2, `${origin}/#services`], [3, `${origin}${pathname}`]])
+    assert.deepEqual(breadcrumbs.itemListElement.map(item => [item.position, item.item]), [[1, `${origin}/`], [2, `${origin}/services`], [3, `${origin}${pathname}`]])
     const serialized = JSON.stringify(nodes)
     assert.doesNotMatch(serialized, /Organization|LocalBusiness|ProfessionalService|aggregateRating|legalName|numberOfEmployees|award|priceRange/)
     assert.doesNotMatch(serialized, /oneride|OneRide/)
@@ -76,17 +77,39 @@ test('nonprotected article and case study share the stable author and canonical 
   assert.equal(routeStructuredData(getRouteMetadata('/missing-service')), null)
 })
 
-test('protected OneRide structured data retains the exact legacy output', () => {
-  assert.deepEqual(routeStructuredData(getRouteMetadata('/projects/oneride')), {
-    '@context': 'https://schema.org', '@type': 'CreativeWork', name: 'One Ride Balingasag (OMJI)',
-    description: 'A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.',
-    url: 'https://bboy.agency/projects/oneride',
-    author: { '@type': 'Person', name: 'Charlie James Z. Abejo', url: 'https://bboy.agency' },
-  })
-  assert.deepEqual(routeStructuredData(getRouteMetadata('/blog/building-oneride-balingasag')), {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: 'Building OneRide: rides, deliveries and local stores in one app for Balingasag',
-    description: 'How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.',
-    datePublished: '2026-11-29', url: 'https://bboy.agency/blog/building-oneride-balingasag',
-    author: { '@type': 'Person', name: 'Charlie James Z. Abejo', url: 'https://bboy.agency' },
-  })
+test('the stable Bali project and article URLs use current names and the shared author graph', () => {
+  for (const [pathname, type, field] of [
+    ['/projects/oneride', 'CreativeWork', 'name'],
+    ['/blog/building-oneride-balingasag', 'BlogPosting', 'headline'],
+  ]) {
+    const metadata = getRouteMetadata(pathname)
+    assert.equal(metadata.canonical, `${origin}${pathname}`)
+    const graph = routeStructuredData(metadata)
+    assert.ok(graph['@graph'], pathname)
+    assert.equal(graph['@type'], undefined)
+    const work = graph['@graph'].find(node => node['@type'] === type)
+    assert.match(work[field], /Biyaheng Bali/)
+    assert.doesNotMatch(work[field], /OneRide|One Ride/)
+    assert.deepEqual(work.author, { '@id': personId })
+    const page = graph['@graph'].find(node => node['@type'] === 'WebPage')
+    assert.equal(page.url, `${origin}${pathname}`)
+    assert.deepEqual(page.mainEntity, { '@id': work['@id'] })
+  }
+})
+
+test('services overview exposes nine canonical destinations and its visible breadcrumb trail', () => {
+  const metadata = getRouteMetadata('/services')
+  assert.equal(metadata.noindex, undefined)
+  assert.equal(metadata.canonical, `${origin}/services`)
+  assert.equal(metadata.title, 'Services | BBOY Agency')
+  assert.deepEqual(metadata.visibleBreadcrumbs, [{ name: 'Home', pathname: '/' }, { name: 'Services', pathname: '/services' }])
+  const nodes = nodesFor('/services')
+  const page = nodes.find(node => Array.isArray(node['@type']) && node['@type'].includes('WebPage') && node['@type'].includes('CollectionPage'))
+  assert.ok(page)
+  const list = nodes.find(node => node['@type'] === 'ItemList')
+  assert.deepEqual(page.mainEntity, { '@id': list['@id'] })
+  assert.equal(list.numberOfItems, 9)
+  assert.deepEqual(list.itemListElement.map(item => item.url), serviceDiscoveryGroups.flatMap(group => group.services).map(service => `${origin}/services/${service.slug}`))
+  assert.deepEqual(list.itemListElement.map(item => item.position), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+  assert.deepEqual(nodes.find(node => node['@type'] === 'BreadcrumbList').itemListElement.map(item => item.item), [`${origin}/`, `${origin}/services`])
 })

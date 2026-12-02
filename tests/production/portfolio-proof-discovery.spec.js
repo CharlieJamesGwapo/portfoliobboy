@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' })
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/analytics', route => route.fulfill({ status: 204 }))
+  await page.route('**/api/contact', () => { throw new Error('No real enquiry may be sent by these checks') })
+})
+
+test('Biyaheng Bali displays eight source-backed screens and keyboard walkthrough', async ({ page }) => {
+  await page.goto('/projects/oneride')
+  await expect(page.locator('main h1')).toContainText('Biyaheng Bali')
+  const controls = page.getByRole('group', { name: 'Biyaheng Bali walkthrough screens' })
+  await expect(controls.getByRole('button')).toHaveCount(8)
+  const pin = controls.getByRole('button', { name: /PIN/ })
+  await pin.click()
+  await expect(page.locator('.oneride-screen img')).toHaveAttribute('src', '/projects/biyaheng-bali/google-play-04.webp')
+  await pin.press('ArrowRight')
+  await expect(controls.getByRole('button', { name: /Tracking/ })).toBeFocused()
+  await expect(page.locator('.oneride-screen img')).toHaveAttribute('src', '/projects/biyaheng-bali/google-play-05.webp')
+  await expect(page.locator('.oneride-source-note')).toContainText('3 December 2026')
+  await expect(page.locator('.oneride-source-note')).toContainText(/demo|demonstration/i)
+  await expect(page.locator('.oneride-evidence a').first()).toHaveAttribute('href', /play.google.com\/store\/apps\/details\?id=com.oneridebalingasag.app/)
+})
+
+test('service enquiry carries context and preserves an existing private draft', async ({ page }) => {
+  await page.goto('/#contact')
+  await page.getByRole('textbox', { name:'Name', exact:true }).fill('Portfolio QA')
+  await page.getByRole('textbox', { name:'Subject', exact:true }).fill('Existing private subject')
+  await page.getByRole('textbox', { name:'Message', exact:true }).fill('Existing private notes must remain here.')
+  await page.getByRole('link', { name:'AI automation', exact:true }).click()
+  await page.locator('main a[href="/#contact"]').first().click()
+  await expect(page).toHaveURL(/\/#contact$/)
+  await expect(page.getByRole('textbox', { name:'Subject', exact:true })).toHaveValue('Existing private subject')
+  await expect(page.getByRole('textbox', { name:'Message', exact:true })).toHaveValue('Existing private notes must remain here.')
+  await expect(page.locator('#contact-prepared-subject')).toHaveValue('AI automation project enquiry')
+  await expect(page.locator('#contact-prepared-message')).toHaveValue(/Project goal:/)
+  expect(page.url()).not.toContain('private')
+  await expect(page.locator('.contact-form button[type="submit"]')).toBeEnabled()
+})
+
+test('service overview and section links work on a small screen without overflow', async ({ page }) => {
+  await page.setViewportSize({ width:320,height:740 })
+  await page.goto('/services')
+  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('main h3 a[href^="/services/"]')).toHaveCount(9)
+  await page.locator('a[href="/services/ai-development"]').first().click()
+  const outline = page.locator('.service-outline-mobile')
+  await outline.locator('summary').click()
+  await outline.getByRole('link', { name:'Project evidence',exact:true }).click()
+  await expect(page).toHaveURL(/#service-evidence$/)
+  await expect(page.locator('#service-evidence')).toBeInViewport()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+})

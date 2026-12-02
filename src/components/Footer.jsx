@@ -4,6 +4,7 @@ import { serviceMetadata as services } from '../data/serviceMetadata.js'
 import { portfolioAnalyticsEnabled } from '../lib/portfolioAnalytics'
 
 const resources = [
+  { label: 'Services', href: '/services' },
   { label: 'Project archive', href: '/projects' },
   { label: 'Interactive lab', href: '/lab' },
   { label: 'Engineering blog', href: '/blog' },

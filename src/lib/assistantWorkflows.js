@@ -102,7 +102,7 @@ export function recommendProjects(input) {
     const matchingSkills = requestedSkills.filter(item => studySkills.get(study.slug).has(item.label))
     const score = matchingTopics.reduce((total, topic) => total + (topic.pattern.test(summary) ? 4 : 1), 0)
       + matchingSkills.length * 3
-      + specificTerms.filter(term => termPattern(term).test(study.title)).length * 2
+      + specificTerms.filter(term => termPattern(term).test([study.title, ...(study.aliases || [])].join(' '))).length * 2
       + (matchingTopics.length || matchingSkills.length ? specificTerms.filter(term => termPattern(term).test(`${summary} ${detail}`)).length * 2 : 0)
       + (matchingTopics.length && selectedCaseStudies.some(item => item.id === study.slug) ? 3 : 0)
     return { study, score, matchingTopics, matchingSkills }

@@ -20,7 +20,7 @@ test('shows the featured projects in an accessible, keyboard-operable hero carou
   const carousel = page.getByRole('region', { name: 'Featured projects' })
   const tabs = carousel.getByRole('tab')
   await expect(tabs).toHaveCount(independentProducts.length + 1)
-  await expect(tabs.nth(0)).toContainText('OneRide')
+  await expect(tabs.nth(0)).toContainText('Biyaheng Bali')
   await expect(tabs.nth(1)).toContainText('AutoFlow')
   await expect(tabs.nth(2)).toContainText('EasyAppy')
   await expect(tabs.nth(3)).toContainText('BBOY')
@@ -59,7 +59,7 @@ test('wraps carousel navigation and identifies BBOY as private', async ({ page }
   await carousel.getByRole('button', { name: 'Previous featured project' }).click()
   await expect(carousel.getByRole('tab').last()).toHaveAttribute('aria-selected', 'true')
   await carousel.getByRole('button', { name: 'Next featured project' }).click()
-  await expect(carousel.getByRole('tab', { name: /OneRide/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(carousel.getByRole('tab', { name: /Biyaheng Bali/ })).toHaveAttribute('aria-selected', 'true')
 
   await carousel.getByRole('tab', { name: /BBOY/ }).click()
   await expect(carousel.getByText(/private personal product/i)).toBeVisible()

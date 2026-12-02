@@ -10,7 +10,7 @@ const hasti = momentumSystems.find(system => system.id === 'hasti')
 const clientCaseStudies = [
   {
     id: 'oneride',
-    title: 'OneRide Balingasag',
+    title: 'Biyaheng Bali',
     category: 'Mobile · API · Operations',
     role: 'Full-stack & mobile development',
     overview: 'Transport, delivery and local shopping in one working platform.',

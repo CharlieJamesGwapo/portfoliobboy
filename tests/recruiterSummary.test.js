@@ -47,3 +47,10 @@ test('reaching the native role field cap retains a coverage notice', () => {
     assert.match(buildRecruiterSummary(result).message, /first 4,000 characters/)
   }
 })
+
+test('native mobile recruiter evidence uses the current app name and established link', () => {
+  const document = buildRecruiterSummary(assessRole('React Native'))
+  assert.match(document.message, /Biyaheng Bali:/)
+  assert.match(document.message, /https:\/\/bboy.agency\/projects\/oneride/)
+  assert.doesNotMatch(document.message, /One Ride Balingasag/)
+})

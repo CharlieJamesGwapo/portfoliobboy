@@ -40,3 +40,17 @@
 @media (max-width: 480px) { .service-page { padding-top: calc(var(--anchor-offset, 100px) + 1rem); } .service-page-actions { align-items: stretch; flex-direction: column; gap: .7rem; } .service-page-actions .button { justify-content: center; } .service-breadcrumb ol { margin-bottom: 2rem; } }
 
 .service-page-actions .text-link:hover { color: var(--theme-accent, var(--mint-deep)); border-color: currentColor; }
+
+/* Reading navigation stays beside the proof on wide screens and folds away on phones. */
+.service-page-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.service-page-content { min-width: 0; }
+.service-page-content h2 { scroll-margin-top: calc(var(--anchor-offset, 100px) + 1rem); text-wrap: balance; }
+.service-page-outline { position: sticky; top: calc(var(--anchor-offset, 100px) + 1rem); padding-top: 1.5rem; }
+.service-outline-desktop > p { color: var(--theme-muted, var(--slate)); font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; margin-bottom: .65rem; }
+.service-page-outline nav { display: grid; gap: .25rem; }
+.service-page-outline nav a { display: flex; align-items: center; min-height: 44px; padding: .55rem .7rem; border-radius: 9px; color: var(--theme-muted, var(--slate)); font-size: .85rem; line-height: 1.4; text-decoration: none; transition: color 160ms ease, background-color 160ms ease; }
+.service-page-outline nav a:hover, .service-page-outline nav a[aria-current="location"] { background: var(--theme-surface, rgba(103,224,193,.08)); color: var(--theme-text, var(--ink)); }
+.service-page-outline nav a[aria-current="location"] { box-shadow: inset 2px 0 var(--theme-accent, var(--mint-deep)); }
+.service-outline-mobile { display: none; }
+@media (max-width: 1050px) { .service-page-layout { grid-template-columns: 1fr; gap: 1.5rem; } .service-page-outline { position: static; padding-top: 0; } .service-outline-desktop { display: none; } .service-outline-mobile { display: block; border: 1px solid var(--theme-line, var(--line-light)); border-radius: 14px; padding: .3rem 1rem; } .service-outline-mobile summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; font-size: .9rem; cursor: pointer; } .service-outline-mobile nav { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .service-page-outline nav a { transition: none; } }

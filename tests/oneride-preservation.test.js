@@ -77,6 +77,51 @@ test('restores original HTML and old chunks byte for byte and verifies the built
   assert.equal((await module.verifyProtectedRoutes(f.outputDir, { captureDir: f.captureDir })).files, 2)
 })
 
+test('archive-only restoration keeps current HTML and restores old chunks for cached clients', async () => {
+  assert.equal(typeof module.restoreArchiveAssets, 'function')
+  const f = await fixture()
+  await mkdir(join(f.outputDir, 'projects/oneride'), { recursive: true })
+  const currentHtml = '<h1>Biyaheng Bali</h1>'
+  await writeFile(join(f.outputDir, 'projects/oneride/index.html'), currentHtml)
+  assert.equal((await module.restoreArchiveAssets(f.outputDir, { captureDir: f.captureDir })).files, 1)
+  assert.equal(await readFile(join(f.outputDir, 'projects/oneride/index.html'), 'utf8'), currentHtml)
+  assert.equal(await readFile(join(f.outputDir, 'assets/old.js'), 'utf8'), f.js)
+  assert.equal((await module.verifyArchiveAssets(f.outputDir, { captureDir: f.captureDir })).files, 1)
+  assert.equal(await readFile(join(f.captureDir, 'files/projects/oneride/index.html'), 'utf8'), f.html)
+})
+
+test('archive-only restoration never creates archived HTML on a fresh build', async () => {
+  assert.equal(typeof module.restoreArchiveAssets, 'function')
+  const f = await fixture()
+  await module.restoreArchiveAssets(f.outputDir, { captureDir: f.captureDir })
+  await assert.rejects(readFile(join(f.outputDir, 'projects/oneride/index.html')), /ENOENT/)
+})
+
+test('archive-only restoration validates excluded HTML dependencies before any writes', async () => {
+  assert.equal(typeof module.restoreArchiveAssets, 'function')
+  const f = await fixture()
+  const manifest = JSON.parse(await readFile(join(f.captureDir, 'manifest.json')))
+  manifest.files[0].dependencies.push('/assets/missing.js')
+  await writeFile(join(f.captureDir, 'manifest.json'), JSON.stringify(manifest))
+  await assert.rejects(module.restoreArchiveAssets(f.outputDir, { captureDir: f.captureDir }), /missing dependency/i)
+  await assert.rejects(readFile(join(f.outputDir, 'assets/old.js')), /ENOENT/)
+})
+
+test('archive-only restoration refuses asset collisions and symlinked destinations', async () => {
+  assert.equal(typeof module.restoreArchiveAssets, 'function')
+  const f = await fixture()
+  await mkdir(join(f.outputDir, 'assets'))
+  await writeFile(join(f.outputDir, 'assets/old.js'), 'current bundle')
+  await assert.rejects(module.restoreArchiveAssets(f.outputDir, { captureDir: f.captureDir }), /collision/i)
+  assert.equal(await readFile(join(f.outputDir, 'assets/old.js'), 'utf8'), 'current bundle')
+  const linked = await fixture()
+  const outside = join(linked.base, 'outside')
+  await mkdir(outside)
+  await symlink(outside, join(linked.outputDir, 'assets'))
+  await assert.rejects(module.restoreArchiveAssets(linked.outputDir, { captureDir: linked.captureDir }), /symlink/i)
+  await assert.rejects(readFile(join(outside, 'old.js')), /ENOENT/)
+})
+
 test('refuses different colliding assets before writing protected files', async () => {
   assert.equal(typeof module.restoreProtectedRoutes, 'function')
   const f = await fixture()

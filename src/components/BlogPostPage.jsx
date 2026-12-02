@@ -34,13 +34,13 @@ function Screens() {
       <div>
         {oneRideStory.walkthrough.map((screen) => (
           <div key={screen.id} className="blog-screen">
-            <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async" />
+            <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
             <strong>{screen.title}</strong>
             <span>{screen.detail}</span>
           </div>
         ))}
       </div>
-      <figcaption>Official Google Play screenshots of the OneRide customer app.</figcaption>
+      <figcaption>Official Google Play screenshots of Biyaheng Bali, showing customer and rider flows with demonstration data.</figcaption>
     </figure>
   )
 }

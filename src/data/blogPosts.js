@@ -329,7 +329,7 @@ export const blogPosts = [
     tags: ['Android', 'Kotlin', 'Java', 'Firebase'],
     relatedCaseStudy: '/projects/mobile-booking',
     blocks: [
-      { type: 'p', text: 'From May to September 2021 I built a native Android app for discovering and booking massage services. It is the earliest of the booking apps on this site, and the one that set the patterns I reused in Jolly Ride and later in OneRide. The source code is private, so this post covers the design.' },
+      { type: 'p', text: 'From May to September 2021 I built a native Android app for discovering and booking massage services. It is the earliest of the booking apps on this site, and the one that set the patterns I reused in Jolly Ride and later in Biyaheng Bali. The source code is private, so this post covers the design.' },
 
       { type: 'h2', text: 'What it does' },
       { type: 'list', items: [
@@ -398,7 +398,7 @@ export const blogPosts = [
       { type: 'h2', text: 'From native Android to one codebase' },
       { type: 'p', text: 'Just before Jolly Ride, from May to September 2021, I built a massage-booking app natively for Android with Java and Kotlin, using Firebase for authentication, messaging and real-time data. That app reached Android users only.' },
       { type: 'p', text: 'Jolly Ride had to reach both iOS and Android. React Native let one JavaScript codebase cover both, while the booking ideas carried over: scheduling, live status and messaging work the same whether the booking is for a massage or a ride.' },
-      { type: 'p', text: 'Those ideas came back later in OneRide, a much larger ride, delivery and local-store service I wrote about separately.' },
+      { type: 'p', text: 'Those ideas came back later in Biyaheng Bali, a much larger ride, delivery and local-store service I wrote about separately.' },
 
       { type: 'h2', text: 'The short version' },
       { type: 'list', items: [
@@ -410,7 +410,7 @@ export const blogPosts = [
     ],
     links: [
       { label: 'Read the mobile booking case study', href: '/projects/mobile-booking' },
-      { label: 'Read: Building OneRide', href: '/blog/building-oneride-balingasag' },
+      { label: 'Read: Building Biyaheng Bali', href: '/blog/building-oneride-balingasag' },
     ],
   },
   {
@@ -623,7 +623,7 @@ export const blogPosts = [
     links: [
       { label: 'Visit omji-net.com', href: 'https://www.omji-net.com/', external: true },
       { label: 'Read the OMJI billing case study', href: '/projects/omji-billing' },
-      { label: 'Read: Building OneRide', href: '/blog/building-oneride-balingasag' },
+      { label: 'Read: Building Biyaheng Bali', href: '/blog/building-oneride-balingasag' },
     ],
   },
   {
@@ -742,16 +742,16 @@ export const blogPosts = [
   },
   {
     slug: 'building-oneride-balingasag',
-    title: 'Building OneRide: rides, deliveries and local stores in one app for Balingasag',
-    description: 'How OneRide brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.',
+    title: 'Building Biyaheng Bali: rides, deliveries and local stores in one app for Balingasag',
+    description: 'How Biyaheng Bali brings motorcycle rides, parcel delivery, ride sharing and local-store orders into one service: a React Native app, a Go and Gin API, PostgreSQL, and WebSocket rider tracking.',
     published: '2026-11-29',
     tags: ['Mobile', 'React Native', 'Go', 'Real-time tracking'],
     relatedCaseStudy: '/projects/oneride',
     blocks: [
-      { type: 'p', text: 'OneRide is a transport and errands service for Balingasag, a town in Misamis Oriental. Its customer app is live on Google Play. I started building it in April 2026, and my work connects the mobile apps with the API, the web clients and the administrative tools behind them. This post explains how the pieces fit together.' },
+      { type: 'p', text: 'Biyaheng Bali is a transport and errands service for Balingasag, a town in Misamis Oriental. Its customer app is live on Google Play. I started building it in April 2026, and my work connects the mobile apps with the API, the web clients and the administrative tools behind them. This post explains how the pieces fit together.' },
 
       { type: 'h2', text: 'One app instead of four' },
-      { type: 'p', text: 'Passengers, riders, families and local stores need transport, parcel delivery, scheduled pickups and local shopping. OneRide puts all of that into one service:' },
+      { type: 'p', text: 'Passengers, riders, families and local stores need transport, parcel delivery, scheduled pickups and local shopping. Biyaheng Bali puts all of that into one service:' },
       { type: 'list', items: [
         'Pasundo: book a motorcycle ride.',
         'Pasugo: send a parcel or have something delivered.',
@@ -760,8 +760,8 @@ export const blogPosts = [
       ] },
       { type: 'p', text: 'Each service has the same basic needs: an address on a map, a fare, a rider, a trip that changes state, and a record the customer can come back to. That shared shape is what makes it practical to run them as one platform.' },
 
-      { type: 'h2', text: 'What the customer sees' },
-      { type: 'p', text: 'These are the official screenshots from the Google Play listing. They show the customer app, not a simulated live trip.' },
+      { type: 'h2', text: 'What customers and riders see' },
+      { type: 'p', text: 'These eight official Google Play screenshots show customer and rider workflows: service discovery, fare review, rider selection, PIN verification, trip tracking, parcel details, store checkout and the rider request console. Demonstration accounts and example values are shown; these are published product screens, not evidence of a live trip or completed sale.' },
       { type: 'screens' },
 
       { type: 'h2', text: 'The architecture' },
@@ -795,12 +795,12 @@ export const blogPosts = [
         'Treat live tracking as part of the trip lifecycle, not a separate feature bolted on top.',
         'The operations side (rider, store and admin tools) is as much of the product as the customer app.',
       ] },
-      { type: 'p', text: 'The public website currently describes OneRide as being in beta testing in Balingasag. You can install the customer app from Google Play or read the full case study on this site.' },
+      { type: 'p', text: 'The current app name and these published screenshots were checked against the official Google Play listing on 3 December 2026. You can open the listing or read the full case study on this site.' },
     ],
     links: [
-      { label: 'Get OneRide on Google Play', href: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en', external: true },
-      { label: 'Read the OneRide case study', href: '/projects/oneride' },
-      { label: 'Visit the OneRide website', href: 'https://landing-oneride.vercel.app/', external: true },
+      { label: 'Get Biyaheng Bali on Google Play', href: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en', external: true },
+      { label: 'Read the Biyaheng Bali case study', href: '/projects/oneride' },
+      { label: 'Visit the Biyaheng Bali website', href: 'https://landing-oneride.vercel.app/', external: true },
     ],
   },
   {

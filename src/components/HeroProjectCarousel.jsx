@@ -39,9 +39,9 @@ const productSlides = PRODUCT_ORDER
 const featuredSlides = [
   {
     id: 'oneride',
-    label: 'OneRide',
+    label: 'Biyaheng Bali',
     type: 'Mobile app',
-    title: 'OneRide Balingasag',
+    title: 'Biyaheng Bali',
     eyebrow: 'Mobile · API · Operations',
     summary: oneRideCaseStudy?.overview || 'Transport, delivery and local shopping in one working platform.',
     status: 'Published Android app',

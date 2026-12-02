@@ -1,9 +1,12 @@
 import { test, expect } from '@playwright/test'
 
+// Network-failure checks must reach the intercepted request rather than a worker cache.
+test.use({ serviceWorkers: 'block' })
+
 const caseStudyRoutes = [
   ['/projects/alex-hasti', 'Alex / Hasti'],
   ['/projects/zalio-crm', 'Zalio CRM'],
-  ['/projects/oneride', 'OneRide Balingasag'],
+  ['/projects/oneride', 'Biyaheng Bali'],
   ['/projects/autoflow-ai-pro', 'AutoFlow AI Pro'],
   ['/projects/easyappy', 'EasyAppy'],
   ['/projects/bboy', 'BBOY'],
@@ -71,9 +74,18 @@ test('preserves unrelated query parameters while project technology filters chan
 })
 
 test('keeps case-study content available when a concept image fails to load', async ({ page }) => {
-  await page.route('**/projects/contextpilot/workspace.webp', (route) => route.abort())
-  await page.goto('/projects/contextpilot')
+  await page.route('**/projects/contextpilot/workspace.webp', route => route.abort())
+  let releaseScripts
+  const scriptsReleased = new Promise(resolve => { releaseScripts = resolve })
+  await page.route('**/assets/*.js', async route => { await scriptsReleased; await route.continue() })
+  await page.goto('/projects/contextpilot', { waitUntil: 'commit' })
   const article = page.getByRole('article')
+  try {
+    const image = article.locator('.product-media img')
+    await image.scrollIntoViewIfNeeded()
+    // The server-rendered image has already failed before React is available.
+    await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth === 0)).toBe(true)
+  } finally { releaseScripts() }
 
   await expect(article.locator('.product-media').getByRole('status')).toContainText(/preview image unavailable/i)
   await expect(article.getByRole('heading', { name: 'Current capabilities' })).toBeVisible()

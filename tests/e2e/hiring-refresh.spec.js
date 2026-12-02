@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test'
 
+// Network-failure checks must reach the intercepted request rather than a worker cache.
+test.use({ serviceWorkers: 'block' })
+
 test('selected work presents three evidence-backed studies and keeps the catalogue collapsed', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('main > section').nth(1)).toHaveAttribute('id', 'voice-demo')
   const studies = page.locator('.selected-case-study')
   await expect(studies).toHaveCount(3)
-  for (const title of ['OneRide Balingasag', 'Zalio CRM', 'Alex / Hasti']) {
+  for (const title of ['Biyaheng Bali', 'Zalio CRM', 'Alex / Hasti']) {
     const study = studies.filter({ has: page.getByRole('heading', { name: title, exact: true }) })
     await expect(study.getByText('My contribution', { exact: true })).toBeVisible()
     await expect(study.getByText('Delivered', { exact: true })).toBeVisible()

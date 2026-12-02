@@ -90,7 +90,7 @@ test('voice evidence context covers all 20 published case-study names, routes an
   const context = evidenceModule.buildVoiceEvidenceContext()
   assert.ok(context.length <= 7000)
   for (const [name, slug] of [
-    ['Alex / Hasti', 'alex-hasti'], ['Zalio CRM', 'zalio-crm'], ['OneRide Balingasag', 'oneride'],
+    ['Alex / Hasti', 'alex-hasti'], ['Zalio CRM', 'zalio-crm'], ['Biyaheng Bali', 'oneride'],
     ['AutoFlow AI Pro', 'autoflow-ai-pro'], ['EasyAppy', 'easyappy'], ['BBOY', 'bboy'],
     ['AgentForge', 'agentforge'], ['ContextPilot', 'contextpilot'],
     ['OMJI Internet Access & Billing System', 'omji-billing'], ['Enterprise CRM Platform', 'fitness-crm'],

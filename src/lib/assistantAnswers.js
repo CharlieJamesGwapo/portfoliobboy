@@ -263,7 +263,7 @@ export function answerQuestion(input) {
   const asksAboutUs = /\b(are you|who are you|your name|you a bot)\b/.test(text)
   if (!asksAboutUs) {
     const study = caseStudies
-      .filter(item => [item.title, item.slug].some(name => text.includes(normalize(name))))
+      .filter(item => [item.title, item.slug, ...(item.aliases || [])].some(name => text.includes(normalize(name))))
       .sort((a, b) => b.title.length - a.title.length)[0]
     if (study) return {
       text: `${study.title}: ${study.overview} Role: ${study.role}. ${[].concat(study.responsibilities).join(' ')} Status: ${study.status}.`,

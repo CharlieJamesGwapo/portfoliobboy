@@ -107,9 +107,13 @@ test('a keyboard-style visual viewport resize keeps Alex above the keyboard', as
   const panel = await openAlex(page)
   await page.evaluate(() => { window.visualViewport.height = 360; window.visualViewport.dispatchEvent(new Event('resize')) })
   await expect(panel).toHaveClass(/is-compact/)
-  const box = await panel.boundingBox()
-  expect(box.y).toBeGreaterThanOrEqual(0)
-  expect(box.y + box.height).toBeLessThanOrEqual(360)
+  // The resize handler updates its class and CSS variables synchronously;
+  // wait for browser layout to reflect them before reading fixed geometry.
+  await expect.poll(async () => {
+    const box = await panel.boundingBox()
+    return box.y + box.height
+  }).toBeLessThanOrEqual(360)
+  expect((await panel.boundingBox()).y).toBeGreaterThanOrEqual(0)
   await expect(panel.getByRole('button', { name: 'Close Alex' })).toBeInViewport()
   await panel.getByRole('button', { name: 'Send question' }).scrollIntoViewIfNeeded()
   const send = await panel.getByRole('button', { name: 'Send question' }).boundingBox()

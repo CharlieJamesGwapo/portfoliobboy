@@ -1,11 +1,21 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import './oneride-story.css'
+import { useImageFailureRecovery } from '../lib/useImageFailureRecovery.js'
 
 export default function OneRideStory({ story }) {
   const [selected, setSelected] = useState(0)
   const [failed, setFailed] = useState([])
   const step = story.walkthrough[selected]
+  const markImageFailed = () => setFailed(previous => previous.includes(step.id) ? previous : [...previous, step.id])
+  const previewImageRef = useImageFailureRecovery(step.src, markImageFailed)
+  const onScreenKeyDown = (event, index) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
+    event.preventDefault()
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? story.walkthrough.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + story.walkthrough.length) % story.walkthrough.length
+    setSelected(next)
+    document.getElementById(`biyaheng-step-${story.walkthrough[next].id}`)?.focus()
+  }
   return <div className="oneride-story">
     <section className="oneride-introduction" aria-labelledby="oneride-story-title">
       <p className="case-study-section-index">The work at a glance</p>
@@ -19,11 +29,11 @@ export default function OneRideStory({ story }) {
     </section>
     <section id="oneride-walkthrough" className="oneride-walkthrough" aria-labelledby="oneride-walkthrough-title">
       <div className="oneride-walkthrough-copy">
-        <p className="case-study-section-index">Inside the customer app</p>
-        <h2 id="oneride-walkthrough-title">From discovery to orders.</h2>
-        <p>A guided view of three official Google Play screenshots. Choose a screen to explore the customer experience.</p>
-        <div className="oneride-step-list" role="group" aria-label="OneRide walkthrough screens">
-          {story.walkthrough.map((item, index) => <button key={item.id} type="button" aria-pressed={index === selected} onClick={() => setSelected(index)}>
+        <p className="case-study-section-index">Customer & rider workflows</p>
+        <h2 id="oneride-walkthrough-title">From booking to rider operations.</h2>
+        <p>Eight official Google Play screenshots show the published customer and rider experiences. Choose a screen to inspect the workflow.</p>
+        <div className="oneride-step-list" role="group" aria-label="Biyaheng Bali walkthrough screens">
+          {story.walkthrough.map((item, index) => <button key={item.id} id={`biyaheng-step-${item.id}`} type="button" aria-controls="biyaheng-screen-panel" onKeyDown={event => onScreenKeyDown(event, index)} aria-pressed={index === selected} onClick={() => setSelected(index)}>
             <span>0{index + 1}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span>
           </button>)}
         </div>
@@ -31,9 +41,9 @@ export default function OneRideStory({ story }) {
           <h3>{step.title}</h3><p>{step.detail}</p><p className="oneride-observation">{step.observation}</p>
         </div>
       </div>
-      <figure className="oneride-screen">
+      <figure id="biyaheng-screen-panel" className="oneride-screen">
         {failed.includes(step.id) ? <div className="oneride-screen-failure" role="status">Screenshot preview unavailable. The walkthrough notes and official source remain available.</div> : <a href={step.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${step.label} screenshot`}>
-          <img src={step.src} alt={step.alt} width="600" height="1067" loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, step.id])} />
+          <img ref={previewImageRef} src={step.src} alt={step.alt} width={step.width} height={step.height} loading="lazy" decoding="async" onError={markImageFailed} />
         </a>}
         <figcaption>{step.label} · Official Google Play screenshot</figcaption>
       </figure>
@@ -44,7 +54,7 @@ export default function OneRideStory({ story }) {
       <div className="oneride-evidence-grid">{story.evidence.map(item => <article key={item.title}>
         <h3>{item.title}</h3><p>{item.detail}</p><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight size={16} aria-hidden="true" /></a>
       </article>)}</div>
-      <p className="oneride-source-note">Public links checked {story.checkedAt}. Client source code and private operating screens are not published here.</p>
+      <p className="oneride-source-note">Public links checked {story.checkedAt}. {story.sourceNote || 'Official store imagery uses demonstration accounts and example values. Client source code is private.'}</p>
     </section>
   </div>
 }

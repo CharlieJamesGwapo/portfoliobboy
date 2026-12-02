@@ -1,4 +1,5 @@
-// Frozen production delivery. Never import protected pages through a new bundle.
+// Historical OneRide delivery. Current pages render separately; cached clients
+// can still load the verified original static dependency graph.
 import { createHash } from 'node:crypto'
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, relative, resolve } from 'node:path'
@@ -146,4 +147,36 @@ export async function restoreProtectedRoutes(outputDir, { captureDir = defaultCa
     await writeFile(target, file.buffer)
   }
   return verifyProtectedRoutes(root, { captureDir })
+}
+
+export async function verifyArchiveAssets(outputDir, { captureDir = defaultCaptureDir } = {}) {
+  // Validate the complete capture, including excluded HTML and its dependencies.
+  const { loaded } = await loadCapture(captureDir)
+  const assets = loaded.filter(file => file.kind !== 'protected-html')
+  for (const file of assets) {
+    const target = safePath(resolve(outputDir), file.outputPath)
+    await rejectSymlinks(outputDir, target)
+    if (sha256(await readFile(target)) !== file.sha256) throw new Error(`Archived asset hash mismatch: ${file.outputPath}`)
+  }
+  return { files: assets.length, bytes: assets.reduce((sum, file) => sum + file.bytes, 0) }
+}
+
+export async function restoreArchiveAssets(outputDir, { captureDir = defaultCaptureDir } = {}) {
+  const { loaded } = await loadCapture(captureDir)
+  const assets = loaded.filter(file => file.kind !== 'protected-html')
+  const root = resolve(outputDir)
+  // Preflight every selected asset before writing; current documents are never
+  // collision candidates and never overwritten by their historical captures.
+  for (const file of assets) {
+    const target = safePath(root, file.outputPath)
+    await rejectSymlinks(root, target)
+    const existing = await readFile(target).catch(error => { if (error.code === 'ENOENT') return null; throw error })
+    if (existing && sha256(existing) !== file.sha256) throw new Error(`Archived asset collision: ${file.outputPath}`)
+  }
+  for (const file of assets) {
+    const target = safePath(root, file.outputPath)
+    await mkdir(dirname(target), { recursive: true })
+    await writeFile(target, file.buffer)
+  }
+  return verifyArchiveAssets(root, { captureDir })
 }

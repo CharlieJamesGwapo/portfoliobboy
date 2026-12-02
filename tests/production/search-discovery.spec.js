@@ -2,13 +2,11 @@ import { test, expect } from '@playwright/test'
 import { services } from '../../src/data/services.js'
 import { routeMetadata } from '../../src/data/routeMetadata.js'
 
-const protectedPaths = new Set(['/projects/oneride', '/blog/building-oneride-balingasag'])
 
-test('every published nonprotected route has useful HTML, canonical metadata and valid graph without JavaScript', async ({ browser, baseURL }) => {
+test('every published route has useful HTML, canonical metadata and valid graph without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   for (const route of routeMetadata) {
-    if (protectedPaths.has(route.pathname)) continue
     const response = await page.goto(baseURL + route.pathname)
     expect(response.status(), route.pathname).toBe(200)
     await expect(page.locator('main h1'), route.pathname).toHaveCount(1)
@@ -44,7 +42,7 @@ test('nine detailed service pages work at mobile width with keyboard and clean h
     })
     for (const ratio of contrasts) expect(ratio, service.slug + ' action link contrast').toBeGreaterThanOrEqual(4.5)
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible()
-    const faq = page.locator('details').first()
+    const faq = page.locator('.service-faqs details').first()
     await faq.locator('summary').focus()
     await page.keyboard.press('Enter')
     await expect(faq).toHaveAttribute('open', '')
@@ -55,7 +53,7 @@ test('nine detailed service pages work at mobile width with keyboard and clean h
   expect(errors.filter(error => !/github-activity|Failed to load resource.*503/.test(error))).toEqual([])
 })
 
-test('service navigation keeps metadata correct and protected routes cross a document boundary', async ({ page }) => {
+test('service navigation keeps metadata correct and existing project links reach the current rebrand', async ({ page }) => {
   await page.goto('/')
   const href = '/services/ai-development'
   await page.locator(`a[href="${href}"]`).first().click()
@@ -65,14 +63,12 @@ test('service navigation keeps metadata correct and protected routes cross a doc
   await page.evaluate(() => { window.__releaseMarker = true })
   await page.locator('a[href="/projects/oneride"]').first().click()
   await expect(page).toHaveURL(/\/projects\/oneride$/)
-  expect(await page.evaluate(() => window.__releaseMarker)).toBeUndefined()
-  // A remote full-document navigation can commit before its parser reaches
-  // the module tag. Assert the DOM condition with retry, not a stale array.
-  await expect(page.locator('script[type="module"][src="/assets/index-DI_SMPGr.js"]')).toHaveCount(1)
+  expect(await page.evaluate(() => window.__releaseMarker)).toBe(true)
+  await expect(page.locator('main h1')).toContainText('Biyaheng Bali')
   await expect(page.locator('main h1')).toBeVisible()
 })
 
-test('sitemap and robots advertise all 49 canonical routes', async ({ request }) => {
+test('sitemap and robots advertise every canonical route', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.status()).toBe(200)
   const xml = await sitemap.text()

@@ -2,16 +2,16 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { routeMetadata, routeStructuredData, siteOrigin } from '../src/data/routeMetadata.js'
-import { restoreProtectedRoutes } from './frozen_oneride.mjs'
+import { restoreArchiveAssets } from './frozen_oneride.mjs'
 
-export const protectedPaths = new Set(['/projects/oneride', '/blog/building-oneride-balingasag'])
 const output = resolve(process.env.PORTFOLIO_BUILD_DIR || 'dist')
 const server = resolve(process.env.PORTFOLIO_SSR_DIR || 'dist-ssr', 'entry-server.js')
 const { renderRoute } = await import(pathToFileURL(server).href)
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const manifest = JSON.parse(await readFile(resolve(output, '.vite/manifest.json'), 'utf8'))
 function routeAssets(pathname) {
-  const module = pathname.startsWith('/services/') ? 'ServicePage'
+  const module = pathname === '/services' ? 'ServicesPage'
+    : pathname.startsWith('/services/') ? 'ServicePage'
     : pathname.startsWith('/projects/') ? 'CaseStudyPage'
       : pathname === '/projects' ? 'ProjectsPage'
         : pathname.startsWith('/blog/') ? 'BlogPostPage'
@@ -32,7 +32,6 @@ function routeAssets(pathname) {
 }
 const template = await readFile(resolve(output, 'index.html'), 'utf8')
 for (const metadata of routeMetadata) {
-  if (protectedPaths.has(metadata.pathname)) continue
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escape(metadata.title)}</title>`)
   for (const [attribute, name, content] of [
     ['name', 'title', metadata.title], ['name', 'description', metadata.description],
@@ -51,8 +50,8 @@ for (const metadata of routeMetadata) {
   await mkdir(directory, { recursive: true })
   await writeFile(resolve(directory, 'index.html'), html)
 }
-// Protected documents never pass through the new renderer or new client entry.
-await restoreProtectedRoutes(output)
+// Preserve old static chunks for cached clients without replacing current HTML.
+const archive = await restoreArchiveAssets(output)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routeMetadata.map(route => `  <url><loc>${siteOrigin}${route.pathname}</loc></url>`).join('\n')}\n</urlset>\n`
 await writeFile(resolve(output, 'sitemap.xml'), sitemap)
-console.log(`Rendered ${routeMetadata.length - protectedPaths.size} routes; restored ${protectedPaths.size} frozen OneRide documents.`)
+console.log(`Rendered ${routeMetadata.length} current routes; retained ${archive.files} archived static assets.`)

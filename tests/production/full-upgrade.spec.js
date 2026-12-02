@@ -7,7 +7,7 @@ test('static case-study documents provide distinct metadata before JavaScript', 
   const routes = [
     ['/projects/contextpilot', 'ContextPilot'],
     ['/projects/alex-hasti', 'Alex / Hasti'],
-    ['/projects/oneride', 'One Ride'],
+    ['/projects/oneride', 'Biyaheng Bali'],
     ['/lab', 'Arcade'],
   ]
   const social = await request.get('/social-preview.jpg')

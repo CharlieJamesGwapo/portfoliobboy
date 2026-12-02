@@ -1,9 +1,11 @@
 import { featuredProjects, profile } from './portfolioData.js'
 import { blogPosts } from './blogPosts.js'
 import { serviceMetadata as services } from './serviceMetadata.js'
+import { serviceDiscoveryGroups } from './serviceDiscovery.js'
 
 export const siteOrigin = 'https://bboy.agency'
-export const protectedMetadataPaths = new Set(['/projects/oneride', '/blog/building-oneride-balingasag'])
+// Kept for existing head-update consumers; every current route shares the graph.
+export const protectedMetadataPaths = new Set()
 export const entityIds = { person: `${siteOrigin}/#charlie`, brand: `${siteOrigin}/#bboy-agency`, website: `${siteOrigin}/#website` }
 
 export const caseStudySlug = projectId => ({ 'one-ride-balingasag': 'oneride', 'bboy-assistant': 'bboy' }[projectId] || projectId)
@@ -15,6 +17,7 @@ const caseEntries = featuredProjects.map(project => ({
 }))
 export const routeMetadata = [
   { pathname: '/', title: 'Charlie James Abejo | Lead Full-Stack Developer — AI, Web & Mobile', description: 'Lead full-stack developer in Cebu City building AI voice agents, CRM platforms, reliable APIs, and web, mobile, and desktop products.' },
+  { pathname: '/services', title: 'Services | BBOY Agency', description: 'Explore nine software development services across AI, automation, voice agents, full-stack, web, mobile, SaaS MVPs and CRM workflows, with documented project evidence.', serviceCollection: true, visibleBreadcrumbs: [{ name: 'Home', pathname: '/' }, { name: 'Services', pathname: '/services' }] },
   ...services.map(service => ({
     pathname: `/services/${service.slug}`,
     title: `${service.title} | BBOY Agency`,
@@ -23,7 +26,7 @@ export const routeMetadata = [
     serviceTitle: service.title,
     visibleBreadcrumbs: [
       { name: 'Home', pathname: '/' },
-      { name: 'Services', pathname: '/#services' },
+      { name: 'Services', pathname: '/services' },
       { name: service.title, pathname: `/services/${service.slug}` },
     ],
   })),
@@ -34,7 +37,7 @@ export const routeMetadata = [
   ...caseEntries,
   { pathname: '/blog', title: 'Engineering notes | Charlie Abejo', description: 'Write-ups on the AI voice agents, CRMs and apps Charlie Abejo builds: architecture, trade-offs and lessons from shipping them.' },
   ...blogPosts.map(post => ({ pathname: `/blog/${post.slug}`, title: `${post.title} | Charlie Abejo`, description: post.description, articleTitle: post.title, published: post.published })),
-].map(metadata => protectedMetadataPaths.has(metadata.pathname) ? metadata : ({
+].map(metadata => ({
   ...metadata, canonical: siteOrigin + metadata.pathname, visibleBreadcrumbs: metadata.visibleBreadcrumbs || [],
 }))
 export function getRouteMetadata(pathname) {
@@ -42,15 +45,7 @@ export function getRouteMetadata(pathname) {
     pathname, title: 'Page not found | Charlie Abejo', description: 'Explore the portfolio and its engineering case studies.', noindex: true,
   }
 }
-// OneRide remains on its original schema path; its frozen HTML and runtime are
-// retained independently by the release build.
-function legacyStructuredData(metadata) {
-  if (metadata.articleTitle) return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: metadata.articleTitle, description: metadata.description, datePublished: metadata.published, url: siteOrigin + metadata.pathname, author: { '@type': 'Person', name: profile.name, url: siteOrigin } }
-  return { '@context': 'https://schema.org', '@type': 'CreativeWork', name: metadata.projectTitle, description: metadata.description, url: siteOrigin + metadata.pathname, author: { '@type': 'Person', name: profile.name, url: siteOrigin } }
-}
-
 export function routeStructuredData(metadata) {
-  if (protectedMetadataPaths.has(metadata.pathname)) return legacyStructuredData(metadata)
   if (metadata.noindex) return null
   const url = metadata.canonical || siteOrigin + metadata.pathname
   const pageId = `${url}#webpage`
@@ -72,12 +67,21 @@ export function routeStructuredData(metadata) {
     },
   ]
   const page = {
-    '@type': 'WebPage', '@id': pageId, url, name: metadata.title,
+    '@type': metadata.serviceCollection ? ['WebPage', 'CollectionPage'] : 'WebPage', '@id': pageId, url, name: metadata.title,
     description: metadata.description, isPartOf: { '@id': entityIds.website }, inLanguage: 'en',
   }
   nodes.push(page)
   if (metadata.pathname === '/') page.mainEntity = personRef
-  if (metadata.serviceSlug) {
+  if (metadata.serviceCollection) {
+    const listId = `${url}#services`
+    page.mainEntity = { '@id': listId }
+    nodes.push({
+      '@type': 'ItemList', '@id': listId, name: 'Software development services', numberOfItems: services.length,
+      itemListElement: serviceDiscoveryGroups.flatMap(group => group.services).map((service, index) => ({
+        '@type': 'ListItem', position: index + 1, name: service.title, url: `${siteOrigin}/services/${service.slug}`,
+      })),
+    })
+  } else if (metadata.serviceSlug) {
     const serviceId = `${url}#service`
     page.mainEntity = { '@id': serviceId }
     nodes.push({

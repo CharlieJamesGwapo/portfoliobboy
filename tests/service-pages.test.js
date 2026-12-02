@@ -46,8 +46,8 @@ test('each page renders readable server content, accessible FAQs, breadcrumbs an
       assert.match(html, /Charlie James Abejo/)
       assert.match(html, /Cebu City, Philippines/)
       for (const href of ['/#contact', '/#book-a-call', '/#voice-demo']) assert.ok(html.includes(`href="${href}"`), href)
-      assert.equal((html.match(/<details\b/g) || []).length, service.faqs.length)
-      assert.equal((html.match(/<summary\b/g) || []).length, service.faqs.length)
+      assert.equal((html.match(/<details\b/g) || []).length, service.faqs.length + 1)
+      assert.equal((html.match(/<summary\b/g) || []).length, service.faqs.length + 1)
       for (const evidence of service.evidence) assert.ok(html.includes(`href="${evidence.href}"`))
       assert.doesNotMatch(html, /one\s*ride|<form\b|mailto:|tel:|\?message=|\?subject=/i)
     }

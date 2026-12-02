@@ -25,7 +25,7 @@ function ScreenshotGallery({ study }) {
               href={failed ? undefined : screen.src}
               target={failed ? undefined : '_blank'}
               rel={failed ? undefined : 'noreferrer noopener'}
-              aria-label={failed ? undefined : `View full OneRide ${screen.label} screenshot`}
+              aria-label={failed ? undefined : `View full Biyaheng Bali ${screen.label} screenshot`}
               onClick={failed ? (event) => event.preventDefault() : undefined}
             >
               {failed ? (
@@ -34,6 +34,8 @@ function ScreenshotGallery({ study }) {
                 <img
                   src={screen.src}
                   alt={screen.alt}
+                  width={screen.width}
+                  height={screen.height}
                   loading="lazy"
                   decoding="async"
                   onError={() => setFailedIds((ids) => (ids.includes(screen.id) ? ids : [...ids, screen.id]))}

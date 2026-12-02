@@ -1,0 +1,99 @@
+{
+  "listingUrl": "https://play.google.com/store/apps/details?id=com.oneridebalingasag.app",
+  "name": "Biyaheng Bali",
+  "previousName": "OneRide",
+  "publisher": "OMJI",
+  "packageId": "com.oneridebalingasag.app",
+  "listingUpdated": "2026-12-03",
+  "observedOn": "2026-12-03",
+  "method": "Official Google Play listing inspected in Chrome with computer use; published image assets exported from the rendered page using pageAssets. Original WebP bytes retained.",
+  "visibleListingFacts": {
+    "downloads": "100+",
+    "rating": "5.0",
+    "reviewCount": 5,
+    "releaseNoteVersion": "1.1.4",
+    "screenshotPositions": 24
+  },
+  "screenshots": [
+    {
+      "index": 1,
+      "file": "google-play-01.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphYFqTQEYadPP3m8wijAr101L19svhRH5PWSDWeNaRbXY-8IyGfciDp_Wv8bQlnpRtGgxGwDH7Y7APFiBSzFOVbrl5295as=w5120-h2880-rw",
+      "sha256": "1371df84a2c0eca357eec68652c7b6c8d00ffb3ffe98ae075fdca67f73e33d3b",
+      "bytes": 84528,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 2,
+      "file": "google-play-02.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphbaOXZvo4V0_ZqoP6qVUi3Ebi-6NlI7Cg2c30XRe7AObBp_IYVXyWVi36iaS1oT8r5Lz4vuNmbJB3ZCv5ZpGXQIAnbxAQ=w5120-h2880-rw",
+      "sha256": "f95aca59755d6292139043462857bbf415895438497fc7338bc60255df89641c",
+      "bytes": 123672,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 3,
+      "file": "google-play-03.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphZMJXKTpimQKepEttIYvXfk3yj4HxQeIEt-TkQfdW4smLQCuN6oDDHO70a-sxwGCJPvuf2jLaDYgQgiboxR8DiNS9LStD4=w5120-h2880-rw",
+      "sha256": "2e4792d20cf32e64a6c762607a101f989d39e51a309f31d5628b4bc5e7129770",
+      "bytes": 61768,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 4,
+      "file": "google-play-04.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphbJx2L5yCWTJwXg_TowSOZTv_FO2Tx6rYQqTJSAD9lnq85NA0E1UuV9iHRYRJdzs83pLOr-DjPgZdt83L0oHnfVW7aibd2b=w5120-h2880-rw",
+      "sha256": "de7739258179fe23adb984c29565bee81be628795820ae91bbb44ac692467e35",
+      "bytes": 115150,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 5,
+      "file": "google-play-05.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphZuxVdsn9Kr47ZfCGBWYk3XNypRR_DwPWgkQgSaIKJIdzRPuUOKcoa3iTV8A8qkDfPMx0Oletn2yxIUPKn8WYtHK8KXkQ=w5120-h2880-rw",
+      "sha256": "ff21afa0aa74a51228bb4a83f910cd80574d3847a3d11416b847990042559e28",
+      "bytes": 121378,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 6,
+      "file": "google-play-06.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphaADRl8_VPh2__iJfbTLW1gq98UiNjzOtwioULm3mggqFlAwGNYQ6q9w9192huNljizzUDZai8tgPWdTIVwrdJxiJzqew=w5120-h2880-rw",
+      "sha256": "0d8cdd15b4c61a893f6389cc41c452fa53e0703ece5f017537beb3e84a60a2a2",
+      "bytes": 72876,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 7,
+      "file": "google-play-07.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphaj7v-IMcesS1z9La7q_KRW6RBQCGhmEKj5zRtI5P7V-1KpWXGjsutfugrfpAEFRFuuO4xBMn5nXDYAVpZNyQH2V1ZLOA=w5120-h2880-rw",
+      "sha256": "d4a2c1b9800222c3503dbc4203a169a4df5be9bdf576be818ebc57e6462bb430",
+      "bytes": 79852,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "index": 8,
+      "file": "google-play-08.webp",
+      "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphaBUJLdxvLeiG52TPN3bmQRRrEyyzHG86yhhOiNAcFbqoqCebbeEZil872xDPtAA44aY4MTaJQBj430cYg1FmywBPE9di0=w5120-h2880-rw",
+      "sha256": "afcb34c73d655552afcaee8c5ebd9bd259edb0a80065a81af89a2d6ecbc1b585",
+      "bytes": 84802,
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "icon": {
+    "file": "app-icon.webp",
+    "sourceUrl": "https://play-lh.googleusercontent.com/pcsb/AEecphZ7Qe1adh-sOlIqBBIG1v2G69izlrjlnJb618YDwu1CrIh0JpA7OXhKOs6Ge4CYkLxN4bOOE2bmzcWDMGoXmnURaTDmyKE=w480-h960-rw",
+    "sha256": "58eb7ab40182c7cf2184c96f610bb1a409c67d246cf7679db9cdb4cfc0105ff8",
+    "bytes": 274312,
+    "width": 480,
+    "height": 480
+  }
+}

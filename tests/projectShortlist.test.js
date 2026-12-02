@@ -7,7 +7,7 @@ import * as selection from '../src/lib/projectShortlistSelection.js'
 
 test('lightweight selection catalog allowlists exactly the published case studies', () => {
   assert.deepEqual(Object.keys(selection.shortlistProjectTitles).sort(), caseStudies.map(study => study.slug).sort())
-  assert.equal(selection.shortlistProjectTitles['oneride'], 'One Ride Balingasag (OMJI)')
+  assert.equal(selection.shortlistProjectTitles['oneride'], 'Biyaheng Bali')
   assert.equal(selection.normalizeShortlist, shortlist.normalizeShortlist)
 })
 

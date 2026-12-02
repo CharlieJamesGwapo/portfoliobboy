@@ -17,6 +17,10 @@
       "destination": "/api/$1"
     },
     {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
       "source": "/services/:slug",
       "destination": "/services/:slug/index.html"
     },

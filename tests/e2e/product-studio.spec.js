@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test'
 
+// Network-failure checks must reach the intercepted request rather than a worker cache.
+test.use({ serviceWorkers: 'block' })
+
 const publicStudioLinks = {
-  'Open OneRide on Google Play': 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en',
-  'Visit the OneRide product website': 'https://landing-oneride.vercel.app/',
+  'Open Biyaheng Bali on Google Play': 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en',
+  'Visit the Biyaheng Bali product website': 'https://landing-oneride.vercel.app/',
   'Try the Hasti voice demo': 'https://hasti.com.au/',
   'Open the GymFactories layout designer': 'https://gymfactories.com/designer',
   'Explore the Zalio product tour': 'https://zalio.ai/',
@@ -28,11 +31,11 @@ test('shows the live product showcase before the existing about section', async 
   }
 })
 
-test('selects official OneRide screenshots and exposes a recoverable image fallback', async ({ page }) => {
+test('selects official Biyaheng Bali screenshots and exposes a recoverable image fallback', async ({ page }) => {
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
   const image = preview.locator('img[data-testid="oneride-screen"]')
-  const selectors = preview.getByRole('button', { name: /Show OneRide screenshot/i })
+  const selectors = preview.getByRole('button', { name: /Show Biyaheng Bali screenshot/i })
 
   await expect(selectors).toHaveCount(3)
   await expect(selectors.nth(1)).toHaveAttribute('aria-pressed', 'true')
@@ -40,55 +43,58 @@ test('selects official OneRide screenshots and exposes a recoverable image fallb
   await selectors.nth(2).click()
   await expect(selectors.nth(2)).toHaveAttribute('aria-pressed', 'true')
   await expect(image).not.toHaveAttribute('src', firstSrc)
-  await expect(image).toHaveAttribute('alt', /OneRide official Google Play screenshot 3/i)
+  await expect(image).toHaveAttribute('alt', /Biyaheng Bali official Google Play screenshot 5/i)
+  await expect(image).toHaveAttribute('width', '1080')
+  await expect(image).toHaveAttribute('height', '1920')
+  await expect.poll(() => image.evaluate(node => [node.naturalWidth, node.naturalHeight])).toEqual([1080, 1920])
 })
 
-test('falls back to another official OneRide screenshot when a selected image fails', async ({ page }) => {
-  await page.route('**/projects/oneride/official-screen-03.webp', (route) => route.abort())
+test('falls back to another official Biyaheng Bali screenshot when a selected image fails', async ({ page }) => {
+  await page.route('**/projects/biyaheng-bali/google-play-05.webp', (route) => route.abort())
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
   const image = preview.locator('img[data-testid="oneride-screen"]')
-  await preview.getByRole('button', { name: /Show OneRide screenshot/i }).nth(2).click()
+  await preview.getByRole('button', { name: /Show Biyaheng Bali screenshot/i }).nth(2).click()
   await expect(preview.getByRole('status')).toContainText(/another verified official screenshot/i)
-  await expect(image).toHaveAttribute('src', /official-screen-01\.webp/)
-  await expect(preview.getByRole('button', { name: /Show OneRide screenshot 1: Home/i })).toHaveAttribute('aria-pressed', 'true')
-  await expect(preview.getByRole('button', { name: /Show OneRide screenshot 3: Orders/i })).toHaveAttribute('aria-pressed', 'false')
+  await expect(image).toHaveAttribute('src', /google-play-01\.webp/)
+  await expect(preview.getByRole('button', { name: /Show Biyaheng Bali screenshot 1: Home/i })).toHaveAttribute('aria-pressed', 'true')
+  await expect(preview.getByRole('button', { name: /Show Biyaheng Bali screenshot 3: Tracking/i })).toHaveAttribute('aria-pressed', 'false')
 })
 
-test('shows an honest official-listing state when every OneRide screenshot fails', async ({ page }) => {
-  await page.route('**/projects/oneride/official-screen-*.webp', (route) => route.abort())
+test('shows an honest official-listing state when every Biyaheng Bali screenshot fails', async ({ page }) => {
+  await page.route('**/projects/biyaheng-bali/google-play-*.webp', (route) => route.abort())
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
   await expect(preview.getByRole('status')).toContainText(/Official preview unavailable/i)
   await expect(preview.getByRole('link', { name: /Open official app listing/i })).toHaveAttribute('href', /play\.google\.com\/store\/apps\/details\?id=com\.oneridebalingasag\.app/)
   await expect(preview.locator('img[data-testid="oneride-screen"]')).toHaveCount(0)
-  expect(await preview.getByRole('button', { name: /Show OneRide screenshot/i }).evaluateAll((buttons) => buttons.every((button) => button.getAttribute('aria-pressed') === 'false'))).toBe(true)
+  expect(await preview.getByRole('button', { name: /Show Biyaheng Bali screenshot/i }).evaluateAll((buttons) => buttons.every((button) => button.getAttribute('aria-pressed') === 'false'))).toBe(true)
 })
 
-test('retries a failed OneRide screenshot after a deliberate selection', async ({ page }) => {
+test('retries a failed Biyaheng Bali screenshot after a deliberate selection', async ({ page }) => {
   let imageAvailable = false
   // The same image also appears in the case-study gallery. Keep it unavailable
   // until the preview has exercised its fallback, regardless of request order.
-  await page.route('**/projects/oneride/official-screen-03.webp', (route) => (
+  await page.route('**/projects/biyaheng-bali/google-play-05.webp', (route) => (
     imageAvailable ? route.continue() : route.abort()
   ))
   await page.goto('/#home')
   const preview = page.locator('[data-testid="oneride-preview"]')
-  const orders = preview.getByRole('button', { name: /Show OneRide screenshot 3: Orders/i })
-  await orders.click()
-  await expect(orders).toHaveAttribute('aria-pressed', 'false')
+  const tracking = preview.getByRole('button', { name: /Show Biyaheng Bali screenshot 3: Tracking/i })
+  await tracking.click()
+  await expect(tracking).toHaveAttribute('aria-pressed', 'false')
   imageAvailable = true
-  await orders.click()
-  await expect(orders).toHaveAttribute('aria-pressed', 'true')
-  await expect(preview.locator('img[data-testid="oneride-screen"]')).toHaveAttribute('alt', /screenshot 3 showing the orders screen/i)
+  await tracking.click()
+  await expect(tracking).toHaveAttribute('aria-pressed', 'true')
+  await expect(preview.locator('img[data-testid="oneride-screen"]')).toHaveAttribute('alt', /screenshot 5: Follow your trip live/i)
 })
 
-test('recovers the compact OneRide screenshot card without inventing fallback imagery', async ({ page }) => {
-  await page.route('**/projects/oneride/official-screen-02.webp', (route) => route.abort())
+test('recovers the compact Biyaheng Bali screenshot card without inventing fallback imagery', async ({ page }) => {
+  await page.route('**/projects/biyaheng-bali/google-play-02.webp', (route) => route.abort())
   await page.goto('/#product-studio-preview')
   const card = page.locator('#case-oneride .case-study-image')
   await card.scrollIntoViewIfNeeded()
-  await expect(card.locator('img')).toHaveAttribute('src', /official-screen-01\.webp/)
+  await expect(card.locator('img')).toHaveAttribute('src', /google-play-01\.webp/)
   await expect(card.locator('img')).not.toHaveAttribute('src', /zalio|gymfactories|hasti/i)
 })
 
@@ -163,8 +169,8 @@ test('preserves the existing mobile menu and project filters', async ({ page }) 
   await page.locator('#projects').getByRole('button', { name: /^Mobile/ }).click()
   const mobileProjects = page.locator('#projects .project-discovery-card')
   await expect(mobileProjects).toHaveCount(4)
-  const oneRide = mobileProjects.filter({ has: page.getByRole('heading', { name: 'One Ride Balingasag (OMJI)', exact: true }) })
-  await expect(oneRide.getByRole('link', { name: 'Read the One Ride Balingasag (OMJI) case study' })).toHaveAttribute('href', '/projects/oneride')
+  const oneRide = mobileProjects.filter({ has: page.getByRole('heading', { name: 'Biyaheng Bali', exact: true }) })
+  await expect(oneRide.getByRole('link', { name: 'Read the Biyaheng Bali case study' })).toHaveAttribute('href', '/projects/oneride')
 })
 
 for (const width of [320, 390, 768, 1024, 1440]) {

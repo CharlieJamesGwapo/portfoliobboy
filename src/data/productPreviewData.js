@@ -1,42 +1,28 @@
+import { biyahengBaliEvidence } from './biyahengBaliEvidence.js'
+
 // Focused curation for the product-first hero preview. The canonical portfolio
 // inventory stays in portfolioData.js; this module only describes the public
 // links and media that are safe to surface in the compact live-work section.
 
 export const oneRidePreview = {
   projectId: 'one-ride-balingasag',
-  sourceLabel: 'Google Play listing',
-  sourceUrl: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en',
-  screenshots: [
-    {
-      id: 'home',
-      label: 'Home',
-      src: '/projects/oneride/official-screen-01.webp',
-      alt: 'OneRide official Google Play screenshot 1 showing the customer home screen',
-    },
-    {
-      id: 'stores',
-      label: 'Stores',
-      src: '/projects/oneride/official-screen-02.webp',
-      alt: 'OneRide official Google Play screenshot 2 showing the stores screen',
-    },
-    {
-      id: 'orders',
-      label: 'Orders',
-      src: '/projects/oneride/official-screen-03.webp',
-      alt: 'OneRide official Google Play screenshot 3 showing the orders screen',
-    },
-  ],
+  sourceLabel: biyahengBaliEvidence.sourceLabel,
+  sourceUrl: biyahengBaliEvidence.sourceUrl,
+  checkedAt: biyahengBaliEvidence.checkedAt,
+  sourceNote: biyahengBaliEvidence.note,
+  screenshots: ['home', 'fare', 'tracking'].map(id => biyahengBaliEvidence.screenshots.find(screen => screen.id === id)),
+  allScreenshots: biyahengBaliEvidence.screenshots,
 }
 
 export const liveProjectLinks = [
   {
     id: 'oneride-app',
-    label: 'Open OneRide on Google Play',
+    label: 'Open Biyaheng Bali on Google Play',
     href: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en',
   },
   {
     id: 'oneride-site',
-    label: 'Visit the OneRide product website',
+    label: 'Visit the Biyaheng Bali product website',
     href: 'https://landing-oneride.vercel.app/',
   },
   {

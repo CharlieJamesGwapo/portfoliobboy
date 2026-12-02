@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronDown, ChevronRight, Layers3 } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
 import HeroSystemsScene from './HeroSystemsScene'
+import { useImageFailureRecovery } from '../lib/useImageFailureRecovery.js'
 import { oneRidePreview } from '../data/productPreviewData'
 import { selectedCaseStudies } from '../data/selectedCaseStudies'
 import IndependentProducts from './IndependentProducts'
@@ -79,6 +80,8 @@ export function OneRidePhonePreview() {
     setDisplaySrc(nextScreen.src)
   }
 
+  const previewImageRef = useImageFailureRecovery(displaySrc, handleImageError)
+
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -120,12 +123,13 @@ export function OneRidePhonePreview() {
             {displaySrc ? (
               <img
                 key={displaySrc}
+                ref={previewImageRef}
                 data-testid="oneride-screen"
                 className="studio-phone-screen"
                 src={displaySrc}
                 alt={displayScreen.alt}
-                width="600"
-                height="1067"
+                width="1080"
+                height="1920"
                 loading="eager"
                 decoding="async"
                 onError={handleImageError}
@@ -149,12 +153,12 @@ export function OneRidePhonePreview() {
         </p>
       )}
 
-      <div className="studio-screen-controls" aria-label="Choose an official OneRide screenshot">
+      <div className="studio-screen-controls" aria-label="Choose an official Biyaheng Bali screenshot">
         {oneRidePreview.screenshots.map((screen, index) => (
           <button
             key={screen.id}
             type="button"
-            aria-label={`Show OneRide screenshot ${index + 1}: ${screen.label}`}
+            aria-label={`Show Biyaheng Bali screenshot ${index + 1}: ${screen.label}`}
             aria-pressed={selectedIndex === index}
             className={selectedIndex === index ? 'is-selected' : ''}
             onClick={() => handleScreenSelection(index)}
@@ -183,6 +187,8 @@ function StaticOneRideScreenshot() {
     setDisplaySrc(nextScreen?.src || null)
   }
 
+  const previewImageRef = useImageFailureRecovery(displaySrc, handleImageError)
+
   if (!displaySrc) {
     return (
       <div className="studio-static-phone-empty" role="status">
@@ -195,10 +201,11 @@ function StaticOneRideScreenshot() {
 
   return (
     <img
+      ref={previewImageRef}
       src={displaySrc}
       alt={displayScreen.alt}
-      width="600"
-      height="1067"
+      width="1080"
+      height="1920"
       loading="lazy"
       decoding="async"
       onError={handleImageError}

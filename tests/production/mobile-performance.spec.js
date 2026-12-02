@@ -66,7 +66,7 @@ test('recordings stay on demand and still support seeking before playback', asyn
   await player.getByRole('button', { name: /^Pause/ }).click()
 })
 
-test('official phone screenshots render using small optimized assets', async ({ page }) => {
+test('official phone screenshots render original WebP evidence within a bounded payload', async ({ page }) => {
   await page.goto('/')
   const preview = page.getByRole('region', { name: 'Featured projects' })
   const image = preview.getByTestId('oneride-screen')
@@ -76,8 +76,8 @@ test('official phone screenshots render using small optimized assets', async ({ 
   const response = await page.request.get(source)
   expect(response.ok()).toBe(true)
   expect(response.headers()['content-type']).toMatch(/image\/webp/)
-  expect((await response.body()).byteLength).toBeLessThan(50_000)
-  await expect(preview.getByRole('heading', { name: 'OneRide Balingasag' })).toBeVisible()
+  expect((await response.body()).byteLength).toBeLessThan(130_000)
+  await expect(preview.getByRole('heading', { name: 'Biyaheng Bali' })).toBeVisible()
 })
 
 test('back to top respects reduced motion without an animated scroll', async ({ page }) => {

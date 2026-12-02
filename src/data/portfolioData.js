@@ -428,7 +428,7 @@ export const experiences = [
     achievements: [
       'Built subscriber billing, payment-verification, and customer-portal workflows with MikroTik integration.',
       'Developed Expo attendance tools and school applications, including the St. John Baptist High School website and RFID entry/exit monitoring.',
-      'Built One Ride mobile, web, and administrative workflows for rides, delivery, and local-store orders with React Native/Expo, Go/Gin, and PostgreSQL; the customer app was published on Google Play.',
+      'Built Biyaheng Bali mobile, web, and administrative workflows for rides, delivery, and local-store orders with React Native/Expo, Go/Gin, and PostgreSQL; the customer app was published on Google Play.',
       'Built Piso Wi-Fi/vendo and LAN/site-monitoring tools with online/offline visibility and operational administration.',
     ],
     stack: ['React Native', 'Expo', 'Go', 'Gin', 'PostgreSQL', 'MikroTik', 'RFID', 'Piso Wi-Fi', 'LAN monitoring'],
@@ -574,7 +574,7 @@ const originalFeaturedProjects = [
   {
     id: 'one-ride-balingasag',
     categories: ['Mobile', 'Full Stack', 'Backend', 'API'],
-    title: 'One Ride Balingasag (OMJI)',
+    title: 'Biyaheng Bali',
     eyebrow: 'Started Apr 2026 · Live on Google Play · Balingasag',
     overview: 'A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.',
     context: 'Passengers, riders, families, and local stores need one service for transport, parcel delivery, scheduled pickup, and local shopping.',
@@ -840,7 +840,7 @@ export const skillGroups = [
     useCases: ['Product APIs', 'Partner integrations', 'Background processing'],
     skills: ['Python', 'FastAPI', 'Pydantic', 'Django', 'Flask', 'Celery', 'Node.js / Express', 'C# / .NET', 'Go', 'Gin', 'PHP / Laravel', 'REST', 'GraphQL', 'JSON-RPC', 'OpenAPI', 'WebSockets', 'Webhooks'],
     evidence: [
-      { label: 'OneRide API and mobile platform', href: '/projects/oneride', status: 'Live Google Play app · Private client source' },
+      { label: 'Biyaheng Bali API and mobile platform', href: '/projects/oneride', status: 'Live Google Play app · Private client source' },
       { label: 'Fintech service modernization', href: '/projects/fintech-lending', status: 'Australian client project · Private source' },
     ],
   },
@@ -860,7 +860,7 @@ export const skillGroups = [
     useCases: ['Ride and delivery apps', 'Live tracking', 'Booking and attendance tools'],
     skills: ['React Native', 'Expo', 'Expo Router', 'NativeWind', 'Reanimated', 'Expo SQLite', 'Android', 'Java', 'Kotlin', 'Firebase Auth', 'Firebase real-time data', 'Push notifications', 'Offline-tolerant sync'],
     evidence: [
-      { label: 'OneRide customer and rider workflows', href: '/projects/oneride', status: 'Customer app live on Google Play · Client source private' },
+      { label: 'Biyaheng Bali customer and rider workflows', href: '/projects/oneride', status: 'Customer app live on Google Play · Client source private' },
       { label: 'Mobile booking engagements', href: '/projects/mobile-booking', status: 'Completed projects · Source link not provided' },
     ],
   },
@@ -1181,7 +1181,7 @@ export const liveLinks = [
   { id: 'hasti', title: 'Hasti — AI reception & speed-to-lead', url: 'https://hasti.com.au/', label: 'Visit hasti.com.au', kind: 'Product', description: 'A lead-response experience combining a live AI receptionist demonstration with enquiry capture, qualification, routing, and follow-up workflows.' },
   { id: 'zalio', title: 'Zalio — gym CRM & operations platform', url: 'https://zalio.ai/', label: 'Visit zalio.ai', kind: 'Product', description: 'A modular gym operations platform spanning CRM, member retention, campaigns, membership workflows, and analytics.' },
   { id: 'gymfactories', title: 'Gym Factories', url: 'https://gymfactories.com/', label: 'Visit gymfactories.com', kind: 'Product', description: 'An evidence-led directory and gym-planning product for equipment research, manufacturer discovery, space planning, and supplier enquiries.' },
-  { id: 'omji', title: 'One Ride Balingasag (OMJI)', url: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en', label: 'Get it on Google Play', kind: 'Mobile app', description: 'A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.' },
+  { id: 'omji', title: 'Biyaheng Bali', url: 'https://play.google.com/store/apps/details?id=com.oneridebalingasag.app&hl=en', label: 'Get it on Google Play', kind: 'Mobile app', description: 'A unified ride-hailing, delivery, pickup, and local-store platform built for everyday transport and errands in Balingasag.' },
   { id: 'omji-billing', title: 'OMJI Internet Access & Billing System', url: 'https://www.omji-net.com/', label: 'Visit omji-net.com', kind: 'Web app', description: 'Internet access operations covering customer sessions, vouchers, billing, stations, and reports.' },
   { id: 'scale-with-accounting', title: 'Scale With Accounting', url: 'https://scalewithaccounting.com/', label: 'Visit Scale With Accounting', kind: 'Client site', description: 'Accounting services, partner inquiries, and training and coaching information.' },
   { id: 'st-john-baptist', title: 'St. John Baptist High School', url: 'https://stjohnbaptisthighschoolinc.com/', label: 'Visit St. John Baptist High School', kind: 'Client site', description: 'School attendance, administration, student and parent portals, and reports.' },

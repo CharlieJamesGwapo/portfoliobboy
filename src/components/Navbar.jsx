@@ -11,12 +11,13 @@ const openPalette = () => window.dispatchEvent(new CustomEvent('portfolio:open-p
 const primaryNavigation = [
   { label: 'Featured work', href: '#product-studio-preview', activeId: 'product-studio-preview' },
   { label: 'Projects', href: '/projects', activeId: 'projects-route', route: true },
-  { label: 'AI & Automation', href: '#ai-systems', activeId: 'ai-systems' },
+  { label: 'Services', href: '/services', activeId: 'services-route', route: true },
   { label: 'Experience', href: '#experience', activeId: 'experience' },
   { label: 'Contact', href: '#contact', activeId: 'contact' },
 ]
 
 const moreNavigation = [
+  { label: 'AI & Automation', href: '#ai-systems', activeId: 'ai-systems' },
   { label: 'GitHub activity', href: '#github', activeId: 'github' },
   { label: 'About', href: '#about', activeId: 'about' },
   { label: 'Skills', href: '#skills', activeId: 'skills' },
@@ -34,7 +35,7 @@ const byLabel = (label) => [...primaryNavigation, ...moreNavigation].find((item)
 const mobileNavigation = [
   { label: 'Home', href: '/', activeId: 'home', route: true },
   ...['Voice demo'].map(byLabel),
-  { label: 'Services', href: '#services', activeId: 'services' },
+  ...['Services'].map(byLabel),
   ...['Featured work', 'Projects', 'GitHub activity', 'About', 'Experience', 'AI & Automation', 'Automations', 'Skills', 'Credentials', 'Interactive Lab', 'Blog', 'Contact', 'Resume PDF'].map(byLabel),
 ]
 
@@ -47,6 +48,7 @@ const normalizedPathname = () => {
 
 const routeActiveId = (pathname = normalizedPathname()) => {
   if (pathname === '/projects' || pathname.startsWith('/projects/')) return 'projects-route'
+  if (pathname === '/services' || pathname.startsWith('/services/')) return 'services-route'
   if (pathname === '/lab') return 'lab-route'
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'blog-route'
   return null

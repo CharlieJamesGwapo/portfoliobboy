@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createServer } from 'vite'
 import { recommendProjects, assessRole, buildProjectBrief } from '../src/lib/assistantWorkflows.js'
 
 test('CRM follow-up needs recommend real client work with personal contribution evidence', () => {
@@ -17,18 +18,22 @@ test('unrelated requests do not invent project recommendations', () => {
   assert.match(result.text, /no.*match|could not.*match/i)
 })
 
-test('mobile recommendations link to OneRide and preserve evidence status', () => {
+test('mobile recommendations link to Biyaheng Bali and preserve evidence status', () => {
   const result = recommendProjects('A mobile app with live rider tracking')
   assert.equal(result.projects[0].href, '/projects/oneride')
   assert.match(result.projects[0].contribution, /mobile|rider/i)
   assert.ok(result.projects[0].status)
+  assert.equal(result.projects[0].title, 'Biyaheng Bali')
 })
 
 test('a named project gets a readable explanation even without a topic keyword', () => {
-  const result = recommendProjects('OneRide')
-  assert.equal(result.projects[0].href, '/projects/oneride')
-  assert.doesNotMatch(result.projects[0].reason, /:\s*\./)
-  assert.match(result.projects[0].reason, /name|OneRide/)
+  for (const name of ['Biyaheng Bali', 'OneRide', 'One Ride Balingasag']) {
+    const result = recommendProjects(name)
+    assert.equal(result.projects[0]?.href, '/projects/oneride', name)
+    assert.equal(result.projects[0].title, 'Biyaheng Bali')
+    assert.doesNotMatch(result.projects[0].reason, /:\s*\./)
+    assert.match(result.projects[0].reason, /name|Biyaheng Bali|Relevant to: mobile/)
+  }
 })
 
 test('a tool that appears only in a planned stack is not presented as established experience', () => {
@@ -96,4 +101,18 @@ test('brief assembly retains visitor wording and leaves unanswered details open'
   assert.match(brief.message, /Budget not decided; September target/)
   assert.doesNotMatch(brief.message, /guaranteed|fixed price|approved/i)
   assert.match(buildProjectBrief({ idea: 'A website' }).message, /To discuss/)
+})
+
+test('Alex resolves both current and legacy app names to the established case study', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false } })
+  try {
+    const { answerQuestion } = await server.ssrLoadModule('/src/lib/assistantAnswers.js')
+    for (const name of ['Biyaheng Bali', 'OneRide', 'One Ride Balingasag']) {
+      const result = answerQuestion(name)
+      assert.match(result.text, /^Biyaheng Bali:/, name)
+      assert.equal(result.actions[0].href, '/projects/oneride')
+    }
+  } finally {
+    await server.close()
+  }
 })

@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test'
 
+// Network-failure checks must reach the intercepted request rather than a worker cache.
+test.use({ serviceWorkers: 'block' })
+
 for (const width of [320, 1440]) {
   test(`the illustrated workflow works with keyboard and reduced motion at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
@@ -38,43 +41,43 @@ for (const width of [320, 1440]) {
 
 async function expectOfficialScreen(preview, number, label) {
   await expect(preview.getByRole('button', {
-    name: `Show OneRide screenshot ${number}: ${label}`,
+    name: `Show Biyaheng Bali screenshot ${number}: ${label}`,
     exact: true,
   })).toHaveAttribute('aria-pressed', 'true')
   await expect(preview.getByTestId('oneride-screen')).toHaveAttribute(
     'src',
-    `/projects/oneride/official-screen-0${number}.webp`,
+    `/projects/biyaheng-bali/google-play-0${[1, 2, 5][number - 1]}.webp`,
   )
   await expect.poll(() => preview.getByTestId('oneride-screen').evaluate(
-    (image) => image.complete && image.naturalWidth > 0,
+    (image) => image.complete && image.naturalWidth === 1080 && image.naturalHeight === 1920,
   )).toBe(true)
 }
 
 for (const width of [390, 1440]) {
-  test(`preserves the official OneRide hero controls after visiting refreshed covers at ${width}px`, async ({ page }) => {
+  test(`preserves the official Biyaheng Bali hero controls after visiting refreshed covers at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/')
 
     const carousel = page.getByRole('region', { name: 'Featured projects' })
-    const oneRideTab = carousel.getByRole('tab', { name: /OneRide/ })
+    const oneRideTab = carousel.getByRole('tab', { name: /Biyaheng Bali/ })
     const preview = carousel.getByTestId('oneride-preview')
 
     await expect(oneRideTab).toHaveAttribute('aria-selected', 'true')
-    await expectOfficialScreen(preview, 2, 'Stores')
+    await expectOfficialScreen(preview, 2, 'Fare')
     await expect(carousel.locator('.project-cover')).toHaveCount(0)
 
-    await preview.getByRole('button', { name: 'Show OneRide screenshot 1: Home', exact: true }).click()
+    await preview.getByRole('button', { name: 'Show Biyaheng Bali screenshot 1: Home', exact: true }).click()
     await expectOfficialScreen(preview, 1, 'Home')
 
-    const stores = preview.getByRole('button', { name: 'Show OneRide screenshot 2: Stores', exact: true })
-    await stores.focus()
+    const fare = preview.getByRole('button', { name: 'Show Biyaheng Bali screenshot 2: Fare', exact: true })
+    await fare.focus()
     await page.keyboard.press('Enter')
-    await expectOfficialScreen(preview, 2, 'Stores')
+    await expectOfficialScreen(preview, 2, 'Fare')
 
-    const orders = preview.getByRole('button', { name: 'Show OneRide screenshot 3: Orders', exact: true })
-    await orders.focus()
+    const tracking = preview.getByRole('button', { name: 'Show Biyaheng Bali screenshot 3: Tracking', exact: true })
+    await tracking.focus()
     await page.keyboard.press('Space')
-    await expectOfficialScreen(preview, 3, 'Orders')
+    await expectOfficialScreen(preview, 3, 'Tracking')
 
     for (const product of ['EasyAppy', 'BBOY', 'AgentForge']) {
       const productTab = carousel.getByRole('tab', { name: new RegExp(product) })
@@ -87,9 +90,9 @@ for (const width of [390, 1440]) {
       await expect(oneRideTab).toBeFocused()
       await expect(oneRideTab).toHaveAttribute('aria-selected', 'true')
       await expect(carousel.locator('.project-cover')).toHaveCount(0)
-      await expectOfficialScreen(preview, 2, 'Stores')
-      await preview.getByRole('button', { name: 'Show OneRide screenshot 3: Orders', exact: true }).click()
-      await expectOfficialScreen(preview, 3, 'Orders')
+      await expectOfficialScreen(preview, 2, 'Fare')
+      await preview.getByRole('button', { name: 'Show Biyaheng Bali screenshot 3: Tracking', exact: true }).click()
+      await expectOfficialScreen(preview, 3, 'Tracking')
     }
 
     await expect(page.locator('#case-oneride .project-cover')).toHaveCount(0)

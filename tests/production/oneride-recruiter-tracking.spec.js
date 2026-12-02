@@ -26,20 +26,19 @@ async function brief(panel) {
 }
 
 for (const width of [320, 1440]) {
-  test(`OneRide walkthrough stays readable and truthful at ${width}px in both themes`, async ({ page }) => {
+  test(`Biyaheng Bali walkthrough stays readable and truthful at ${width}px in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/projects/oneride')
     await page.getByRole('link', { name: 'Explore the customer app' }).click()
     const story = page.locator('.oneride-story')
-    await expect(story.getByRole('heading', { name: 'From discovery to orders.' })).toBeInViewport()
-    const screens = story.getByRole('group', { name: 'OneRide walkthrough screens' })
-    for (const label of ['Home', 'Stores', 'Orders']) {
-      await screens.getByRole('button', { name: new RegExp(label) }).click()
-      await expect(screens.getByRole('button', { name: new RegExp(label) })).toHaveAttribute('aria-pressed', 'true')
+    await expect(story.getByRole('heading', { name: 'From booking to rider operations.' })).toBeInViewport()
+    const screens = story.getByRole('group', { name: 'Biyaheng Bali walkthrough screens' })
+    for (const label of ['Home', 'Fare', 'Rider', 'PIN', 'Tracking', 'Delivery', 'Stores', 'Rider console']) {
+      await screens.getByRole('button', { name: new RegExp(`^0[1-8] ${label}$`) }).click()
+      await expect(screens.getByRole('button', { name: new RegExp(`^0[1-8] ${label}$`) })).toHaveAttribute('aria-pressed', 'true')
       await expect(story.locator('.oneride-screen img')).toBeVisible()
     }
-    await expect(story).toContainText('empty state before an order is placed')
-    await expect(story).toContainText('beta testing')
+    await expect(story).toContainText('demonstration accounts')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     mkdirSync('/tmp/charlie-portfolio-preview', { recursive: true })
     for (const theme of ['light', 'dark']) {
@@ -49,11 +48,11 @@ for (const width of [320, 1440]) {
   })
 }
 
-test('failed OneRide screenshots leave the narrative and public evidence available', async ({ page }) => {
-  await page.route('**/projects/oneride/official-screen-03.webp', route => route.abort())
+test('failed Biyaheng Bali screenshots leave the narrative and public evidence available', async ({ page }) => {
+  await page.route('**/projects/biyaheng-bali/google-play-07.webp', route => route.abort())
   await page.goto('/projects/oneride#oneride-walkthrough')
   const story = page.locator('.oneride-story')
-  await story.getByRole('button', { name: /Orders/ }).click()
+  await story.getByRole('button', { name: /Stores/ }).click()
   await expect(story.getByRole('status')).toContainText('Screenshot preview unavailable')
   await expect(story.getByRole('link', { name: 'View the Google Play listing' })).toHaveAttribute('href', /play.google.com/)
   await story.getByRole('button', { name: /Home/ }).click()
