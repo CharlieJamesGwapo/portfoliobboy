@@ -14,6 +14,8 @@ const ArcadeLobby = lazy(loadArcade)
 const warmArcade = prefetchProps('arcade', loadArcade)
 
 export default function InteractiveLab() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => { setReady(true) }, [])
   const [open, setOpen] = useState(false)
   const launchButton = useRef(null)
   const returnFocus = useRef(null)
@@ -50,14 +52,14 @@ export default function InteractiveLab() {
           />
         </ScrollReveal>
 
-        <div className="lab-layout">
+        <div className="lab-layout" aria-busy={!ready}>
           <ScrollReveal variant="scale">
             <div className="lab-launch-card">
               <div className="lab-launch-icon"><Gamepad2 size={28} aria-hidden="true" /></div>
               <p className="eyebrow">Developer playground · 9 games</p>
               <h3>Charlie’s Arcade</h3>
               <p>Optional, keyboard-aware, and separated from the professional portfolio so it never slows the initial experience.</p>
-              <button ref={launchButton} type="button" className="button button-dark" onClick={launch} {...warmArcade}>
+              <button ref={launchButton} type="button" disabled={!ready} className="button button-dark" onClick={launch} {...warmArcade}>
                 <Play size={17} aria-hidden="true" /> Enter interactive lab
               </button>
               <span className="lab-load-note"><Sparkles size={14} aria-hidden="true" /> Game code and 3D assets load on demand</span>
@@ -67,7 +69,7 @@ export default function InteractiveLab() {
           <div className="lab-game-list" aria-label="Available games">
             {interactiveGames.map((game, index) => (
               <ScrollReveal key={game.id} delay={(index % 4) * 45} variant="up">
-                <button type="button" className="lab-game-row" onClick={launch} {...warmArcade}>
+                <button type="button" disabled={!ready} className="lab-game-row" onClick={launch} {...warmArcade}>
                   <span aria-hidden="true">{game.emoji}</span>
                   <span><strong>{game.title}</strong><small>{game.tagline}</small></span>
                   <Play size={15} aria-hidden="true" />

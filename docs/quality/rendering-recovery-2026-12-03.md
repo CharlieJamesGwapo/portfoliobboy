@@ -10,6 +10,7 @@ All 11 previously identified missing tracked files were restored exclusively fro
 
 - Decorative scroll state updates use startTransition, allowing lazy route hydration to finish without the React421 interruption.
 - Walkthrough screenshot buttons remain natively disabled until their handlers mount, then support the first selection and existing keyboard controls. The profile and project narrative remain crawlable before JavaScript.
+- Cold lab-entry and game-list buttons also stay disabled until their handlers mount, preserving their first available launch on a fresh visit.
 - Arcade entry focuses its exit control on mount. It no longer has a delayed timer that can steal focus from an already-open leaderboard. Tab containment, Escape and return focus remain covered.
 
 ## Regression evidence
@@ -20,6 +21,8 @@ The arcade test uses a controlled clock to open the nested leaderboard before th
 
 Broader UI checks exposed outdated fixtures. Contact-draft checks now use the existing test-only BotID challenge while intercepting their contact requests; hosted verification is unchanged. Brief tests locally fulfill permitted analytics, reject unintended submissions and verify that private draft phrases are absent. Catalogue checks explicitly expand six featured cards to all 18, retaining the complete-card assertions. Audio tests press Play before expecting the intentionally on-demand recording to load, retaining playback, transcript and failure recovery checks.
 
-Fresh release checks and exact deployment/commit evidence are recorded in the release report. The release gate includes Node/Python, a production build, 103 production browser scenarios, 204 broader Chromium UI scenarios, independent review, staged production verification, live SEO/asset/security checks and GitHub CI. Production assignment waits for successful checks. Voice/provider and enquiry tests use controlled fixtures rather than paid conversations or real emails.
+Fresh release checks and exact deployment/commit evidence are recorded in the release report. The release gate includes Node/Python, a production build, 104 production browser scenarios, 204 broader Chromium UI scenarios, independent review, staged production verification, live SEO/asset/security checks and GitHub CI. Production assignment waits for successful checks. Voice/provider and enquiry tests use controlled fixtures rather than paid conversations or real emails.
 
 No DNS, unrelated infrastructure, provider accounts, project narratives, screenshot originals or capture contents were changed.
+
+Live cold-load checks exposed the lab-entry gap after the first promotion. The same readiness guard is covered by a second delayed-chunk test that keeps the lab entry and all nine game rows disabled until loading finishes, then verifies a first launch opens all nine choices without browser errors.

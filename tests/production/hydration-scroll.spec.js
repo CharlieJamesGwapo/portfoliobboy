@@ -29,3 +29,24 @@ test('scrolling while a case-study dependency loads preserves hydration and the 
   await expect(page.locator('.oneride-screen img')).toHaveAttribute('src', '/projects/biyaheng-bali/google-play-04-preview.webp')
   expect(errors).toEqual([])
 })
+
+test('cold lab controls wait for handlers before accepting their first launch', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/api/analytics', route => route.fulfill({ status: 204 }))
+  let release
+  const ready = new Promise(resolve => { release = resolve })
+  await page.route('**/assets/LabPage-*.js', async route => { await ready; await route.continue() })
+  try {
+    await page.goto('/lab', { waitUntil: 'domcontentloaded' })
+    const entry = page.getByRole('button', { name: 'Enter interactive lab', exact: true })
+    await expect(entry).toBeDisabled()
+    await expect(page.locator('.lab-game-row:disabled')).toHaveCount(9)
+    release()
+    await expect(entry).toBeEnabled()
+    await entry.click()
+    const arcade = page.getByRole('dialog', { name: "Charlie's interactive game arcade" })
+    await expect(arcade.getByRole('button', { name: 'Play', exact: true })).toHaveCount(9)
+    expect(errors).toEqual([])
+  } finally { release() }
+})
