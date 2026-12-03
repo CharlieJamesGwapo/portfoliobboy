@@ -25,14 +25,14 @@
     "howler": "^2.2.4",
     "lucide-react": "^0.294.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react-dom": "^19.3.1",
     "three": "^0.169.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "@types/react": "^18.2.43",
-    "@types/react-dom": "^18.2.17",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.0",
     "postcss": "^8.5.33",
